@@ -72,43 +72,117 @@
     </section>
 
     <section id="about" class="about section" aria-labelledby="about-title">
-      <div class="shell about-grid" data-reveal>
-        <div><p class="eyebrow">About</p><h2 id="about-title">A little about <em>me.</em></h2></div>
-        <div class="about-copy"><p>I’m an Informatics Engineering student at Universitas Brawijaya in Malang. My work spans web development, cybersecurity education, and interactive projects. I’ve taught PHP web programming, helped build software in teams, and led both a hackathon team and a university community outreach team.</p>
-          <p class="interest">I’m interested in cybersecurity and software development internship opportunities.</p>
+      <div class="shell about-layout" data-stories>
+        <div class="about-intro" data-reveal>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">How I <em>work.</em></h2>
+          <p>I’m studying Informatics Engineering at Universitas Brawijaya. I’m drawn to projects that make technical ideas easier to use, from a PHP lesson to an interactive exercise on spotting phishing.</p>
+          <p class="about-interest">I’m interested in cybersecurity and software development internships.</p>
           <ul class="skills" aria-label="Skills"><li>PHP</li><li>C++</li><li>Java</li><li>HTML &amp; CSS</li><li>Git &amp; GitHub</li><li>Web development</li><li>Team leadership</li></ul>
+        </div>
+        <div class="about-stories" data-reveal>
+          <div class="story-tabs about-tabs" data-story-tabs aria-label="Explore how I work" hidden>
+            <button id="about-tab-build" type="button" aria-controls="about-build">Build</button>
+            <button id="about-tab-teach" type="button" aria-controls="about-teach">Teach</button>
+            <button id="about-tab-lead" type="button" aria-controls="about-lead">Lead</button>
+          </div>
+          <div class="about-story-panels">
+            <article class="about-story" data-story-panel id="about-build" aria-labelledby="about-tab-build">
+              <figure class="about-image">
+                <img src="assets/warva.webp" alt="A miniature Javanese warung from the WARVA concept illustration" width="1250" height="703" loading="lazy">
+                <figcaption>WARVA · Concept illustration</figcaption>
+              </figure>
+              <h3>Building things people can try.</h3>
+              <p>With WARVA, I worked on the systems players interact with every shift, from hiring staff to parking, weather, and lighting.</p>
+              <a class="story-link" href="#work">Explore my projects</a>
+            </article>
+            <article class="about-story" data-story-panel id="about-teach" aria-labelledby="about-tab-teach">
+              <figure class="about-image about-image-portrait">
+                <img src="assets/athaya-portrait.jpeg" alt="Athaya Ra'uf Al - Albani in his Universitas Brawijaya blazer" width="1066" height="1600" loading="lazy">
+                <figcaption>Athaya Ra'uf Al - Albani</figcaption>
+              </figure>
+              <h3>Teaching by doing.</h3>
+              <p>At PT Rainusa, I taught PHP web programming and mentored learners remotely. Teaching gave me practice explaining code clearly.</p>
+              <a class="story-link" href="#experience" data-open-story="experience-rainusa">See my Rainusa experience</a>
+            </article>
+            <article class="about-story" data-story-panel id="about-lead" aria-labelledby="about-tab-lead">
+              <figure class="about-image">
+                <img src="assets/alethia.webp" alt="Concept illustration of a glass envelope for ALETHIA" width="1250" height="703" loading="lazy">
+                <figcaption>ALETHIA · Concept illustration</figcaption>
+              </figure>
+              <h3>Taking responsibility for the team.</h3>
+              <p>I led Team PTIhhhh in building ALETHIA for HackNusa. I also led a university outreach team in Doko, working alongside faculty advisors and village stakeholders.</p>
+              <a class="story-link" href="#experience" data-open-story="experience-doko">See the Doko story</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="experience" class="shell section experience" aria-labelledby="experience-title">
-      <h2 id="experience-title" data-reveal>Experience<span>.</span></h2>
-      <div class="experience-grid" data-reveal>
-        <div>
-          <h3 class="small-heading">Work &amp; community</h3>
-          <ul class="timeline">
-            <li><time>Aug–Sep 2026</time><div><h4>PHP Web Programming Instructor</h4><p>PT Rainusa · Contract · Remote, Batam</p><p>Taught PHP web programming and mentored learners.</p></div></li>
-            <li><time>Jul–Aug 2026</time><div><h4>Team Lead / Village Coordinator</h4><p>Mahasiswa Membangun Desa · Doko, East Java</p><p>Led a university outreach team and coordinated with faculty advisors and village stakeholders.</p></div></li>
-            <li><time>Sep–Nov 2025</time><div><h4>Public Relations Staff, PORSIMABA</h4><p>BIOS FILKOM UB</p></div></li>
-            <li><time>May–Nov 2025</time><div><h4>Field Coordination &amp; Security Staff, INTRIVIA</h4><p>HMDTIF FILKOM UB</p></div></li>
-            <li><time>Jul 2024–Sep 2025</time><div><h4>Soccer Division Staff</h4><p>UASB Brawijaya</p></div></li>
-            <li><time>Aug 2024–Mar 2025</time><div><h4>Event Organization Staff, RBC</h4><p>UASB Brawijaya</p></div></li>
-          </ul>
+    <section id="experience" class="experience section" aria-labelledby="experience-title">
+      <div class="shell">
+        <header class="experience-intro" data-reveal>
+          <div><p class="eyebrow">Experience</p><h2 id="experience-title">Beyond the <em>code.</em></h2></div>
+          <p>Teaching PHP, leading community outreach, and working with student teams at Brawijaya.</p>
+        </header>
+        <div class="experience-stage" data-stories data-reveal>
+          <div class="story-tabs experience-tabs" data-story-tabs data-orientation="vertical" aria-label="Explore my experience" hidden>
+            <button id="experience-tab-rainusa" type="button" aria-controls="experience-rainusa">
+              <span class="experience-tab-name">PT Rainusa</span><span class="experience-tab-date">Aug–Sep 2026</span>
+            </button>
+            <button id="experience-tab-doko" type="button" aria-controls="experience-doko">
+              <span class="experience-tab-name">Doko outreach</span><span class="experience-tab-date">Jul–Aug 2026</span>
+            </button>
+            <button id="experience-tab-campus" type="button" aria-controls="experience-campus">
+              <span class="experience-tab-name">Campus teams</span><span class="experience-tab-date">2024–2025</span>
+            </button>
+          </div>
+          <div class="experience-panels">
+            <article class="experience-story" data-story-panel id="experience-rainusa" aria-labelledby="experience-tab-rainusa">
+              <p class="experience-meta">PT Rainusa · Remote, Batam · Contract</p>
+              <h3>Teaching <em>PHP.</em></h3>
+              <p>I worked as a PHP Web Programming Instructor. I taught web programming remotely and mentored learners as they worked through the material.</p>
+              <span class="experience-foot">August–September 2026</span>
+            </article>
+            <article class="experience-story" data-story-panel id="experience-doko" aria-labelledby="experience-tab-doko">
+              <p class="experience-meta">Mahasiswa Membangun Desa · Doko, East Java</p>
+              <h3>Working with <em>a village.</em></h3>
+              <p>As team lead and village coordinator, I led a student outreach team and coordinated our work with faculty advisors and village stakeholders.</p>
+              <span class="experience-foot">July–August 2026</span>
+            </article>
+            <article class="experience-story" data-story-panel id="experience-campus" aria-labelledby="experience-tab-campus">
+              <p class="experience-meta">Universitas Brawijaya · Malang</p>
+              <h3>Working in <em>student teams.</em></h3>
+              <p>I took on roles in communications, event coordination, and campus sports.</p>
+              <ul class="campus-roles">
+                <li><strong>Public Relations Staff</strong><span>PORSIMABA · BIOS FILKOM UB · Sep–Nov 2025</span></li>
+                <li><strong>Field Coordination &amp; Security Staff</strong><span>INTRIVIA · HMDTIF FILKOM UB · May–Nov 2025</span></li>
+                <li><strong>Soccer Division Staff</strong><span>UASB Brawijaya · Jul 2024–Sep 2025</span></li>
+                <li><strong>Event Organization Staff</strong><span>RBC · UASB Brawijaya · Aug 2024–Mar 2025</span></li>
+              </ul>
+            </article>
+          </div>
         </div>
-        <div>
-          <h3 class="small-heading">Education</h3>
-          <ul class="credentials"><li><h4>Universitas Brawijaya</h4><p>Informatics Engineering · Faculty of Computer Science</p><p>Aug 2024–Expected Aug 2028 · GPA 3.44</p></li></ul>
-          <h3 class="small-heading">Honors &amp; competitions</h3>
-          <ul class="credentials">
-            <li><h4>Top 30 Teams, HackNusa National Hackathon</h4><p>Team lead · Kaspersky and Telkom University · Oct 2026</p></li>
-            <li><h4>Third Place, TEKRA AI &amp; Data Innovation Challenge</h4><p>HMDTIF FILKOM UB · Jul 2026</p></li>
-            <li><h4>Participant, TryHards Launching CTF</h4><p>Capture the Flag competition · Sep 2026</p></li>
-          </ul>
-          <h3 class="small-heading">Certification &amp; training</h3>
-          <ul class="credentials">
-            <li><h4>Trainer – PHP Web Programming</h4><p>Rainusa Training Center &amp; Certification · Sep 2026</p></li>
-            <li><h4>Backend Developer Training</h4><p>MySkill.id · Sep 2023</p></li>
-          </ul>
+        <div class="experience-notes" data-reveal>
+          <details name="background-notes" open>
+            <summary>Education<span class="note-toggle" aria-hidden="true"></span></summary>
+            <ul class="credentials"><li><h4>Universitas Brawijaya</h4><p>Informatics Engineering · Faculty of Computer Science</p><p>Aug 2024–Expected Aug 2028 · GPA 3.44</p></li></ul>
+          </details>
+          <details name="background-notes">
+            <summary>Honors &amp; competitions<span class="note-toggle" aria-hidden="true"></span></summary>
+            <ul class="credentials">
+              <li><h4>Top 30 Teams, HackNusa National Hackathon</h4><p>Team lead · Kaspersky and Telkom University · Oct 2026</p></li>
+              <li><h4>Third Place, TEKRA AI &amp; Data Innovation Challenge</h4><p>HMDTIF FILKOM UB · Jul 2026</p></li>
+              <li><h4>Participant, TryHards Launching CTF</h4><p>Capture the Flag competition · Sep 2026</p></li>
+            </ul>
+          </details>
+          <details name="background-notes">
+            <summary>Certification &amp; training<span class="note-toggle" aria-hidden="true"></span></summary>
+            <ul class="credentials">
+              <li><h4>Trainer – PHP Web Programming</h4><p>Rainusa Training Center &amp; Certification · Sep 2026</p></li>
+              <li><h4>Backend Developer Training</h4><p>MySkill.id · Sep 2023</p></li>
+            </ul>
+          </details>
         </div>
       </div>
     </section>

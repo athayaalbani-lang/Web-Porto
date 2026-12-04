@@ -56,6 +56,71 @@ for (const project of projects) {
   });
 }
 
+const storySelectors = new Map();
+for (const group of document.querySelectorAll("[data-stories]")) {
+  const controls = group.querySelector("[data-story-tabs]");
+  const tabs = Array.from(controls.querySelectorAll("button[aria-controls]"));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+  const vertical = controls.dataset.orientation === "vertical";
+  let current = -1;
+  let transitions = [];
+
+  function selectStory(index, { focus = false, animate = true } = {}) {
+    if (focus) tabs[index].focus();
+    if (current === index) return;
+    current = index;
+    transitions.forEach((transition) => transition.cancel());
+    transitions = [];
+
+    for (const [position, tab] of tabs.entries()) {
+      const selected = position === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[position].hidden = !selected;
+    }
+
+    if (!animate || reducedMotion.matches) return;
+    const panel = panels[index];
+    const easing = "cubic-bezier(.2,.75,.26,1)";
+    transitions.push(panel.animate(
+      [{ opacity: .25, translate: "0 10px" }, { opacity: 1, translate: "0 0" }],
+      { duration: 380, easing }
+    ));
+    const photo = panel.querySelector(".about-image img");
+    if (photo) {
+      transitions.push(photo.animate([{ scale: 1.06 }, { scale: 1 }], { duration: 570, easing }));
+    }
+  }
+
+  controls.setAttribute("role", "tablist");
+  if (vertical) controls.setAttribute("aria-orientation", "vertical");
+  for (const [index, tab] of tabs.entries()) {
+    const panel = panels[index];
+    tab.setAttribute("role", "tab");
+    panel.setAttribute("role", "tabpanel");
+    panel.tabIndex = 0;
+    storySelectors.set(panel.id, () => selectStory(index));
+    tab.addEventListener("click", () => selectStory(index));
+  }
+
+  controls.addEventListener("keydown", (event) => {
+    if (!tabs.includes(event.target)) return;
+    const previous = vertical ? "ArrowUp" : "ArrowLeft";
+    const next = vertical ? "ArrowDown" : "ArrowRight";
+    const move = { [previous]: (current + tabs.length - 1) % tabs.length, [next]: (current + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (!Object.hasOwn(move, event.key)) return;
+    event.preventDefault();
+    selectStory(move[event.key], { focus: true });
+  });
+
+  selectStory(0, { animate: false });
+  controls.hidden = false;
+}
+
+for (const link of document.querySelectorAll("[data-open-story]")) {
+  link.addEventListener("click", () => storySelectors.get(link.dataset.openStory)?.());
+}
+
 const navigation = Array.from(document.querySelectorAll(".nav nav a, .nav-contact"), (link) => ({
   link,
   section: document.querySelector(link.hash),
