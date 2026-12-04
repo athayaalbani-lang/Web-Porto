@@ -1,90 +1,123 @@
-const projects = {
-  "alethia-web": {
-    title: "ALETHIA Web", category: "Web · Security awareness",
-    description: "ALETHIA is a browser-based learning platform that helps people recognize phishing. Learners practice responding to interactive scenarios in Indonesian and English.",
-    role: "I led Team PTIhhhh in building ALETHIA. Our team placed in the Top 30 at HackNusa 2026.",
-    links: [["Open live demo", "https://alethia-cyber-learning.netlify.app/"], ["HackNusa post", "https://www.linkedin.com/feed/update/urn:li:activity:7534157987851059200/"]]
-  },
-  warva: {
-    title: "WARVA", category: "Game · C++ and OpenGL",
-    description: "WARVA is a single-player 3D management game about running a Javanese warung. Players stock ingredients, serve orders, hire staff, and manage parking. Weather and events change how each shift plays out.",
-    role: "I implemented staff hiring, customer vehicles, parking revenue, and dynamic weather and day–night lighting.",
-    links: [["View GitHub repository", "https://github.com/Khelvinad/warva"]]
-  },
-  "alethia-mobile": {
-    title: "ALETHIA Mobile", category: "Android · Cybersecurity learning",
-    description: "ALETHIA Mobile brings the cybersecurity learning project to Android. The native app uses Kotlin and Jetpack Compose, with a Next.js API and Supabase backend.",
-    role: "I contributed to the development of the Android version as part of the ALETHIA team.",
-    links: [["View GitHub repository", "https://github.com/OzoraRR/Alethia-Mobile"]]
-  },
-  sitandur: {
-    title: "SiTandur", category: "Web · PHP and Supabase",
-    description: "SiTandur connects farm managers with day laborers. Managers post jobs and review applicants. Workers can filter openings, claim an available slot, and contact the farm manager through WhatsApp.",
-    role: "I built the PHP application with Supabase and PostgreSQL and configured its Docker-based deployment on Vercel.",
-    links: [["Open live demo", "https://sitandur-abyurafif.vercel.app/"], ["View GitHub repository", "https://github.com/abyurafif/SiTandur"]]
-  }
-};
-
 const filters = document.querySelector(".filters");
-const cards = Array.from(document.querySelectorAll("[data-project]"));
+const projects = Array.from(document.querySelectorAll("[data-project]"));
+const preview = document.querySelector(".project-preview");
+const previewContent = preview.querySelector(".preview-content");
+const previewTitle = preview.querySelector(".preview-title");
+const previewLabel = preview.querySelector(".preview-label");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let previewAnimation;
+
+function showPreview(project) {
+  if (!project || preview.dataset.active === project.dataset.project) return;
+  preview.dataset.active = project.dataset.project;
+  previewTitle.textContent = project.querySelector(".project-name").textContent;
+  previewLabel.textContent = project.dataset.preview;
+  previewAnimation?.cancel();
+
+  if (!reducedMotion.matches) {
+    previewAnimation = previewContent.animate(
+      [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 340, easing: "cubic-bezier(.2,.75,.26,1)" }
+    );
+  }
+}
+
 filters.hidden = false;
 filters.addEventListener("click", (event) => {
   const button = event.target.closest("[data-filter]");
   if (!button) return;
-  const filter = button.dataset.filter;
+
   for (const control of filters.querySelectorAll("button")) {
     control.setAttribute("aria-pressed", String(control === button));
   }
-  let shown = 0;
-  for (const card of cards) {
-    card.hidden = filter !== "all" && filter !== card.dataset.category;
-    if (!card.hidden) shown++;
-  }
-  document.querySelector("#filter-result").textContent = `${shown} ${shown === 1 ? "project" : "projects"} shown`;
+
+  const filter = button.dataset.filter;
+  const visible = projects.filter((project) => {
+    project.hidden = filter !== "all" && project.dataset.category !== filter;
+    if (project.hidden) project.open = false;
+    return !project.hidden;
+  });
+
+  const selection = visible.find((project) => project.dataset.project === preview.dataset.active);
+  showPreview(selection ?? visible[0]);
+  document.querySelector("#filter-result").textContent =
+    `${visible.length} ${visible.length === 1 ? "project" : "projects"} shown`;
 });
 
-const dialog = document.querySelector(".project-dialog");
-if (typeof dialog.showModal === "function") {
-  let opener;
-  const closeButton = dialog.querySelector(".dialog-close");
-  for (const card of cards) {
-    const button = card.querySelector(".project-open");
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      const project = projects[card.dataset.project];
-      opener = button;
-      document.querySelector("#detail-title").textContent = project.title;
-      document.querySelector("#detail-category").textContent = project.category;
-      document.querySelector("#detail-description").textContent = project.description;
-      document.querySelector("#detail-role").textContent = project.role;
-      const links = project.links.map(([label, url], index) => {
-        const link = document.createElement("a");
-        link.textContent = label;
-        link.href = url;
-        link.className = `button ${index === 0 ? "primary" : "outline"}`;
-        return link;
-      });
-      document.querySelector("#detail-links").replaceChildren(...links);
-      dialog.showModal();
-      closeButton.focus();
-    });
-  }
-  closeButton.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+for (const project of projects) {
+  const summary = project.querySelector("summary");
+  summary.addEventListener("pointerenter", () => showPreview(project));
+  summary.addEventListener("focus", () => showPreview(project));
+  project.addEventListener("toggle", () => {
+    if (project.open) showPreview(project);
   });
-  dialog.addEventListener("close", () => opener?.focus());
 }
 
-const hero = document.querySelector(".hero");
-if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
-  hero.addEventListener("pointermove", (event) => {
-    const bounds = hero.getBoundingClientRect();
-    hero.style.setProperty("--drift-x", `${((event.clientX - bounds.left) / bounds.width - .5) * 20}px`);
-    hero.style.setProperty("--drift-y", `${((event.clientY - bounds.top) / bounds.height - .5) * 16}px`);
-  });
-  hero.addEventListener("pointerleave", () => {
-    hero.style.removeProperty("--drift-x");
-    hero.style.removeProperty("--drift-y");
+const navigation = Array.from(document.querySelectorAll(".nav nav a, .nav-contact"), (link) => ({
+  link,
+  section: document.querySelector(link.hash),
+}));
+const progress = document.querySelector(".scroll-progress");
+let framePending = false;
+
+function updateScroll() {
+  framePending = false;
+  const range = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0})`;
+
+  const headerBottom = document.querySelector(".header").getBoundingClientRect().bottom + 32;
+  const active = range > 0 && scrollY >= range - 12
+    ? navigation.at(-1)
+    : navigation.findLast(({ section }) => section.getBoundingClientRect().top <= headerBottom);
+  for (const item of navigation) {
+    if (item === active) item.link.setAttribute("aria-current", "location");
+    else item.link.removeAttribute("aria-current");
+  }
+}
+
+function queueScrollUpdate() {
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(updateScroll);
+}
+
+addEventListener("scroll", queueScrollUpdate, { passive: true });
+addEventListener("resize", queueScrollUpdate);
+addEventListener("load", queueScrollUpdate, { once: true });
+queueScrollUpdate();
+
+const homeLink = document.querySelector(".brand");
+for (const link of document.querySelectorAll('a[href="#top"]')) {
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== "#top") history.pushState(null, "", "#top");
+    homeLink.focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
   });
 }
+
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add("is-visible");
+      observer.unobserve(target);
+    }
+  }, { threshold: .08 });
+  for (const element of document.querySelectorAll("[data-reveal]")) observer.observe(element);
+  document.documentElement.classList.add("motion-reveal");
+}
+
+const portrait = document.querySelector(".hero-portrait");
+const canTilt = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+portrait.addEventListener("pointermove", (event) => {
+  if (!canTilt.matches || event.pointerType === "touch") return;
+  const bounds = portrait.getBoundingClientRect();
+  portrait.style.setProperty("--portrait-x", `${((event.clientX - bounds.left) / bounds.width - .5) * -16}px`);
+  portrait.style.setProperty("--portrait-y", `${((event.clientY - bounds.top) / bounds.height - .5) * -16}px`);
+});
+portrait.addEventListener("pointerleave", () => {
+  portrait.style.removeProperty("--portrait-x");
+  portrait.style.removeProperty("--portrait-y");
+});

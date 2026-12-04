@@ -3,75 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b14">
-  <meta name="description" content="Athaya Ra’uf Al-Albani, an Informatics Engineering student working across web development, security awareness, and interactive software.">
-  <meta property="og:title" content="Athaya Albani — Portfolio">
+  <meta name="theme-color" content="#f3f1ed">
+  <meta name="description" content="Athaya Ra'uf Al - Albani, an Informatics Engineering student working across web development, security awareness, and interactive software.">
+  <meta property="og:title" content="Athaya Ra'uf Al - Albani — Portfolio">
   <meta property="og:description" content="Selected software projects, experience, and contact.">
-  <title>Athaya Albani — Portfolio</title>
+  <title>Athaya Ra'uf Al - Albani — Portfolio</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div id="top" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header" id="top">
+  <header class="header">
     <div class="shell nav">
-      <a class="brand" href="#top" aria-label="Athaya Albani home"><span class="mark" aria-hidden="true">A<span></span></span><span>ATHAYA<br>ALBANI</span></a>
+      <a class="brand" href="#top" aria-label="Athaya Ra'uf Al - Albani home"><span class="mark" aria-hidden="true">AA</span><span>Athaya Ra'uf<br>Al - Albani</span></a>
       <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav>
-      <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">+</span></a>
+      <a class="nav-contact" href="#contact">Contact</a>
     </div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-visual" aria-hidden="true"><img src="assets/hero.webp" width="1536" height="1024" alt="" fetchpriority="high"><span></span></div>
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow hero-label"><span></span> Software development &amp; cybersecurity</p>
-          <h1 id="hero-title">Athaya<br><em>Albani.</em></h1>
-          <p class="hero-description">Informatics Engineering student building web experiences, security learning tools, and interactive software.</p>
-          <a class="button primary" href="#work">Explore my work <span aria-hidden="true">+</span></a>
+          <p class="eyebrow hero-label">Software development &amp; cybersecurity</p>
+          <h1 id="hero-title" aria-label="Athaya Ra'uf Al - Albani"><span class="name-line"><span>Athaya Ra'uf</span></span><span class="name-line"><em>Al - Albani</em></span></h1>
+          <p class="hero-description">Informatics Engineering student at Universitas Brawijaya. I build web applications, cybersecurity learning tools, and interactive software.</p>
+          <div class="hero-actions"><a class="button primary" href="#work">View projects</a><a class="button outline" href="https://github.com/athayaalbani-lang">GitHub profile</a></div>
+          <p class="hero-location">Malang, East Java, Indonesia</p>
         </div>
-        <div class="hero-foot"><span>Malang, Indonesia</span><span>Universitas Brawijaya</span></div>
+        <figure class="hero-portrait"><div class="portrait-frame"><img src="assets/athaya-portrait.jpeg" width="1066" height="1600" alt="Athaya Ra'uf Al - Albani in his navy Universitas Brawijaya blazer" fetchpriority="high"></div></figure>
       </div>
     </section>
 
-    <section id="work" class="shell section work" aria-labelledby="work-title">
-      <div class="section-intro">
-        <div><p class="eyebrow">Portfolio</p><h2 id="work-title">Selected work<span>.</span></h2></div>
+    <section id="work" class="section work" aria-labelledby="work-title">
+      <div class="shell">
+      <div class="section-intro" data-reveal>
+        <h2 id="work-title">Selected work<span>.</span></h2>
         <div class="filters" hidden aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="all">All</button><button type="button" aria-pressed="false" data-filter="web">Web</button><button type="button" aria-pressed="false" data-filter="mobile">Mobile</button><button type="button" aria-pressed="false" data-filter="game">Game</button></div>
       </div>
       <p id="filter-result" class="sr-only" aria-live="polite"></p>
-      <div class="project-grid">
-        <article class="project" data-category="web" data-project="alethia-web">
-          <div class="cover cover-cyber"><img src="assets/alethia.webp" width="1536" height="1024" alt="Concept illustration of a luminous envelope in a glass enclosure" loading="lazy"><span class="cover-label">Concept art</span></div>
-          <div class="project-text"><div><p class="project-type">Web · Security awareness</p><h3>ALETHIA Web</h3></div><button class="project-open" type="button" aria-label="View ALETHIA Web project" hidden>+</button></div>
-          <p class="project-summary">A bilingual learning platform where users practice recognizing phishing through interactive scenarios.</p>
-          <a class="project-link" href="https://alethia-cyber-learning.netlify.app/">Live demo</a>
-        </article>
-        <article class="project" data-category="game" data-project="warva">
-          <div class="cover cover-warva"><img src="assets/warva.webp" width="1536" height="1024" alt="Concept illustration of an Indonesian warung and customers at dusk" loading="lazy"><span class="cover-label">Concept art</span></div>
-          <div class="project-text"><div><p class="project-type">Game · C++ and OpenGL</p><h3>WARVA</h3></div><button class="project-open" type="button" aria-label="View WARVA project" hidden>+</button></div>
-          <p class="project-summary">A single-player 3D simulation of running a Javanese warung, from serving customers to hiring staff.</p>
-          <a class="project-link" href="https://github.com/Khelvinad/warva">GitHub repository</a>
-        </article>
-        <article class="project" data-category="mobile" data-project="alethia-mobile">
-          <div class="cover cover-mobile"><img src="assets/mobile.webp" width="1536" height="1024" alt="Concept illustration of a phone with a blue glass interface" loading="lazy"><span class="cover-label">Concept art</span></div>
-          <div class="project-text"><div><p class="project-type">Android · Cybersecurity learning</p><h3>ALETHIA Mobile</h3></div><button class="project-open" type="button" aria-label="View ALETHIA Mobile project" hidden>+</button></div>
-          <p class="project-summary">The native Android version of ALETHIA, built with Kotlin, Jetpack Compose, and a Next.js and Supabase backend.</p>
-          <a class="project-link" href="https://github.com/OzoraRR/Alethia-Mobile">GitHub repository</a>
-        </article>
-        <article class="project" data-category="web" data-project="sitandur">
-          <div class="cover cover-sitandur"><img src="assets/sitandur.webp" width="1536" height="1024" alt="Concept illustration of green agricultural terraces and paths" loading="lazy"><span class="cover-label">Concept art</span></div>
-          <div class="project-text"><div><p class="project-type">Web · PHP and Supabase</p><h3>SiTandur</h3></div><button class="project-open" type="button" aria-label="View SiTandur project" hidden>+</button></div>
-          <p class="project-summary">A marketplace that connects farm managers who post short-term openings with agricultural day laborers.</p>
-          <a class="project-link" href="https://sitandur-abyurafif.vercel.app/">Live demo</a>
-        </article>
+      <div class="project-workbench">
+        <div class="project-list">
+          <details name="portfolio-project" class="project" data-category="web" data-project="alethia-web" data-preview="Cybersecurity learning · Web">
+            <summary><span class="row-identity"><span class="project-type">Web · Security awareness</span><span class="project-name">ALETHIA Web</span></span><span class="toggle-glyph" aria-hidden="true"></span></summary>
+            <div class="project-body"><p>A bilingual web platform where learners practice identifying phishing through interactive scenarios in Indonesian and English.</p><p><strong>My role</strong> I led Team PTIhhhh in building the platform. We placed in the Top 30 at HackNusa 2026.</p><div class="project-links"><a href="https://alethia-cyber-learning.netlify.app/">Live demo</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534157987851059200/">HackNusa post</a></div></div>
+          </details>
+          <details name="portfolio-project" class="project" data-category="game" data-project="warva" data-preview="C++ · OpenGL · 3D simulation">
+            <summary><span class="row-identity"><span class="project-type">Game · C++ and OpenGL</span><span class="project-name">WARVA</span></span><span class="toggle-glyph" aria-hidden="true"></span></summary>
+            <div class="project-body"><p>A single-player 3D simulation of running a Javanese warung. Players stock ingredients, serve orders, hire staff, and manage parking across changing weather and events.</p><p><strong>My role</strong> I implemented staff hiring, customer vehicles, parking revenue, and dynamic weather and day–night lighting.</p><div class="project-links"><a href="https://github.com/Khelvinad/warva">GitHub repository</a></div></div>
+          </details>
+          <details name="portfolio-project" class="project" data-category="mobile" data-project="alethia-mobile" data-preview="Kotlin · Jetpack Compose · Android">
+            <summary><span class="row-identity"><span class="project-type">Android · Cybersecurity learning</span><span class="project-name">ALETHIA Mobile</span></span><span class="toggle-glyph" aria-hidden="true"></span></summary>
+            <div class="project-body"><p>The native Android version of ALETHIA, built with Kotlin and Jetpack Compose, with a Next.js API and Supabase backend.</p><p><strong>My role</strong> I contributed to the Android app as part of the ALETHIA team.</p><div class="project-links"><a href="https://github.com/OzoraRR/Alethia-Mobile">GitHub repository</a></div></div>
+          </details>
+          <details name="portfolio-project" class="project" data-category="web" data-project="sitandur" data-preview="PHP · Supabase · PostgreSQL">
+            <summary><span class="row-identity"><span class="project-type">Web · PHP and Supabase</span><span class="project-name">SiTandur</span></span><span class="toggle-glyph" aria-hidden="true"></span></summary>
+            <div class="project-body"><p>A marketplace for short-term agricultural work. Farm managers post openings and review applicants. Workers can filter jobs and claim available slots.</p><p><strong>My role</strong> I built the PHP application with Supabase and PostgreSQL and configured its Docker-based deployment on Vercel.</p><div class="project-links"><a href="https://sitandur-abyurafif.vercel.app/">Live demo</a><a href="https://github.com/abyurafif/SiTandur">GitHub repository</a></div></div>
+          </details>
+        </div>
+        <aside class="project-preview" data-active="alethia-web" aria-hidden="true">
+          <div class="preview-orbit"></div>
+          <div class="preview-content"><p class="preview-label">Cybersecurity learning · Web</p><p class="preview-title">ALETHIA Web</p></div>
+        </aside>
+      </div>
       </div>
     </section>
 
     <section id="about" class="about section" aria-labelledby="about-title">
-      <div class="shell about-grid">
-        <div><p class="eyebrow">About</p><h2 id="about-title">Athaya Ra’uf<br>Al-Albani<span>.</span></h2></div>
+      <div class="shell about-grid" data-reveal>
+        <div><p class="eyebrow">About</p><h2 id="about-title">A little about <em>me.</em></h2></div>
         <div class="about-copy"><p>I’m an Informatics Engineering student at Universitas Brawijaya in Malang. My work spans web development, cybersecurity education, and interactive projects. I’ve taught PHP web programming, helped build software in teams, and led both a hackathon team and a university community outreach team.</p>
           <p class="interest">I’m interested in cybersecurity and software development internship opportunities.</p>
           <ul class="skills" aria-label="Skills"><li>PHP</li><li>C++</li><li>Java</li><li>HTML &amp; CSS</li><li>Git &amp; GitHub</li><li>Web development</li><li>Team leadership</li></ul>
@@ -80,8 +82,8 @@
     </section>
 
     <section id="experience" class="shell section experience" aria-labelledby="experience-title">
-      <p class="eyebrow">Background</p><h2 id="experience-title">Experience<span>.</span></h2>
-      <div class="experience-grid">
+      <h2 id="experience-title" data-reveal>Experience<span>.</span></h2>
+      <div class="experience-grid" data-reveal>
         <div>
           <h3 class="small-heading">Work &amp; community</h3>
           <ul class="timeline">
@@ -111,11 +113,10 @@
       </div>
     </section>
     <section id="contact" class="contact section" aria-labelledby="contact-title">
-      <div class="shell contact-inner"><div><p class="eyebrow">Contact</p><h2 id="contact-title">Let’s talk<span>.</span></h2><p>For internship opportunities, project collaborations, or a conversation about web development and cybersecurity.</p></div>
-        <div class="contact-links"><a class="button primary" href="mailto:athayaalbani16@gmail.com">Email me <span aria-hidden="true">+</span></a><a class="button outline" href="https://www.linkedin.com/in/athayaalbani/">LinkedIn</a><a class="button outline" href="https://github.com/athayaalbani-lang">GitHub</a></div></div>
+      <div class="shell contact-inner" data-reveal><div><h2 id="contact-title">Let’s talk<span>.</span></h2><p>For internship opportunities, project collaborations, or a conversation about web development and cybersecurity.</p></div>
+        <div class="contact-links"><a class="button primary" href="mailto:athayaalbani16@gmail.com">Email me</a><a class="button outline" href="https://www.linkedin.com/in/athayaalbani/">LinkedIn</a><a class="button outline" href="https://github.com/athayaalbani-lang">GitHub</a></div></div>
     </section>
   </main>
-  <footer class="shell footer"><span>© 2026 Athaya Ra’uf Al-Albani</span><a href="#top">Back to top</a></footer>
-  <dialog class="project-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><button class="dialog-close" type="button" aria-label="Close project">×</button><p id="detail-category" class="eyebrow"></p><h2 id="detail-title"></h2><p id="detail-description"></p><h3>My contribution</h3><p id="detail-role"></p><div id="detail-links" class="detail-links"></div></div></dialog>
+  <footer class="shell footer"><span>© 2026 Athaya Ra'uf Al - Albani</span><a href="#top">Back to top</a></footer>
 </body>
 </html>
