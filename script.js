@@ -1,24 +1,27 @@
 const filters = document.querySelector(".filters");
 const projects = Array.from(document.querySelectorAll("[data-project]"));
 const preview = document.querySelector(".project-preview");
+const previewImage = preview.querySelector(".preview-image");
 const previewContent = preview.querySelector(".preview-content");
 const previewTitle = preview.querySelector(".preview-title");
 const previewLabel = preview.querySelector(".preview-label");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let previewAnimation;
+let previewAnimations = [];
 
 function showPreview(project) {
   if (!project || preview.dataset.active === project.dataset.project) return;
   preview.dataset.active = project.dataset.project;
+  previewImage.src = project.querySelector(".project-thumb").src;
   previewTitle.textContent = project.querySelector(".project-name").textContent;
   previewLabel.textContent = project.dataset.preview;
-  previewAnimation?.cancel();
+  previewAnimations.forEach((animation) => animation.cancel());
 
   if (!reducedMotion.matches) {
-    previewAnimation = previewContent.animate(
-      [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }],
-      { duration: 340, easing: "cubic-bezier(.2,.75,.26,1)" }
-    );
+    const timing = { duration: 340, easing: "cubic-bezier(.2,.75,.26,1)" };
+    previewAnimations = [
+      previewImage.animate([{ opacity: .35, scale: 1.045 }, { opacity: 1, scale: 1 }], timing),
+      previewContent.animate([{ opacity: 0, translate: "0 10px" }, { opacity: 1, translate: "0 0" }], timing),
+    ];
   }
 }
 
@@ -114,10 +117,14 @@ const canTilt = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-pref
 portrait.addEventListener("pointermove", (event) => {
   if (!canTilt.matches || event.pointerType === "touch") return;
   const bounds = portrait.getBoundingClientRect();
+  portrait.classList.add("is-lit");
+  portrait.style.setProperty("--light-x", `${event.clientX - bounds.left}px`);
+  portrait.style.setProperty("--light-y", `${event.clientY - bounds.top}px`);
   portrait.style.setProperty("--portrait-x", `${((event.clientX - bounds.left) / bounds.width - .5) * -16}px`);
   portrait.style.setProperty("--portrait-y", `${((event.clientY - bounds.top) / bounds.height - .5) * -16}px`);
 });
 portrait.addEventListener("pointerleave", () => {
+  portrait.classList.remove("is-lit");
   portrait.style.removeProperty("--portrait-x");
   portrait.style.removeProperty("--portrait-y");
 });
