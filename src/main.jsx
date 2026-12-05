@@ -2,11 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { aboutIntro, aboutStories, experienceIntro, experienceNotes, experienceStories, projects } from './content.jsx';
 import { media } from './media.js';
+import { Lanyard } from './Lanyard.jsx';
+import { HallOfFame } from './HallOfFame.jsx';
 import './style.css';
 import './scroll-story.css';
+import './lanyard-gallery.css';
 
 const name = "Athaya Ra'uf Al - Albani";
-const sections = [['top', 'Home'], ['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']];
+const sections = [['top', 'Home'], ['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['hall-of-fame', 'Hall of Fame'], ['contact', 'Contact']];
 
 function useScrollStory(progressRef) {
   const [active, setActive] = useState('top');
@@ -37,30 +40,31 @@ function useScrollStory(progressRef) {
   return active;
 }
 
-function Opening({ finished, onFinish }) {
+function Opening({ finished, onFinish, portraitRef }) {
   const [percentage, setPercentage] = useState(0);
   useEffect(() => {
     if (finished) return;
     const started = performance.now();
-    const portrait = document.querySelector('.portrait-frame img');
+    const portrait = portraitRef.current;
     let ready = !portrait;
-    let disposed = false;
     let frame;
     portrait?.decode().catch(() => {}).finally(() => { ready = true; });
     function tick(now) {
       const elapsed = now - started;
-      if ((ready && elapsed >= 820) || elapsed >= 1550) {
+      if ((ready && elapsed >= 640) || elapsed >= 1450) {
         setPercentage(100);
-        if (!disposed) onFinish();
+        onFinish();
         return;
       }
-      setPercentage(Math.min(98, Math.floor(100 * (1 - Math.pow(1 - Math.min(1, elapsed / 820), 1.6)))));
+      setPercentage(Math.min(98, Math.floor(100 * (1 - Math.pow(1 - Math.min(1, elapsed / 640), 1.6)))));
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
-    return () => { disposed = true; cancelAnimationFrame(frame); };
-  }, [finished, onFinish]);
+    return () => cancelAnimationFrame(frame);
+  }, [finished, onFinish, portraitRef]);
   return <div className={`opening${finished ? ' opening-done' : ''}`} aria-hidden="true">
+    <span className="opening-curtain" aria-hidden="true" />
+    <span className="opening-curtain" aria-hidden="true" />
     <div className="opening-inner"><span>ATHAYA / PORTFOLIO</span><strong>{percentage}<small>%</small></strong><i style={{ '--loaded': percentage / 100 }} /></div>
   </div>;
 }
@@ -83,34 +87,14 @@ function Header({ active }) {
   );
 }
 
-function Home() {
-  const portrait = useRef(null);
-  function aimLight(event) {
-    if (event.pointerType !== 'mouse' || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-    const target = portrait.current;
-    const bounds = target.getBoundingClientRect();
-    target.classList.add('is-lit');
-    target.style.setProperty('--light-x', `${event.clientX - bounds.left}px`);
-    target.style.setProperty('--light-y', `${event.clientY - bounds.top}px`);
-    target.style.setProperty('--portrait-x', `${((event.clientX - bounds.left) / bounds.width - .5) * -13}px`);
-    target.style.setProperty('--portrait-y', `${((event.clientY - bounds.top) / bounds.height - .5) * -13}px`);
-  }
-  function resetLight() {
-    const target = portrait.current;
-    target.classList.remove('is-lit');
-    target.style.removeProperty('--portrait-x');
-    target.style.removeProperty('--portrait-y');
-  }
+function Home({ portraitRef, opened }) {
   return (
-    <section id="top" className="hero" aria-labelledby="hero-title" onPointerMove={aimLight} onPointerLeave={resetLight}>
+    <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <figure className="hero-portrait" ref={portrait}>
-            <div className="portrait-frame"><img src={media('athaya-portrait.jpeg')} width="1066" height="1600" alt={`${name} in his Universitas Brawijaya blazer`} fetchPriority="high" /></div>
-            <span className="portrait-light" aria-hidden="true" />
-          </figure>
           <p className="eyebrow hero-label">Software development &amp; cybersecurity</p>
           <h1 id="hero-title"><span className="name-line">Athaya Ra'uf <em>Al - Albani</em></span></h1>
+          <Lanyard portraitRef={portraitRef} name={name} opened={opened} />
         </div>
         <div className="hero-rail">
           <p className="hero-description">Informatics Engineering student at Universitas Brawijaya.</p>
@@ -195,7 +179,10 @@ function About() {
   return (
     <section id="about" className="about section" aria-labelledby="about-title">
       <div className="shell about-layout" data-reveal>
-        {aboutIntro}
+        <div>
+          {aboutIntro}
+          <figure className="about-portrait"><img src={media('athaya-portrait.jpeg')} width="1066" height="1600" alt={`${name} in his Universitas Brawijaya blazer`} loading="lazy" /></figure>
+        </div>
         <div className="about-stories"><StoryTabs id="about" label="Explore how I work" items={aboutStories}>{(tabs, panels) => <>{tabs}{panels}</>}</StoryTabs></div>
       </div>
     </section>
@@ -227,6 +214,7 @@ function Contact() {
 
 function App() {
   const mainRef = useRef(null);
+  const portraitRef = useRef(null);
   const progress = useRef(null);
   const active = useScrollStory(progress);
   const [opened, setOpened] = useState(() => Boolean(location.hash) || matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -257,15 +245,16 @@ function App() {
   }, []);
   return (
     <div className={`site-layout${opened ? ' site-open' : ''}`}>
-      <Opening finished={opened} onFinish={finishOpening} />
+      <Opening finished={opened} onFinish={finishOpening} portraitRef={portraitRef} />
       <a className="skip" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
       <Header active={active} />
       <main id="main" ref={mainRef} tabIndex={-1}>
-        <Home />
+        <Home portraitRef={portraitRef} opened={opened} />
         <Work />
         <About />
         <Experience detail={detail} />
+        <HallOfFame />
         <Contact />
       </main>
       <footer className="shell footer"><span>© 2026 {name}</span><button type="button" onClick={() => window.scrollTo({ top: 0 })}>Back to top</button></footer>
