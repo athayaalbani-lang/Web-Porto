@@ -140,7 +140,7 @@ export function Lanyard({ portraitRef, name, opened }) {
             event.preventDefault();
             input.current?.(event.key);
           }}>
-            <span className="lanyard-top"><span>AA</span><span>UNIVERSITAS<br />BRAWIJAYA</span></span>
+            <span className="lanyard-top"><img className="pixel-mark" src={media('pixel-head.png')} width="512" height="512" alt="" draggable="false" /><span>UNIVERSITAS<br />BRAWIJAYA</span></span>
             <span className="lanyard-photo"><img ref={portraitRef} src={portrait} width="900" height="1600" alt="" fetchPriority="high" draggable="false" /></span>
             <span className="lanyard-name">{name}</span>
             <span className="lanyard-role">Informatics Engineering</span>

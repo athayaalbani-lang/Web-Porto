@@ -24,15 +24,19 @@ export const experienceNotes = (
             <summary>Education<span className="note-toggle" aria-hidden="true"></span></summary>
             <ul className="credentials"><li><h4>Universitas Brawijaya</h4><p>Informatics Engineering · Faculty of Computer Science</p><p>Aug 2024–Expected Aug 2028 · GPA 3.44</p></li></ul>
           </details>
+          <details name="background-notes">
+            <summary>Training<span className="note-toggle" aria-hidden="true"></span></summary>
+            <ul className="credentials"><li><h4>Backend Developer Training</h4><p>MySkill.id · Sep 2023</p></li></ul>
+          </details>
         </div>
 );
 
 export const achievements = [
-  { title: 'HackNusa National Hackathon', distinction: 'Top 30 Teams', issuer: 'Kaspersky and Telkom University', date: 'Oct 2026', year: '2026', category: 'Competition' },
-  { title: 'TEKRA AI & Data Innovation Challenge', distinction: 'Third Place', issuer: 'HMDTIF FILKOM UB', date: 'Jul 2026', year: '2026', category: 'Award' },
-  { title: 'PHP Web Programming', distinction: 'Trainer', issuer: 'Rainusa Training Center & Certification', date: 'Sep 2026', year: '2026', category: 'Certificate' },
-  { title: 'TryHards Launching CTF', distinction: 'Participant', issuer: 'Capture the Flag competition', date: 'Sep 2026', year: '2026', category: 'Competition' },
-  { title: 'Backend Developer Training', distinction: '', issuer: 'MySkill.id', date: 'Sep 2023', year: '2023', category: 'Training' },
+  { title: 'HackNusa National Hackathon', distinction: 'Top 30 Teams', issuer: 'Kaspersky and Telkom University', date: '3 Oct 2026', image: 'certificates/hacknusa-top-30.jpeg' },
+  { title: 'TEKRA AI & Data Innovation Challenge', distinction: 'Third Place', issuer: 'HMDTIF FILKOM UB', date: '16 May–13 Jun 2026', image: 'certificates/tekra-third-place.jpeg' },
+  { title: 'PHP Web Programming', distinction: 'Trainer', issuer: 'Rainusa Training Center & Certification', date: 'Sep 2026', image: 'certificates/rainusa-php-trainer.jpeg' },
+  { title: 'TryHards Launching CTF', distinction: 'Participant', issuer: 'TryHards Community', date: '29 Aug 2026', image: 'certificates/tryhards-ctf.jpeg' },
+  { title: 'HackNusa National Hackathon', distinction: 'Participation', issuer: 'Kaspersky and Telkom University', date: '3 Oct 2026', image: 'certificates/hacknusa-participation.jpeg' },
 ];
 
 export const projects = [

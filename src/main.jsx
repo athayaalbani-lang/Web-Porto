@@ -74,7 +74,7 @@ function Header({ active }) {
     <header className="header">
       <div className="shell nav">
         <a className="brand" href="#top" aria-label={`${name} home`} aria-current={active === 'top' ? 'location' : undefined}>
-          <span className="mark" aria-hidden="true">AA</span><span>Athaya<br />Al - Albani</span>
+          <span className="mark" aria-hidden="true"><img className="pixel-mark" src={media('pixel-head.png')} width="512" height="512" alt="" /></span><span>Athaya<br />Al - Albani</span>
         </a>
         <nav aria-label="Main navigation">
           {sections.slice(1, -1).map(([id, label]) => (
