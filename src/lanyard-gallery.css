@@ -21,6 +21,7 @@
   border: 0;
   background: transparent;
 }
+.lanyard-frame:focus-visible { outline: none; }
 .pixel-mark { width: 100%; height: auto; image-rendering: pixelated; }
 .brand .mark { overflow: hidden; background: #30252a; border-color: #aa7f6c; }
 .brand:hover .mark { background: #5a3c35; }

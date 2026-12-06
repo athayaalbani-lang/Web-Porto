@@ -437,6 +437,7 @@ function face(o, P, L) {
   };
   surface.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || drag !== null) return;
+    surface.dataset.pointerInput = "";
     m.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     rc.setFromCamera(m, C);
     const hit = fallback
@@ -485,7 +486,11 @@ function face(o, P, L) {
   for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
     surface.addEventListener(event, up);
   surface.addEventListener("dblclick", flip);
+  surface.addEventListener("blur", () => {
+    delete surface.dataset.pointerInput;
+  });
   surface.addEventListener("keydown", (event) => {
+    delete surface.dataset.pointerInput;
     if (!["Enter", " ", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
     if (event.key === "Enter" || event.key === " ") flip();

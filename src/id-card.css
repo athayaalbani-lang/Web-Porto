@@ -21,9 +21,16 @@ canvas.card-surface:active {
   cursor: grabbing;
 }
 
-.card-surface:focus-visible {
-  outline: 2px solid var(--cream);
+.card-surface {
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-surface:focus-visible:not([data-pointer-input]) {
+  outline: 2px solid #edbcab;
   outline-offset: -4px;
+}
+.card-surface[data-pointer-input]:focus {
+  outline: none;
 }
 .card-surface.grabbing {
   cursor: grabbing;
