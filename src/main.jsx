@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { aboutIntro, aboutStories, experienceIntro, experienceNotes, experienceStories, projects } from './content.jsx';
 import { media } from './media.js';
-import { Lanyard } from './Lanyard.jsx';
 import { HallOfFame } from './HallOfFame.jsx';
 import './style.css';
 import './scroll-story.css';
@@ -40,15 +39,17 @@ function useScrollStory(progressRef) {
   return active;
 }
 
-function Opening({ finished, onFinish, portraitRef }) {
+function Opening({ finished, onFinish, frameRef }) {
   const [percentage, setPercentage] = useState(0);
   useEffect(() => {
     if (finished) return;
     const started = performance.now();
-    const portrait = portraitRef.current;
-    let ready = !portrait;
+    let ready = false;
     let frame;
-    portrait?.decode().catch(() => {}).finally(() => { ready = true; });
+    function noteCardReady(event) {
+      if (event.origin === location.origin && event.source === frameRef.current?.contentWindow && event.data === 'athaya-id-card-ready') ready = true;
+    }
+    addEventListener('message', noteCardReady);
     function tick(now) {
       const elapsed = now - started;
       if ((ready && elapsed >= 640) || elapsed >= 1450) {
@@ -60,8 +61,11 @@ function Opening({ finished, onFinish, portraitRef }) {
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [finished, onFinish, portraitRef]);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener('message', noteCardReady);
+    };
+  }, [finished, onFinish, frameRef]);
   return <div className={`opening${finished ? ' opening-done' : ''}`} aria-hidden="true">
     <span className="opening-curtain" aria-hidden="true" />
     <span className="opening-curtain" aria-hidden="true" />
@@ -87,14 +91,14 @@ function Header({ active }) {
   );
 }
 
-function Home({ portraitRef, opened }) {
+function Home({ frameRef }) {
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="shell hero-inner">
         <div className="hero-copy">
           <p className="eyebrow hero-label">Software development &amp; cybersecurity</p>
           <h1 id="hero-title"><span className="name-line">Athaya Ra'uf <em>Al - Albani</em></span></h1>
-          <Lanyard portraitRef={portraitRef} name={name} opened={opened} />
+          <iframe className="lanyard-frame" ref={frameRef} src={`${import.meta.env.BASE_URL}id-card.html`} title="ID card 3D Athaya, bisa ditarik dan diputar" />
         </div>
         <div className="hero-rail">
           <p className="hero-description">Informatics Engineering student at Universitas Brawijaya.</p>
@@ -214,7 +218,7 @@ function Contact() {
 
 function App() {
   const mainRef = useRef(null);
-  const portraitRef = useRef(null);
+  const frameRef = useRef(null);
   const progress = useRef(null);
   const active = useScrollStory(progress);
   const [opened, setOpened] = useState(() => Boolean(location.hash) || matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -245,12 +249,12 @@ function App() {
   }, []);
   return (
     <div className={`site-layout${opened ? ' site-open' : ''}`}>
-      <Opening finished={opened} onFinish={finishOpening} portraitRef={portraitRef} />
+      <Opening finished={opened} onFinish={finishOpening} frameRef={frameRef} />
       <a className="skip" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
       <Header active={active} />
       <main id="main" ref={mainRef} tabIndex={-1}>
-        <Home portraitRef={portraitRef} opened={opened} />
+        <Home frameRef={frameRef} />
         <Work />
         <About />
         <Experience detail={detail} />
