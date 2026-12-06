@@ -8,6 +8,15 @@ const IL = asset("campus-mark.png");
 const WA = 195;
 const WB = 276;
 const NAME = "ATHAYA RA'UF AL-ALBANI";
+const palette = {
+  ink: "#151519",
+  shade: "#241c20",
+  panel: "#473238",
+  paper: "#f3f1ed",
+  copper: "#edbcab",
+  edge: "#7b4b38",
+};
+const portraitTone = "grayscale(1) sepia(.13) contrast(1.06)";
 const load = (s) =>
   new Promise((resolve, reject) => {
     const i = new Image();
@@ -30,8 +39,8 @@ function face(o, P, L) {
   c.height = 1200;
   const x = c.getContext("2d");
   x.scale(2, 2);
-  const CR = "#e9dfb8",
-    GO = "#d4af37",
+  const CR = palette.paper,
+    GO = palette.copper,
     ls = (v) => {
       if ("letterSpacing" in x) x.letterSpacing = v;
     };
@@ -39,9 +48,9 @@ function face(o, P, L) {
   rr(x, 0, 0, 360, 600, 20);
   x.clip();
   let g = x.createLinearGradient(0, 0, 0, 600);
-  g.addColorStop(0, "#0a0e22");
-  g.addColorStop(0.48, "#1b2552");
-  g.addColorStop(1, "#0a0f26");
+  g.addColorStop(0, palette.ink);
+  g.addColorStop(0.48, palette.panel);
+  g.addColorStop(1, palette.shade);
   x.fillStyle = g;
   x.fillRect(0, 0, 360, 600);
   x.fillStyle = "rgba(255,255,255,.07)";
@@ -76,7 +85,7 @@ function face(o, P, L) {
     [238, 140, 92, 198, 1],
   ].forEach(([X, Y, W, H, m]) => {
     x.save();
-    x.fillStyle = "#1a2860";
+    x.fillStyle = palette.panel;
     x.fillRect(X, Y, W, H);
     x.beginPath();
     x.rect(X, Y, W, H);
@@ -84,6 +93,7 @@ function face(o, P, L) {
     const iw = W * 1.9,
       ih = (iw * P.height) / P.width;
     x.globalAlpha = 0.42;
+    x.filter = portraitTone;
     if (m) {
       x.translate(X + W, 0);
       x.scale(-1, 1);
@@ -95,12 +105,12 @@ function face(o, P, L) {
     x.rect(X, Y, W, H);
     x.clip();
     g = x.createLinearGradient(0, Y, 0, Y + H);
-    g.addColorStop(0, "rgba(26,40,96,.67)");
-    g.addColorStop(1, "rgba(10,14,34,.8)");
+    g.addColorStop(0, "rgba(71,50,56,.55)");
+    g.addColorStop(1, "rgba(21,21,25,.8)");
     x.fillStyle = g;
     x.fillRect(X, Y, W, H);
     x.restore();
-    x.strokeStyle = "rgba(233,223,184,.8)";
+    x.strokeStyle = "rgba(237,188,171,.8)";
     x.lineWidth = 2;
     x.strokeRect(X + 1, Y + 1, W - 2, H - 2);
   });
@@ -108,7 +118,9 @@ function face(o, P, L) {
   t.width = o.w * 2;
   t.height = 680;
   const tx = t.getContext("2d");
+  tx.filter = portraitTone;
   tx.drawImage(P, 0, 0, t.width, t.height);
+  tx.filter = "none";
   tx.globalCompositeOperation = "destination-in";
   g = tx.createLinearGradient(0, 0, 0, 680);
   g.addColorStop(0.8, "#000");
@@ -134,7 +146,7 @@ function face(o, P, L) {
     x.shadowBlur = 12;
     x.shadowOffsetY = 6;
     rr(x, -w / 2, -h / 2, w, h, 5);
-    x.fillStyle = "rgba(10,14,34,.92)";
+    x.fillStyle = "rgba(21,21,25,.92)";
     x.fill();
     x.shadowColor = "transparent";
     x.strokeStyle = CR;
@@ -157,7 +169,7 @@ function face(o, P, L) {
     x.fillStyle = GO;
     rr(x, 5, 23, 36, 26, 5);
     x.fill();
-    x.fillStyle = "#0a0e22";
+    x.fillStyle = palette.ink;
     x.beginPath();
     x.arc(23, 34, 4, 0, 7);
     x.fill();
@@ -168,7 +180,7 @@ function face(o, P, L) {
     x.rotate((9 * Math.PI) / 180);
     x.translate(-24, -27);
     const sp = new Path2D("M24 3 5 10v15c0 13 8 21 19 26 11-5 19-13 19-26V10z");
-    x.fillStyle = "#141c3d";
+    x.fillStyle = palette.shade;
     x.fill(sp);
     x.strokeStyle = GO;
     x.lineWidth = 3;
@@ -183,18 +195,18 @@ function face(o, P, L) {
   x.textAlign = "left";
   x.textBaseline = "alphabetic";
   const nw = x.measureText(NAME).width + 28;
-  x.fillStyle = "#050713";
+  x.fillStyle = palette.ink;
   x.fillRect(16, 452, nw, 34);
   x.fillStyle = GO;
   x.fillRect(16, 452, 4, 34);
-  x.fillStyle = "#fff";
+  x.fillStyle = palette.paper;
   x.fillText(NAME, 32, 476);
   x.font = "400 " + o.fs + "px Anton,Impact,sans-serif";
   ls("0.5px");
   x.lineJoin = "round";
   x.lineWidth = 3.2;
   x.strokeStyle = CR;
-  x.fillStyle = "#0a0e22";
+  x.fillStyle = palette.ink;
   o.title.forEach((s, i) => {
     const y = 592 - o.bottom - (o.title.length - 1 - i) * 0.92 * o.fs;
     x.strokeText(s, 14, y);
@@ -298,7 +310,7 @@ function face(o, P, L) {
   const dl = new THREE.DirectionalLight(0xffffff, 1.2);
   dl.position.set(3, 4, 6);
   S.add(dl);
-  const dl2 = new THREE.DirectionalLight(0x88aaff, 0.8);
+  const dl2 = new THREE.DirectionalLight(palette.copper, 0.8);
   dl2.position.set(-4, -2, -5);
   S.add(dl2);
   const sh = new THREE.Shape(),
@@ -327,7 +339,7 @@ function face(o, P, L) {
     new THREE.Mesh(
       bg,
       new THREE.MeshStandardMaterial({
-        color: 0x1a2050,
+        color: palette.edge,
         metalness: 0.5,
         roughness: 0.3,
       }),
@@ -341,7 +353,7 @@ function face(o, P, L) {
   pb.rotation.y = Math.PI;
   inner.add(pf, pb);
   const mm = new THREE.MeshStandardMaterial({
-    color: 0xd0d5de,
+    color: palette.copper,
     metalness: 0.6,
     roughness: 0.28,
   });
@@ -355,9 +367,9 @@ function face(o, P, L) {
   sc.width = 64;
   sc.height = 512;
   const sx = sc.getContext("2d");
-  sx.fillStyle = "#0c0c0e";
+  sx.fillStyle = palette.shade;
   sx.fillRect(0, 0, 64, 512);
-  sx.fillStyle = "#fff";
+  sx.fillStyle = palette.paper;
   sx.font = "700 26px 'Barlow Condensed',sans-serif";
   sx.textBaseline = "middle";
   sx.save();
@@ -442,7 +454,6 @@ function face(o, P, L) {
       lastX = tx;
       moved = 0;
       t0 = performance.now();
-      document.getElementById("hint").style.opacity = 0;
     }
   });
   surface.addEventListener("pointermove", (e) => {
@@ -558,8 +569,8 @@ function face(o, P, L) {
   draw();
   parent.postMessage("athaya-id-card-ready", location.origin);
   requestAnimationFrame(loop);
-})().catch(() => {
-  document.getElementById("hint").textContent = "ID card tidak dapat dimuat.";
+})().catch((error) => {
+  console.error("ID card could not load", error);
   parent.postMessage("athaya-id-card-ready", location.origin);
 });
 

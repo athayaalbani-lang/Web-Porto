@@ -1,36 +1,15 @@
 :root {
-  --space: #02040d;
-  --cream: #e9dfb8;
+  --cream: #f3f1ed;
   box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --space: #02040d;
-  }
-}
-:root[data-theme="dark"] {
-  --space: #02040d;
 }
 html,
 body {
   height: 100%;
   margin: 0;
   overflow: hidden;
+  background: transparent;
 }
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-}
-body {
-  background:
-    radial-gradient(800px 600px at 20% 100%, #10245a, transparent 60%),
-    radial-gradient(1.3px 1.3px at 12% 20%, #fff8, transparent),
-    radial-gradient(1.3px 1.3px at 78% 14%, #fff7, transparent),
-    radial-gradient(1.5px 1.5px at 90% 58%, #fff7, transparent),
-    radial-gradient(1px 1px at 22% 80%, #fff6, transparent), var(--space);
-}
-canvas {
+canvas.card-surface {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -38,23 +17,8 @@ canvas {
   touch-action: none;
   cursor: grab;
 }
-canvas:active {
+canvas.card-surface:active {
   cursor: grabbing;
-}
-#hint {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  text-align: center;
-  font:
-    500 16px "Barlow Condensed",
-    sans-serif;
-  letter-spacing: 0.08em;
-  color: var(--cream);
-  opacity: 0.7;
-  pointer-events: none;
-  transition: opacity 0.6s;
 }
 
 .card-surface:focus-visible {
@@ -81,7 +45,7 @@ canvas:active {
   height: 100%;
   backface-visibility: hidden;
   border-radius: 5%;
-  box-shadow: 0 0 0 2px #1a2050;
+  box-shadow: 0 0 0 2px #7b4b38;
 }
 .fallback-front {
   transform: translateZ(1px);
@@ -95,9 +59,6 @@ canvas:active {
   left: -7px;
   width: 14px;
   transform-origin: 50% 0;
-  background: repeating-linear-gradient(#15171f 0 2px, #292b35 2px 3px);
-  border-inline: 1px solid #464b61;
-}
-#hint {
-  z-index: 2;
+  background: repeating-linear-gradient(#1d181b 0 2px, #443135 2px 3px);
+  border-inline: 1px solid #815c51;
 }

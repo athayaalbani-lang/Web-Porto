@@ -18,9 +18,8 @@
   width: min(82vw, 650px);
   height: clamp(320px, 54svh, 510px);
   margin: 8px auto 0;
-  border: 1px solid #746067;
-  border-radius: 12px;
-  background: #02040d;
+  border: 0;
+  background: transparent;
 }
 .pixel-mark { width: 100%; height: auto; image-rendering: pixelated; }
 .brand .mark { overflow: hidden; background: #30252a; border-color: #aa7f6c; }
