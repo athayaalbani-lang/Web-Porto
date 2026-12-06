@@ -407,6 +407,7 @@ function face(o, P, L) {
   pts[0].inv = 0;
   pts[5].inv = 0.5;
   const Ln = [0, 0.55, 0.55, 0.55, 0.55, CH / 2];
+  const dragReach = Ln.reduce((total, length) => total + length, 0) + .24;
   pts[5].p.x = 1.6;
   pts[5].o.x = 1.6;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -419,6 +420,10 @@ function face(o, P, L) {
     drag = null,
     tx = 0,
     ty = 0,
+    pullStart = 0,
+    pullTarget = 0,
+    pull = 0,
+    reportedPull = 0,
     off = { x: 0, y: 0 },
     lastX = 0,
     moved = 0,
@@ -435,6 +440,24 @@ function face(o, P, L) {
       y: r.origin.y + r.direction.y * t,
     };
   };
+  let attachment;
+  addEventListener("message", (event) => {
+    if (event.origin !== location.origin || event.source !== parent || event.data?.type !== "athaya-card-anchor") return;
+    const { x: clientX, y: clientY, travel } = event.data;
+    if (![clientX, clientY, travel].every(Number.isFinite)) return;
+    attachment = { clientX, clientY, travel };
+    const { x } = world(attachment);
+    const delta = x - pts[0].p.x;
+    for (const point of pts) {
+      point.p.x += delta;
+      point.o.x += delta;
+    }
+  });
+  function reportPull(amount) {
+    if (amount === reportedPull) return;
+    reportedPull = amount;
+    parent.postMessage({ type: "athaya-card-pull", amount }, location.origin);
+  }
   surface.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || drag !== null) return;
     surface.dataset.pointerInput = "";
@@ -452,6 +475,7 @@ function face(o, P, L) {
       off = { x: pts[5].p.x - q.x, y: pts[5].p.y - q.y };
       tx = pts[5].p.x;
       ty = pts[5].p.y;
+      pullStart = ty;
       lastX = tx;
       moved = 0;
       t0 = performance.now();
@@ -460,8 +484,16 @@ function face(o, P, L) {
   surface.addEventListener("pointermove", (e) => {
     if (drag !== e.pointerId) return;
     const q = world(e);
-    tx = q.x + off.x;
-    ty = q.y + off.y;
+    const root = pts[0].p;
+    const requestedY = q.y + off.y;
+    const dx = q.x + off.x - root.x;
+    const dy = Math.min(-CH / 2, requestedY - root.y);
+    const reach = Math.min(1, dragReach / Math.hypot(dx, dy));
+    tx = root.x + dx * reach;
+    ty = root.y + dy * reach;
+    pullTarget = !reduced.matches && attachment
+      ? Math.min(1, Math.max(0, (pullStart - requestedY) / 1.25)) * attachment.travel
+      : 0;
     w += (tx - lastX) * 0.15;
     moved += Math.abs(tx - lastX);
     lastX = tx;
@@ -480,7 +512,11 @@ function face(o, P, L) {
     if (drag !== e.pointerId) return;
     if (e.type === "pointerup" && moved < 0.06 && performance.now() - t0 < 350)
       w += 0.11;
+    const center = pts[5];
+    center.o.x += (center.p.x - center.o.x) * .65;
+    center.o.y = center.p.y;
     drag = null;
+    pullTarget = 0;
     surface.classList.remove("grabbing");
   }
   for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
@@ -498,6 +534,8 @@ function face(o, P, L) {
   });
   ty = pts[5].p.y;
   function step() {
+    pull += (pullTarget - pull) * .22;
+    if (Math.abs(pull - pullTarget) < .03) pull = pullTarget;
     for (let i = 1; i < 6; i++) {
       const a = pts[i];
       const vx = (a.p.x - a.o.x) * 0.993,
@@ -537,14 +575,17 @@ function face(o, P, L) {
     outer.position.set(c.x, c.y, 0);
     outer.rotation.z = Math.atan2(-(top.x - c.x), top.y - c.y);
     inner.rotation.y = yaw;
-    const cur = new THREE.CatmullRomCurve3(
-      [
-        new THREE.Vector3(0, 9, 0),
-        ...pts.slice(0, 5).map((a) => new THREE.Vector3(a.p.x, a.p.y, -0.02)),
-      ],
-      false,
-      "centripetal",
-    );
+    const renderedPull = Math.round(pull * 10) / 10;
+    const pin = attachment
+      ? world({ clientX: attachment.clientX, clientY: attachment.clientY + renderedPull })
+      : { x: pts[0].p.x, y: 9 };
+    reportPull(renderedPull);
+    const pinned = pts[0].p;
+    const strapPoints = pts.slice(0, 5).map(({ p }, i) => {
+      const weight = (1 - i / 4) ** 2;
+      return new THREE.Vector3(p.x + (pin.x - pinned.x) * weight, p.y + (pin.y - pinned.y) * weight, -0.02);
+    });
+    const cur = new THREE.CatmullRomCurve3(strapPoints, false, "centripetal");
     S.updateMatrixWorld(true);
     surface.dataset.side = Math.cos(yaw) < 0 ? "belakang" : "depan";
     if (fallback) {
@@ -552,8 +593,12 @@ function face(o, P, L) {
       return;
     }
     for (let i = 0; i <= N; i++) {
-      const p = cur.getPoint(i / N);
-      pos.set([p.x - 0.17, p.y, p.z, p.x + 0.17, p.y, p.z], i * 6);
+      const t = i / N;
+      const p = cur.getPoint(t);
+      const tangent = cur.getTangent(t);
+      const dx = -tangent.y * .17;
+      const dy = tangent.x * .17;
+      pos.set([p.x - dx, p.y - dy, p.z, p.x + dx, p.y + dy, p.z], i * 6);
     }
     geo.attributes.position.needsUpdate = true;
     R.render(S, C);
