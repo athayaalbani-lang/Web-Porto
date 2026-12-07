@@ -206,27 +206,24 @@ ul { margin: 0; padding: 0; list-style: none; }
 .experience-story { min-width: 0; }
 .experience-story:first-child { grid-column: 1 / -1; }
 .experience-story:nth-child(3) { margin-top: clamp(18px, 5vw, 70px); }
-.experience-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.experience-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; background: #282328; }
-.experience-photo:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
-.experience-story:first-child .experience-photo:first-child { aspect-ratio: 7 / 3; }
-.experience-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.experience-photo figcaption { position: absolute; inset: auto 0 0; padding: 8px 10px; color: var(--night-text); background: #17161be6; font-size: .8rem; }
-.experience-photo--empty {
+.experience-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   --glow: #725248;
   background: radial-gradient(ellipse at var(--spot, 64%) 28%, var(--glow), transparent 70%), #211e23;
   border: 1px solid #9a746653;
 }
 .experience-photo--doko { --spot: 24%; --glow: #66524b; }
 .experience-photo--campus { --spot: 80%; --glow: #655157; }
-.experience-photo--empty::before {
+.experience-photo::before {
   content: "";
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(0deg, transparent 0 43px, #e3aa9419 44px 45px), repeating-linear-gradient(90deg, transparent 0 43px, #e3aa9419 44px 45px);
   mask-image: radial-gradient(ellipse at var(--spot, 64%) 25%, #000 2%, transparent 83%);
 }
-.experience-photo--empty::after {
+.experience-photo::after {
   content: "";
   position: absolute;
   inset: 17% 18%;
@@ -309,7 +306,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .experience-intro > p { max-width: 36ch; }
   .experience-gallery { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .experience-story:nth-child(3) { margin-top: 0; }
-  .experience-story:first-child .experience-photo:first-child { aspect-ratio: 16 / 10; }
   .experience-notes { margin-top: 23px; }
   .project-preview { display: none; }
   .project summary { grid-template-columns: 74px minmax(0, 1fr) 36px; gap: 10px; }

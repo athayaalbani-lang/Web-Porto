@@ -4,6 +4,7 @@ import { media, siteLink } from './media.js';
 import { SiteHeader } from './SiteHeader.jsx';
 import { AboutBoot, ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
 import { ScrollFragments } from './ScrollFragments.jsx';
+import { PhotoSlides, teachingPhotos } from './PhotoSlides.jsx';
 import './style.css';
 import './about-pages.css';
 
@@ -29,9 +30,7 @@ const stories = {
     subject: 'PHP web programming',
     title: 'Learn by doing.',
     intro: 'At PT Rainusa, I taught PHP web programming remotely and mentored learners as they worked through the material.',
-    image: 'certificates/rainusa-php-trainer.jpeg',
-    alt: 'Rainusa certificate for Athaya as a PHP web programming trainer',
-    caption: 'Rainusa Training Center & Certification · September 2026',
+    photos: teachingPhotos,
     entries: [
       ['The role', 'PHP Web Programming Instructor at PT Rainusa, from August to September 2026.'],
       ['What teaching taught me', 'Explaining code to learners gave me practice breaking a technical idea into steps someone else can follow.'],
@@ -114,10 +113,12 @@ function StoryPage({ current, story }) {
           <h1 id="story-title">{story.title}</h1>
           <p className="profile-description">{story.intro}</p>
         </div>
-        <figure className={`profile-story-image profile-story-image--${current}`}>
-          <img src={media(story.image)} alt={story.alt} fetchPriority="high" />
-          <figcaption>{story.caption}</figcaption>
-        </figure>
+        {story.photos ? <PhotoSlides photos={story.photos} label="Rainusa teaching photos" priority /> : (
+          <figure className="profile-story-image">
+            <img src={media(story.image)} alt={story.alt} fetchPriority="high" />
+            <figcaption>{story.caption}</figcaption>
+          </figure>
+        )}
       </section>
       <section className="profile-details profile-shell" data-scroll-fragment aria-labelledby="story-details-title">
         <div className="profile-section-heading"><h2 id="story-details-title">{current === 'build' ? 'Selected projects.' : current === 'teach' ? 'At Rainusa.' : 'Teams I led.'}</h2></div>

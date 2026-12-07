@@ -6,6 +6,7 @@ import { media, siteLink } from './media.js';
 import { sections, SiteHeader } from './SiteHeader.jsx';
 import { HallOfFame } from './HallOfFame.jsx';
 import { ScrollFragments } from './ScrollFragments.jsx';
+import { PhotoSlides } from './PhotoSlides.jsx';
 import './style.css';
 import './scroll-story.css';
 import './lanyard-gallery.css';
@@ -212,14 +213,9 @@ function Experience() {
         <div className="experience-gallery">
           {experienceStories.map((item) => (
             <article key={item.id} id={`experience/${item.id}`} className="experience-story" data-scroll-fragment="card">
-              <div className="experience-media">
-                {item.photos.length > 0 ? item.photos.map((photo) => (
-                  <figure key={photo.image} className="experience-photo">
-                    <img src={media(photo.image)} alt={photo.alt} loading="lazy" decoding="async" />
-                    {photo.caption && <figcaption>{photo.caption}</figcaption>}
-                  </figure>
-                )) : <div className={`experience-photo experience-photo--empty experience-photo--${item.id}`} aria-hidden="true" />}
-              </div>
+              {item.photos.length > 0
+                ? <PhotoSlides photos={item.photos} label="Rainusa teaching photos" />
+                : <div className={`experience-photo experience-photo--${item.id}`} aria-hidden="true" />}
               <div className="experience-caption">
                 <p className="experience-meta">{item.context}</p>
                 <p className="experience-date">{item.date}</p>

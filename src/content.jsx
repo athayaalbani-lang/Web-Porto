@@ -1,5 +1,6 @@
 import React from "react";
 import { media } from "./media.js";
+import { teachingPhotos } from "./PhotoSlides.jsx";
 
 export const experienceIntro = (
   <header className="experience-intro" data-scroll-fragment>
@@ -81,7 +82,7 @@ export const projects = [
 ];
 
 export const experienceStories = [
-  { id: "rainusa", context: "PT Rainusa · Remote, Batam · Contract", date: "Aug–Sep 2026", photos: [], content: (<>
+  { id: "rainusa", context: "PT Rainusa · Remote, Batam · Contract", date: "Aug–Sep 2026", photos: teachingPhotos, content: (<>
               <h3>Teaching <em>PHP.</em></h3>
               <p>I worked as a PHP Web Programming Instructor. I taught web programming remotely and mentored learners as they worked through the material.</p>
     </>) },

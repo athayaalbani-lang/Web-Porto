@@ -79,7 +79,6 @@
 .profile-story-hero h1 { font-size: clamp(3.6rem, 7vw, 7.5rem); text-wrap: initial; }
 .profile-story-image { border: 1px solid #caa18e66; padding: 7px; background: #261e24; }
 .profile-story-image img { height: clamp(250px, 47svh, 470px); object-fit: cover; width: 100%; }
-.profile-story-image--teach img { object-fit: contain; }
 .profile-story-image figcaption { padding: 8px 5px 3px; color: #d1c9c7; }
 .profile-entries { margin: 0; border-top: 1px solid var(--profile-rule); }
 .profile-entries div { display: grid; grid-template-columns: minmax(0, .46fr) minmax(0, 1fr); gap: 17px; padding-block: 19px; border-bottom: 1px solid var(--profile-rule); }
