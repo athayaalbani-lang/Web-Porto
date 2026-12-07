@@ -1,31 +1,59 @@
 import { useEffect } from 'react';
+import { playGlitchAudio, setGlitchAudioOrder, unlockGlitchAudio } from './glitch-audio.js';
 import './scroll-fragments.css';
 
 const surfaceSelector = '[data-scroll-fragment]';
 
-export function ScrollFragments() {
+function mosaicFrames() {
+  const columns = 14;
+  const cell = 8;
+  const size = columns * cell;
+  const phases = Array.from({ length: 7 }, () => []);
+  for (let row = 0; row < columns; row += 1) {
+    for (let column = 0; column < columns; column += 1) {
+      // Mix the coordinates so neighboring pixels reveal in different frames.
+      const hash = Math.imul(column + 1, 0x45d9f3b) ^ Math.imul(row + 1, 0x27d4eb2d);
+      const phase = (hash >>> 0) % phases.length;
+      phases[phase].push(`M${column * cell} ${row * cell}h${cell}v${cell}h-${cell}z`);
+    }
+  }
+  return phases.map((_, index) => {
+    const path = phases.slice(0, index + 1).flat().join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"><path d="${path}"/></svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  });
+}
+
+export function ScrollFragments({ alternateSound = false }) {
   useEffect(() => {
+    setGlitchAudioOrder(alternateSound);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const seen = new WeakSet();
+    const entryDirections = new WeakMap();
+    const root = document.getElementById('root');
+    const frames = mosaicFrames();
 
     const entries = new IntersectionObserver((observations) => {
-      for (const { isIntersecting, target } of observations) {
-        if (!isIntersecting) continue;
-        entries.unobserve(target);
-        seen.add(target);
+      let soundDirection;
+      for (const { isIntersecting, target, boundingClientRect, rootBounds } of observations) {
+        if (!target.isConnected) continue;
+        if (!isIntersecting) {
+          const fromAbove = boundingClientRect.bottom <= (rootBounds?.top ?? 0);
+          entryDirections.set(target, fromAbove ? 'up' : 'down');
+          target.setAttribute('data-fragment-state', 'waiting');
+          continue;
+        }
+        if (target.getAttribute('data-fragment-state') !== 'waiting') continue;
+        if (target.matches(':focus-within')) {
+          target.removeAttribute('data-fragment-state');
+          continue;
+        }
         target.setAttribute('data-fragment-state', 'assembling');
+        soundDirection ??= entryDirections.get(target);
       }
+      if (soundDirection) playGlitchAudio(soundDirection);
     }, { rootMargin: '5% 0px 5% 0px' });
 
     function observe(surface) {
-      if (seen.has(surface) || surface.hasAttribute('data-fragment-state')) return;
-
-      const bounds = surface.getBoundingClientRect();
-      if (bounds.bottom > 0 && bounds.top < window.innerHeight * .93) {
-        seen.add(surface);
-        return;
-      }
-      surface.setAttribute('data-fragment-state', 'waiting');
       entries.observe(surface);
     }
 
@@ -45,7 +73,7 @@ export function ScrollFragments() {
     });
 
     function finish(event) {
-      if (event.animationName === 'fragment-assemble') {
+      if (event.animationName === 'fragment-assemble' && event.target.getAttribute('data-fragment-state') === 'assembling') {
         event.target.removeAttribute('data-fragment-state');
       }
     }
@@ -53,8 +81,6 @@ export function ScrollFragments() {
     function revealFocused(event) {
       const surface = event.target.closest('[data-fragment-state]');
       if (!surface) return;
-      entries.unobserve(surface);
-      seen.add(surface);
       surface.removeAttribute('data-fragment-state');
     }
 
@@ -66,14 +92,17 @@ export function ScrollFragments() {
         return;
       }
 
-      document.querySelectorAll(surfaceSelector).forEach(observe);
-      changes.observe(document.getElementById('root'), { childList: true, subtree: true });
+      frames.forEach((frame, index) => root.style.setProperty(`--fragment-frame-${index + 1}`, frame));
+      root.querySelectorAll(surfaceSelector).forEach(observe);
+      changes.observe(root, { childList: true, subtree: true });
     }
 
     syncPreference();
     motion.addEventListener('change', syncPreference);
     document.addEventListener('animationend', finish);
     document.addEventListener('focusin', revealFocused);
+    window.addEventListener('click', unlockGlitchAudio, { passive: true });
+    window.addEventListener('keydown', unlockGlitchAudio);
 
     return () => {
       entries.disconnect();
@@ -81,9 +110,12 @@ export function ScrollFragments() {
       motion.removeEventListener('change', syncPreference);
       document.removeEventListener('animationend', finish);
       document.removeEventListener('focusin', revealFocused);
+      window.removeEventListener('click', unlockGlitchAudio);
+      window.removeEventListener('keydown', unlockGlitchAudio);
       document.querySelectorAll('[data-fragment-state]').forEach((surface) => surface.removeAttribute('data-fragment-state'));
+      frames.forEach((_, index) => root.style.removeProperty(`--fragment-frame-${index + 1}`));
     };
-  }, []);
+  }, [alternateSound]);
 
   return null;
 }

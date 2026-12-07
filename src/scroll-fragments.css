@@ -5,10 +5,8 @@
     position: relative;
     --assemble-time: 560ms;
     animation: fragment-assemble var(--assemble-time) both;
-    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000),
-      linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000);
-    mask-position: 0% 23%, 25% 63%, 50% 36%, 75% 67%, 100% 29%;
-    mask-repeat: no-repeat;
+    mask-size: 112px 112px;
+    mask-repeat: repeat;
   }
 
   [data-scroll-fragment="card"][data-fragment-state="assembling"] { --assemble-time: 660ms; }
@@ -27,8 +25,8 @@
     font: 600 clamp(.56rem, 1.1vw, .78rem)/1.2 monospace;
     white-space: nowrap;
     background:
-      repeating-linear-gradient(0deg, transparent 0 11px, #ecaa9026 11px 12px),
-      repeating-linear-gradient(90deg, transparent 0 27px, #ecaa9026 27px 28px),
+      repeating-linear-gradient(0deg, transparent 0 7px, #ecaa9026 7px 8px),
+      repeating-linear-gradient(90deg, transparent 0 7px, #ecaa9026 7px 8px),
       linear-gradient(90deg, #211a20, #6d453d 76%, #211a20);
     animation: fragment-pixels var(--assemble-time) both;
   }
@@ -42,27 +40,22 @@
   [data-fragment-state="assembling"]:focus-within::after { display: none; }
 
   @keyframes fragment-assemble {
-    0% {
-      opacity: .6;
-      mask-size: 20.2% 10%, 20.2% 0%, 20.2% 17%, 20.2% 0%, 20.2% 24%;
-    }
-    25% {
-      opacity: .8;
-      mask-size: 20.2% 21%, 20.2% 7%, 20.2% 46%, 20.2% 23%, 20.2% 64%;
-    }
-    58% {
-      opacity: 1;
-      mask-size: 20.2% 91%, 20.2% 54%, 20.2% 87%, 20.2% 69%, 20.2% 100%;
-    }
-    87%, 100% {
-      opacity: 1;
-      mask-size: 20.2% 100%, 20.2% 100%, 20.2% 100%, 20.2% 100%, 20.2% 100%;
-    }
+    0% { opacity: .76; mask-image: var(--fragment-frame-1); }
+    14% { mask-image: var(--fragment-frame-2); }
+    28% { mask-image: var(--fragment-frame-3); }
+    42% { mask-image: var(--fragment-frame-4); }
+    56% { mask-image: var(--fragment-frame-5); }
+    70% { mask-image: var(--fragment-frame-6); }
+    84%, 100% { opacity: 1; mask-image: var(--fragment-frame-7); }
   }
 
   @keyframes fragment-pixels {
-    0% { opacity: .82; }
-    25% { opacity: .72; }
-    66%, 100% { opacity: 0; }
+    0% { opacity: .60; }
+    25% { opacity: .46; }
+    72%, 100% { opacity: 0; }
+  }
+
+  @media (max-width: 760px) {
+    [data-fragment-state="assembling"] { mask-size: 84px 84px; }
   }
 }

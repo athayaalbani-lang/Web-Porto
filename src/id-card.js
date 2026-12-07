@@ -282,7 +282,7 @@ function face(o, P, L) {
     C.position.set(
       0,
       0.3,
-      Math.max(13, 5.6 / (2 * Math.tan(Math.PI / 12) * (w / h))),
+      Math.max(13, 6.2 / (2 * Math.tan(Math.PI / 12) * (w / h))),
     );
     C.lookAt(0, 0.3, 0);
     C.updateProjectionMatrix();
@@ -335,16 +335,14 @@ function face(o, P, L) {
     curveSegments: 14,
   });
   bg.translate(0, 0, -0.05);
-  inner.add(
-    new THREE.Mesh(
-      bg,
-      new THREE.MeshStandardMaterial({
-        color: palette.edge,
-        metalness: 0.5,
-        roughness: 0.3,
-      }),
-    ),
-  );
+  const edgeMaterial = new THREE.MeshStandardMaterial({
+    color: palette.edge,
+    metalness: 0.5,
+    roughness: 0.3,
+    emissive: palette.copper,
+    emissiveIntensity: 0,
+  });
+  inner.add(new THREE.Mesh(bg, edgeMaterial));
   const gf = new THREE.PlaneGeometry(CW, CH),
     pf = new THREE.Mesh(gf, tex(cf)),
     pb = new THREE.Mesh(gf, tex(cb));
@@ -572,9 +570,26 @@ function face(o, P, L) {
   function draw() {
     const c = pts[5].p,
       top = pts[4].p;
-    outer.position.set(c.x, c.y, 0);
-    outer.rotation.z = Math.atan2(-(top.x - c.x), top.y - c.y);
+    const inclination = Math.atan2(c.x - top.x, top.y - c.y);
+    const cos = Math.abs(Math.cos(inclination));
+    const sin = Math.abs(Math.sin(inclination));
+    const yawCos = fallback ? 1 : Math.abs(Math.cos(yaw));
+    const yawSin = fallback ? 0 : Math.abs(Math.sin(yaw));
+    const halfWidth = CW / 2 + .09;
+    const halfHeight = CH / 2 + .46;
+    const faceWidth = halfWidth * yawCos + .12 * yawSin;
+    const nearestDepth = halfWidth * yawSin + .12 * yawCos;
+    const halfViewHeight = (C.position.z - nearestDepth) * Math.tan(Math.PI / 12);
+    const limitX = Math.max(0, halfViewHeight * C.aspect - faceWidth * cos - halfHeight * sin - .08);
+    const limitY = Math.max(0, halfViewHeight - faceWidth * sin - halfHeight * cos - .08);
+    const x = THREE.MathUtils.clamp(c.x, -limitX, limitX);
+    const y = THREE.MathUtils.clamp(c.y, C.position.y - limitY, C.position.y + limitY);
+    outer.position.set(x, y, 0);
+    outer.rotation.z = inclination;
     inner.rotation.y = yaw;
+    const keyboardFocus = drag === null && surface.matches(":focus-visible") && !surface.hasAttribute("data-pointer-input");
+    surface.toggleAttribute("data-keyboard-focus", keyboardFocus);
+    edgeMaterial.emissiveIntensity = keyboardFocus ? .85 : 0;
     const renderedPull = Math.round(pull * 10) / 10;
     const pin = attachment
       ? world({ clientX: attachment.clientX, clientY: attachment.clientY + renderedPull })
@@ -582,8 +597,13 @@ function face(o, P, L) {
     reportPull(renderedPull);
     const pinned = pts[0].p;
     const strapPoints = pts.slice(0, 5).map(({ p }, i) => {
-      const weight = (1 - i / 4) ** 2;
-      return new THREE.Vector3(p.x + (pin.x - pinned.x) * weight, p.y + (pin.y - pinned.y) * weight, -0.02);
+      const pinWeight = (1 - i / 4) ** 2;
+      const cardWeight = (i / 4) ** 2;
+      return new THREE.Vector3(
+        p.x + (pin.x - pinned.x) * pinWeight + (x - c.x) * cardWeight,
+        p.y + (pin.y - pinned.y) * pinWeight + (y - c.y) * cardWeight,
+        -0.02,
+      );
     });
     const cur = new THREE.CatmullRomCurve3(strapPoints, false, "centripetal");
     S.updateMatrixWorld(true);

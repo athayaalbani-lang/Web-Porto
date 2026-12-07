@@ -18,7 +18,7 @@
   position: relative;
   z-index: 1;
   display: block;
-  width: min(82vw, 650px);
+  width: min(100%, 900px);
   height: calc(clamp(320px, 54svh, 510px) + var(--lanyard-overlap));
   margin: calc(8px - var(--lanyard-overlap)) auto 0;
   border: 0;

@@ -149,7 +149,7 @@ function ProfileApp() {
   if (loading) return <AboutBoot onFinish={finishLoading} />;
   return (
   <div className="profile-site">
-    <ScrollFragments />
+    <ScrollFragments alternateSound={current !== 'build'} />
     <a className="skip" href="#profile-main">Skip to content</a>
     <SiteHeader active="about" insideProfile />
     <ProfileNavigation current={current} />

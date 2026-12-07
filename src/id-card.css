@@ -25,11 +25,7 @@ canvas.card-surface:active {
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.card-surface:focus-visible:not([data-pointer-input]) {
-  outline: 2px solid #edbcab;
-  outline-offset: -4px;
-}
-.card-surface[data-pointer-input]:focus {
+.card-surface:focus {
   outline: none;
 }
 .card-surface.grabbing {
@@ -53,6 +49,9 @@ canvas.card-surface:active {
   backface-visibility: hidden;
   border-radius: 5%;
   box-shadow: 0 0 0 2px #7b4b38;
+}
+.card-surface[data-keyboard-focus] .fallback-card canvas {
+  box-shadow: 0 0 0 2px #edbcab, 0 0 12px #edbcab70;
 }
 .fallback-front {
   transform: translateZ(1px);
