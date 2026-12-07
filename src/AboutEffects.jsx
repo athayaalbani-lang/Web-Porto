@@ -45,12 +45,12 @@ export function ProfileTerminal() {
   );
 }
 
-const glyphs = Array.from('01アイエオカキサシタナラ{}[]<>/');
-const streams = Array.from({ length: 15 }, (_, column) => ({
-  speed: 4300 + column * 283 % 3200,
-  offset: column * 1253 % 5100 + 900,
-  text: Array.from({ length: 16 }, (_, row) => glyphs[(column * 17 + row * 7) % glyphs.length]),
-}));
+const streams = [
+  ['import React;', 'const app = {}', 'await load()', 'return data;', 'git status', '0x00FF'],
+  ['npm run build', 'if (!data) {', '  return null;', '}', 'step += 1;', '10110100'],
+  ['async function', 'const profile =', '{ ready: true }', 'await render()', 'export default', 'git log -1'],
+  ['git diff', 'const node =', 'createRoot(node)', 'Math.min(x, y)', 'return <App />', '0b01010011'],
+];
 
 export function ProfilePortrait({ priority = false }) {
   const portrait = useRef(null);
@@ -59,17 +59,50 @@ export function ProfilePortrait({ priority = false }) {
     <figure className="profile-portrait" ref={portrait}>
       <img src={media('athaya-id-portrait.jpeg')} width="900" height="1600" alt="Athaya Ra'uf Al - Albani in his Universitas Brawijaya blazer" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
       <div className={`profile-matrix${visible ? ' is-running' : ''}`} aria-hidden="true">
-        {streams.map((stream, column) => (
+        {streams.map((lines, column) => (
           <span className="profile-stream" key={column} style={{
-            '--column': `${3 + column * 6.65}%`,
-            '--speed': `${stream.speed}ms`,
-            '--offset': `-${stream.offset}ms`,
+            '--speed': `${5800 + column * 550}ms`,
+            '--offset': `-${1300 + column * 1150}ms`,
           }}>
-            {stream.text.map((glyph, row) => <span key={row}>{glyph}</span>)}
+            {lines.map((line) => <span key={line}>{line}</span>)}
           </span>
         ))}
       </div>
       <figcaption>Universitas Brawijaya</figcaption>
     </figure>
+  );
+}
+
+const bootLog = [
+  ['01', '$ cd ~/portfolio/about', ''],
+  ['02', '$ load profile metadata', 'OK'],
+  ['03', '$ load portrait.jpeg', 'OK'],
+  ['04', '$ index build teach lead', 'OK'],
+  ['05', '$ render about', 'READY'],
+];
+
+export function AboutBoot({ onFinish }) {
+  useEffect(() => {
+    const timer = window.setTimeout(onFinish, 2950);
+    return () => window.clearTimeout(timer);
+  }, [onFinish]);
+
+  return (
+    <main className="about-boot" aria-label="Loading About">
+      <section className="about-boot-console" aria-labelledby="about-boot-title">
+        <header>
+          <h1 id="about-boot-title">Loading About</h1>
+          <button type="button" onClick={onFinish}>Skip intro <span aria-hidden="true">↗</span></button>
+        </header>
+        <ol className="about-boot-log" aria-hidden="true">
+          {bootLog.map(([number, command, status], index) => (
+            <li key={number} style={{ '--line-delay': `${index * 400 + 140}ms`, '--line-length': command.length }}>
+              <span>{number}</span><code>{command}</code><strong>{status}</strong>
+            </li>
+          ))}
+        </ol>
+        <div className="about-boot-meter" aria-hidden="true"><span /></div>
+      </section>
+    </main>
   );
 }

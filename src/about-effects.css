@@ -30,19 +30,65 @@
 }
 .profile-stream {
   position: absolute;
-  left: var(--column);
   top: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  font: 700 clamp(.64rem, 1.28vw, .96rem)/1 'Courier New', monospace;
+  align-items: start;
+  gap: 4px;
+  font: 700 clamp(.52rem, .86vw, .75rem)/1.1 'Courier New', monospace;
+  white-space: pre;
   color: #ffc0a3;
   text-shadow: 0 1px 2px #422014, 0 0 8px #f79e77;
   opacity: .82;
   mask-image: linear-gradient(transparent, #0009 55%, #000);
 }
+.profile-stream:nth-child(1) { left: 3%; }
+.profile-stream:nth-child(2) { left: 27%; }
+.profile-stream:nth-child(3) { left: 51%; }
+.profile-stream:nth-child(4) { left: 74%; }
 .profile-stream span:last-child { color: #fff1e7; text-shadow: 0 0 8px #ff764a, 0 0 2px #562c24; }
 .profile-portrait figcaption { z-index: 1; }
+
+body[data-about-page="about"] { background: #151519; }
+.about-boot {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 5vw, 52px);
+  background: radial-gradient(ellipse at 28% 70%, #372525, #151519 66%);
+  color: #f2e2d8;
+  font: clamp(.71rem, 1.65vw, 1.08rem)/1.55 'IBM Plex Mono', 'Courier New', monospace;
+}
+.about-boot-console {
+  width: min(100%, 610px);
+  border: 1px solid #9e6f606e;
+  background: #17151a;
+  box-shadow: 0 22px 65px #0c0a0e9c;
+}
+.about-boot-console header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px 15px;
+  padding: 12px clamp(12px, 3vw, 23px);
+  border-bottom: 1px solid #9e6f606e;
+  background: #292027;
+  color: #efb299;
+}
+.about-boot-console h1 { font: inherit; font-weight: 700; }
+.about-boot-console button { color: #f7e7e0; background: none; border: 0; font: inherit; padding: 3px; }
+.about-boot-console button:hover { color: #efb299; text-decoration: underline; }
+.about-boot-console button:focus-visible { outline-color: #efb299; }
+.about-boot-log { list-style: none; margin: 0; padding: 18px clamp(12px, 3vw, 23px); }
+.about-boot-log li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .65ch; }
+.about-boot-log li + li { margin-top: 8px; }
+.about-boot-log li > span { color: #c69a88; }
+.about-boot-log code { font: inherit; white-space: nowrap; overflow: hidden; }
+.about-boot-log strong { color: #efb299; font-size: .82em; letter-spacing: .06em; }
+.about-boot-meter { height: 2px; background: #443238; }
+.about-boot-meter span { display: block; height: 100%; background: #efb299; transform-origin: left; }
+
 @media (prefers-reduced-motion: no-preference) {
   .profile-terminal-line, .profile-terminal-ready { opacity: 0; }
   .profile-command { display: inline-block; width: 0; overflow: hidden; }
@@ -52,6 +98,11 @@
   .profile-terminal.is-running .profile-terminal-ready span { animation: terminal-line-on .8s step-end 1840ms 4; }
   .profile-stream { animation: matrix-stream var(--speed) linear var(--offset) infinite both paused; }
   .profile-matrix.is-running .profile-stream { animation-play-state: running; }
+  .about-boot-console { animation: about-boot-out .35s ease-in 2.6s both; }
+  .about-boot-log li { animation: terminal-line-on 1ms var(--line-delay) both; }
+  .about-boot-log code { animation: about-boot-type .36s steps(var(--line-length),end) var(--line-delay) both; }
+  .about-boot-log strong { animation: terminal-line-on 1ms calc(var(--line-delay) + .34s) both; }
+  .about-boot-meter span { animation: about-boot-progress 2.35s linear both; }
 }
 @media (prefers-reduced-motion: reduce) {
   .profile-terminal-bar button, .profile-matrix { display: none; }
@@ -59,7 +110,13 @@
 @keyframes terminal-line-on { from { opacity: 0; } to { opacity: 1; } }
 @keyframes terminal-type { to { width: calc(var(--chars) * 1ch); } }
 @keyframes matrix-stream { from { top: 0; transform: translateY(-105%); } to { top: 100%; transform: translateY(0); } }
+@keyframes about-boot-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes about-boot-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes about-boot-out { to { opacity: 0; transform: translateY(-10px); } }
 @media (max-width: 430px) {
   .profile-terminal { font-size: .68rem; }
   .home-about .profile-portrait img { height: clamp(315px, 85vw, 440px); }
+  .profile-stream:nth-child(2) { left: 36%; }
+  .profile-stream:nth-child(3) { left: 69%; }
+  .profile-stream:nth-child(4) { display: none; }
 }

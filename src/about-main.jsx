@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { media, siteLink } from './media.js';
-import { ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
+import { AboutBoot, ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
 import './style.css';
 import './about-pages.css';
 
@@ -149,7 +149,18 @@ function StoryPage({ current, story }) {
 const current = document.body.dataset.aboutPage;
 const story = stories[current];
 
-createRoot(document.getElementById('root')).render(
+function ProfileApp() {
+  const [loading, setLoading] = useState(() => current === 'about' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const finishLoading = useCallback(() => setLoading(false), []);
+
+  useEffect(() => {
+    if (!loading && current === 'about' && location.hash === '#how-i-work') {
+      document.getElementById('how-i-work')?.scrollIntoView();
+    }
+  }, [loading]);
+
+  if (loading) return <AboutBoot onFinish={finishLoading} />;
+  return (
   <div className="profile-site">
     <a className="skip" href="#profile-main">Skip to content</a>
     <ProfileHeader current={current} />
@@ -161,4 +172,7 @@ createRoot(document.getElementById('root')).render(
       <span>{name}</span>
     </footer>
   </div>
-);
+  );
+}
+
+createRoot(document.getElementById('root')).render(<ProfileApp />);
