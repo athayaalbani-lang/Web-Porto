@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { aboutIntro, aboutStories, experienceIntro, experienceNotes, experienceStories, projects } from './content.jsx';
-import { media } from './media.js';
+import { aboutIntro, experienceIntro, experienceNotes, experienceStories, projects } from './content.jsx';
+import { media, siteLink } from './media.js';
 import { HallOfFame } from './HallOfFame.jsx';
 import './style.css';
 import './scroll-story.css';
@@ -82,7 +82,7 @@ function Header({ active }) {
         </a>
         <nav aria-label="Main navigation">
           {sections.slice(1, -1).map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>
+            <a key={id} href={id === 'about' ? siteLink('about/') : `#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>
           ))}
         </nav>
         <a className="nav-contact" href="#contact" aria-current={active === 'contact' ? 'location' : undefined}>Contact <span aria-hidden="true">↗</span></a>
@@ -241,7 +241,11 @@ function About() {
           {aboutIntro}
           <figure className="about-portrait"><img src={media('athaya-portrait.jpeg')} width="1066" height="1600" alt={`${name} in his Universitas Brawijaya blazer`} loading="lazy" /></figure>
         </div>
-        <div className="about-stories"><StoryTabs id="about" label="Explore how I work" items={aboutStories}>{(tabs, panels) => <>{tabs}{panels}</>}</StoryTabs></div>
+        <div className="about-stories about-portal">
+          <p className="eyebrow">Profile</p>
+          <p>From building interactive projects to teaching PHP and leading teams.</p>
+          <a className="story-link" href={siteLink('about/')}>Explore my About page <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   );

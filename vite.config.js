@@ -8,6 +8,10 @@ export default defineConfig({
       input: {
         portfolio: fileURLToPath(new URL('./index.html', import.meta.url)),
         card: fileURLToPath(new URL('./id-card.html', import.meta.url)),
+        about: fileURLToPath(new URL('./about/index.html', import.meta.url)),
+        build: fileURLToPath(new URL('./about/build/index.html', import.meta.url)),
+        teach: fileURLToPath(new URL('./about/teach/index.html', import.meta.url)),
+        lead: fileURLToPath(new URL('./about/lead/index.html', import.meta.url)),
       },
     },
   },

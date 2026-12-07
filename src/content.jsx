@@ -90,36 +90,6 @@ export const projects = [
   },
 ];
 
-export const aboutStories = [
-  { id: "build", label: "Build", date: "", content: (<>
-      <figure className="about-image">
-                <img src={media("warva.webp")} alt="A miniature Javanese warung from the WARVA concept illustration" width="1250" height="703" loading="lazy" />
-                <figcaption>WARVA · Concept illustration</figcaption>
-              </figure>
-              <h3>Building things people can try.</h3>
-              <p>With WARVA, I worked on the systems players interact with every shift, from hiring staff to parking, weather, and lighting.</p>
-              <a className="story-link" href="#work">Explore my projects</a>
-    </>) },
-  { id: "teach", label: "Teach", date: "", content: (<>
-      <figure className="about-image about-image-portrait">
-                <img src={media("athaya-portrait.jpeg")} alt="Athaya Ra'uf Al - Albani in his Universitas Brawijaya blazer" width="1066" height="1600" loading="lazy" />
-                <figcaption>Athaya Ra'uf Al - Albani</figcaption>
-              </figure>
-              <h3>Teaching by doing.</h3>
-              <p>At PT Rainusa, I taught PHP web programming and mentored learners remotely. Teaching gave me practice explaining code clearly.</p>
-              <a className="story-link" href="#experience/rainusa">See my Rainusa experience</a>
-    </>) },
-  { id: "lead", label: "Lead", date: "", content: (<>
-      <figure className="about-image">
-                <img src={media("alethia.webp")} alt="Concept illustration of a glass envelope for ALETHIA" width="1250" height="703" loading="lazy" />
-                <figcaption>ALETHIA · Concept illustration</figcaption>
-              </figure>
-              <h3>Taking responsibility for the team.</h3>
-              <p>I led Team PTIhhhh in building ALETHIA for HackNusa. I also led a university outreach team in Doko, working alongside faculty advisors and village stakeholders.</p>
-              <a className="story-link" href="#experience/doko">See the Doko story</a>
-    </>) },
-];
-
 export const experienceStories = [
   { id: "rainusa", label: "PT Rainusa", date: "Aug–Sep 2026", content: (<>
       <p className="experience-meta">PT Rainusa · Remote, Batam · Contract</p>

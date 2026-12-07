@@ -185,6 +185,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .about .page-heading { max-width: 8.5ch; margin-bottom: 23px; }
 .about-intro > p:not(.eyebrow) { font-size: clamp(1.12rem, 1.7vw, 1.33rem); max-width: 37ch; line-height: 1.56; }
 .about-intro .about-interest { color: var(--muted); margin-top: 15px; }
+.about-portal { border-top: 1px solid var(--rule); padding-top: 22px; }
+.about-portal > p:not(.eyebrow) { max-width: 23ch; margin-bottom: 19px; font: 400 clamp(2rem, 4vw, 3.9rem)/1.06 var(--serif); }
 .skills { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 21px; padding-top: 12px; border-top: 1px solid var(--rule); }
 .skills li { font-size: .96rem; font-weight: 700; }
 
