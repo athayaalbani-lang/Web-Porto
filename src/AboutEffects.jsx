@@ -56,7 +56,7 @@ export function ProfilePortrait({ priority = false }) {
   const portrait = useRef(null);
   const visible = useVisible(portrait);
   return (
-    <figure className="profile-portrait" ref={portrait}>
+    <figure className="profile-portrait" ref={portrait} data-scroll-curve>
       <img src={media('athaya-id-portrait.jpeg')} width="900" height="1600" alt="Athaya Ra'uf Al - Albani in his Universitas Brawijaya blazer" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
       <div className={`profile-matrix${visible ? ' is-running' : ''}`} aria-hidden="true">
         {streams.map((lines, column) => (

@@ -21,7 +21,7 @@ export function HallOfFame() {
           {achievements.map((item) => (
             <li className="honor" key={item.image} data-reveal>
               <button type="button" className="honor-frame" aria-haspopup="dialog" aria-label={`View certificate: ${item.title}, ${item.distinction}`} onClick={() => setSelected(item)}>
-                <img src={media(item.image)} alt="" loading="lazy" decoding="async" />
+                <img src={media(item.image)} alt="" loading="lazy" decoding="async" data-scroll-curve />
                 <span className="honor-expand" aria-hidden="true">↗</span>
               </button>
               <div className="honor-caption">

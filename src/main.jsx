@@ -5,6 +5,7 @@ import { ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
 import { media, siteLink } from './media.js';
 import { sections, SiteHeader } from './SiteHeader.jsx';
 import { HallOfFame } from './HallOfFame.jsx';
+import { ScrollCurve } from './ScrollCurve.jsx';
 import './style.css';
 import './scroll-story.css';
 import './lanyard-gallery.css';
@@ -166,7 +167,7 @@ function Work() {
         <div className="project-gallery">
           {visible.map((project) => (
             <article key={project.id} className="gallery-card">
-              <figure className="gallery-image">
+              <figure className="gallery-image" data-scroll-curve>
                 <img src={media(project.image)} alt={project.alt} width="1250" height="703" loading="lazy" />
                 <figcaption>Concept illustration</figcaption>
               </figure>
@@ -182,38 +183,6 @@ function Work() {
         </div>
       </div>
     </section>
-  );
-}
-
-function StoryTabs({ id, label, items, initial, vertical = false, children }) {
-  const [selected, setSelected] = useState(() => Math.max(0, items.findIndex((item) => item.id === initial)));
-  const tabs = useRef([]);
-
-  function keydown(event) {
-    const previous = vertical ? 'ArrowUp' : 'ArrowLeft';
-    const next = vertical ? 'ArrowDown' : 'ArrowRight';
-    const moves = { [previous]: (selected + items.length - 1) % items.length, [next]: (selected + 1) % items.length, Home: 0, End: items.length - 1 };
-    if (!Object.hasOwn(moves, event.key)) return;
-    event.preventDefault();
-    setSelected(moves[event.key]);
-    tabs.current[moves[event.key]]?.focus();
-  }
-
-  return children(
-    <div className={`story-tabs ${id}-tabs`} role="tablist" aria-label={label} aria-orientation={vertical ? 'vertical' : 'horizontal'} onKeyDown={keydown}>
-      {items.map((item, position) => (
-        <button key={item.id} ref={(node) => { tabs.current[position] = node; }} id={`${id}-tab-${item.id}`} type="button" role="tab" aria-controls={`${id}-${item.id}`} aria-selected={position === selected} tabIndex={position === selected ? 0 : -1} onClick={() => setSelected(position)}>
-          {vertical ? <><span className="experience-tab-name">{item.label}</span><span className="experience-tab-date">{item.date}</span></> : item.label}
-        </button>
-      ))}
-    </div>,
-    <div className={`${id}-story-panels`}>
-      {items.map((item, position) => (
-        <article key={item.id} className={`${id}-story story-panel`} hidden={position !== selected} id={`${id}-${item.id}`} role="tabpanel" aria-labelledby={`${id}-tab-${item.id}`} tabIndex={0}>
-          {position === selected ? item.content : null}
-        </article>
-      ))}
-    </div>
   );
 }
 
@@ -235,12 +204,30 @@ function About() {
   );
 }
 
-function Experience({ detail }) {
+function Experience() {
   return (
     <section id="experience" className="experience section" aria-labelledby="experience-title">
-      <div className="shell" data-reveal>
+      <div className="shell">
         {experienceIntro}
-        <div className="experience-stage"><StoryTabs key={detail} id="experience" label="Explore my experience" items={experienceStories} initial={detail} vertical>{(tabs, panels) => <>{tabs}{panels}</>}</StoryTabs></div>
+        <div className="experience-gallery">
+          {experienceStories.map((item) => (
+            <article key={item.id} id={`experience/${item.id}`} className="experience-story">
+              <div className="experience-media">
+                {item.photos.length > 0 ? item.photos.map((photo) => (
+                  <figure key={photo.image} className="experience-photo" data-scroll-curve>
+                    <img src={media(photo.image)} alt={photo.alt} loading="lazy" decoding="async" />
+                    {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                  </figure>
+                )) : <div className={`experience-photo experience-photo--empty experience-photo--${item.id}`} data-scroll-curve aria-hidden="true" />}
+              </div>
+              <div className="experience-caption">
+                <p className="experience-meta">{item.context}</p>
+                <p className="experience-date">{item.date}</p>
+              </div>
+              <div className="experience-copy">{item.content}</div>
+            </article>
+          ))}
+        </div>
         {experienceNotes}
       </div>
     </section>
@@ -264,18 +251,14 @@ function App() {
   const progress = useRef(null);
   const active = useScrollStory(progress);
   const [opened, setOpened] = useState(() => Boolean(location.hash) || matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [detail, setDetail] = useState(() => location.hash.startsWith('#experience/') ? location.hash.split('/')[1] : undefined);
   const finishOpening = React.useCallback(() => setOpened(true), []);
 
   useEffect(() => {
     function followHash() {
       const hash = location.hash;
-      if (hash.startsWith('#experience/')) {
-        setDetail(hash.split('/')[1]);
-        document.getElementById('experience').scrollIntoView();
-      } else if (hash) {
-        document.getElementById(hash.slice(1))?.scrollIntoView();
-      }
+      if (!hash) return;
+      const target = document.getElementById(hash.slice(1));
+      (target ?? (hash.startsWith('#experience/') ? document.getElementById('experience') : null))?.scrollIntoView();
     }
     followHash();
     addEventListener('hashchange', followHash);
@@ -291,6 +274,7 @@ function App() {
   }, []);
   return (
     <div className={`site-layout${opened ? ' site-open' : ''}`}>
+      <ScrollCurve />
       <Opening finished={opened} onFinish={finishOpening} frameRef={frameRef} />
       <a className="skip" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
@@ -299,7 +283,7 @@ function App() {
         <Home frameRef={frameRef} />
         <Work />
         <About />
-        <Experience detail={detail} />
+        <Experience />
         <HallOfFame />
         <Contact />
       </main>

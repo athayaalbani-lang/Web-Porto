@@ -81,20 +81,15 @@ export const projects = [
 ];
 
 export const experienceStories = [
-  { id: "rainusa", label: "PT Rainusa", date: "Aug–Sep 2026", content: (<>
-      <p className="experience-meta">PT Rainusa · Remote, Batam · Contract</p>
+  { id: "rainusa", context: "PT Rainusa · Remote, Batam · Contract", date: "Aug–Sep 2026", photos: [], content: (<>
               <h3>Teaching <em>PHP.</em></h3>
               <p>I worked as a PHP Web Programming Instructor. I taught web programming remotely and mentored learners as they worked through the material.</p>
-              <span className="experience-foot">August–September 2026</span>
     </>) },
-  { id: "doko", label: "Doko outreach", date: "Jul–Aug 2026", content: (<>
-      <p className="experience-meta">Mahasiswa Membangun Desa · Doko, East Java</p>
+  { id: "doko", context: "Mahasiswa Membangun Desa · Doko, East Java", date: "Jul–Aug 2026", photos: [], content: (<>
               <h3>Working with <em>a village.</em></h3>
               <p>As team lead and village coordinator, I led a student outreach team and coordinated our work with faculty advisors and village stakeholders.</p>
-              <span className="experience-foot">July–August 2026</span>
     </>) },
-  { id: "campus", label: "Campus teams", date: "2024–2025", content: (<>
-      <p className="experience-meta">Universitas Brawijaya · Malang</p>
+  { id: "campus", context: "Universitas Brawijaya · Malang", date: "2024–2025", photos: [], content: (<>
               <h3>Working in <em>student teams.</em></h3>
               <p>I took on roles in communications, event coordination, and campus sports.</p>
               <ul className="campus-roles">

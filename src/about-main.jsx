@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { media, siteLink } from './media.js';
 import { SiteHeader } from './SiteHeader.jsx';
 import { AboutBoot, ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
+import { ScrollCurve } from './ScrollCurve.jsx';
 import './style.css';
 import './about-pages.css';
 
@@ -113,7 +114,7 @@ function StoryPage({ current, story }) {
           <h1 id="story-title">{story.title}</h1>
           <p className="profile-description">{story.intro}</p>
         </div>
-        <figure className={`profile-story-image profile-story-image--${current}`}>
+        <figure className={`profile-story-image profile-story-image--${current}`} data-scroll-curve>
           <img src={media(story.image)} alt={story.alt} fetchPriority="high" />
           <figcaption>{story.caption}</figcaption>
         </figure>
@@ -148,6 +149,7 @@ function ProfileApp() {
   if (loading) return <AboutBoot onFinish={finishLoading} />;
   return (
   <div className="profile-site">
+    <ScrollCurve />
     <a className="skip" href="#profile-main">Skip to content</a>
     <SiteHeader active="about" insideProfile />
     <ProfileNavigation current={current} />
