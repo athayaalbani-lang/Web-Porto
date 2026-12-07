@@ -1,0 +1,98 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #151519f4;
+  color: var(--night-text);
+  border-bottom: 1px solid #3e3c43;
+  backdrop-filter: blur(15px);
+}
+.site-header :focus-visible { outline-color: #efb299; }
+.site-header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "brand links contact";
+  align-items: center;
+  width: min(calc(100% - clamp(24px, 8vw, 112px)), 1280px);
+  min-height: calc(var(--site-header-height) - 1px);
+  margin-inline: auto;
+  gap: clamp(12px, 2.3vw, 32px);
+}
+.site-brand {
+  grid-area: brand;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.site-brand img {
+  width: 37px;
+  height: 37px;
+  border: 1px solid #aa7f6c;
+  border-radius: 8px;
+  background: #30252a;
+  image-rendering: pixelated;
+  transition: background .25s;
+}
+.site-brand:hover img { background: #5a3c35; }
+.site-header-nav {
+  grid-area: links;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(13px, 3.2vw, 45px);
+}
+.site-header-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.site-header-nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 7px;
+  height: 1px;
+  background: #efb299;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale .25s var(--ease);
+}
+.site-header-nav a:hover::after, .site-header-nav a[aria-current]::after { scale: 1; }
+.site-header-contact {
+  grid-area: contact;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: .33em;
+  min-height: 40px;
+  padding: 5px 14px;
+  border: 1px solid #85828a;
+  border-radius: 40px;
+  font-weight: 700;
+  transition: color .25s, background .25s;
+}
+.site-header-contact span { color: #edbcab; }
+.site-header-contact:hover, .site-header-contact[aria-current] { background: var(--night-text); color: var(--night); }
+.site-header-contact:hover span, .site-header-contact[aria-current] span { color: var(--signal); }
+
+@media (max-width: 740px) {
+  .site-header-inner {
+    grid-template: 55px 44px / minmax(0, 1fr) auto;
+    grid-template-areas: "brand contact" "links links";
+    column-gap: 12px;
+    row-gap: 0;
+  }
+  .site-brand img { width: 33px; height: 33px; }
+  .site-header-contact { min-height: 36px; padding-inline: 11px; font-size: .82rem; }
+  .site-header-nav {
+    justify-content: space-between;
+    border-top: 1px solid #3e3c43;
+    gap: 8px;
+  }
+  .site-header-nav a { min-height: 43px; font-size: clamp(.75rem, 3.3vw, .94rem); }
+}

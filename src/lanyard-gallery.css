@@ -7,7 +7,7 @@
 .opening-done .opening-curtain:nth-child(2) { transform: translateY(101%); }
 .opening-done .opening-inner { opacity: 0; transform: translateY(-10px); }
 
-.hero-inner { height: auto; min-height: calc(100svh - 76px); padding-block: clamp(24px, 5vh, 53px) 22px; }
+.hero-inner { height: auto; min-height: calc(100svh - var(--site-header-height)); padding-block: clamp(24px, 5vh, 53px) 22px; }
 .hero-copy { place-content: center; pointer-events: auto; }
 .hero-copy::before, .hero-copy::after { top: 61%; height: 67%; }
 .hero .hero-label { margin-bottom: 9px; }
@@ -32,9 +32,9 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-copy { --letter-pull: 0px !important; }
 }
-.pixel-mark { width: 100%; height: auto; image-rendering: pixelated; }
-.brand .mark { overflow: hidden; background: #30252a; border-color: #aa7f6c; }
-.brand:hover .mark { background: #5a3c35; }
+
+
+
 
 .about-portrait { width: min(65%, 235px); margin-top: 26px; overflow: hidden; border: 1px solid #a49b93; }
 .about-portrait img { aspect-ratio: 6 / 5; object-fit: cover; object-position: center 21%; filter: grayscale(1); }
@@ -101,15 +101,12 @@
 .certificate-dialog a { display: inline-block; margin-top: 12px; text-decoration: underline; text-underline-offset: 4px; font-size: .88rem; }
 html:has(.certificate-dialog[open]) { overflow: hidden; }
 
-@media (min-width: 761px) {
-  .nav nav { gap: clamp(14px, 3.2vw, 45px); }
-}
 @media (max-width: 760px) {
-  .header .shell { width: min(calc(100% - 24px), 1280px); }
-  .nav nav { gap: clamp(6px, 2vw, 16px); white-space: nowrap; }
-  .nav { gap: clamp(5px, 2vw, 16px); }
-  .nav-contact { padding-inline: clamp(6px, 1.6vw, 12px); }
-  .hero-inner { min-height: calc(100svh - 62px); }
+
+
+
+
+  .hero-inner { min-height: calc(100svh - var(--site-header-height)); }
   .hero-copy::before, .hero-copy::after { top: 58%; height: 76%; }
   .hero h1 { font-size: 8.8cqi; }
   .lanyard-frame { width: min(86vw, 470px); height: calc(clamp(335px, 49svh, 425px) + var(--lanyard-overlap)); }
@@ -117,9 +114,9 @@ html:has(.certificate-dialog[open]) { overflow: hidden; }
   .honor, .honor:nth-child(-n+2) { grid-column: span 1; }
 }
 @media (max-width: 480px) {
-  .nav nav { font-size: clamp(.62rem, 2.85vw, .79rem); }
-  .nav-contact { font-size: .72rem; }
-  .nav-contact span { display: none; }
+
+
+
   .honors-intro { align-items: start; flex-direction: column; gap: 10px; }
   .honors-grid { gap: 14px 12px; }
 }

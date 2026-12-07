@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { media, siteLink } from './media.js';
+import { SiteHeader } from './SiteHeader.jsx';
 import { AboutBoot, ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
 import './style.css';
 import './about-pages.css';
@@ -54,27 +55,12 @@ const stories = {
 
 function ProfileNavigation({ current }) {
   return (
-    <nav className="profile-nav" aria-label="Profile pages">
+    <nav className="profile-subnav profile-shell" aria-label="Profile pages">
       <a href={siteLink('about/')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
       {Object.entries(stories).map(([id, story]) => (
         <a key={id} href={siteLink(`about/${id}/`)} aria-current={current === id ? 'page' : undefined}>{story.label}</a>
       ))}
     </nav>
-  );
-}
-
-function ProfileHeader({ current }) {
-  return (
-    <header className="profile-header">
-      <div className="profile-shell">
-        <a className="profile-home" href={siteLink()} aria-label="Portfolio home">
-          <img src={media('pixel-head.png')} alt="" width="34" height="34" />
-          <span>Athaya <span>Al - Albani</span></span>
-        </a>
-        <ProfileNavigation current={current} />
-        <a className="profile-contact" href={siteLink('#contact')}>Contact <span aria-hidden="true">↗</span></a>
-      </div>
-    </header>
   );
 }
 
@@ -163,7 +149,8 @@ function ProfileApp() {
   return (
   <div className="profile-site">
     <a className="skip" href="#profile-main">Skip to content</a>
-    <ProfileHeader current={current} />
+    <SiteHeader active="about" insideProfile />
+    <ProfileNavigation current={current} />
     <main id="profile-main">
       {story ? <StoryPage current={current} story={story} /> : <AboutPage />}
     </main>

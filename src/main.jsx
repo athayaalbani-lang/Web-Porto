@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { experienceIntro, experienceNotes, experienceStories, projects } from './content.jsx';
 import { ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
 import { media, siteLink } from './media.js';
+import { sections, SiteHeader } from './SiteHeader.jsx';
 import { HallOfFame } from './HallOfFame.jsx';
 import './style.css';
 import './scroll-story.css';
@@ -10,7 +11,6 @@ import './lanyard-gallery.css';
 import './about-pages.css';
 
 const name = "Athaya Ra'uf Al - Albani";
-const sections = [['top', 'Home'], ['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['hall-of-fame', 'Hall of Fame'], ['contact', 'Contact']];
 
 function useScrollStory(progressRef) {
   const [active, setActive] = useState('top');
@@ -73,24 +73,6 @@ function Opening({ finished, onFinish, frameRef }) {
     <span className="opening-curtain" aria-hidden="true" />
     <div className="opening-inner"><span>ATHAYA / PORTFOLIO</span><strong>{percentage}<small>%</small></strong><i style={{ '--loaded': percentage / 100 }} /></div>
   </div>;
-}
-
-function Header({ active }) {
-  return (
-    <header className="header">
-      <div className="shell nav">
-        <a className="brand" href="#top" aria-label={`${name} home`} aria-current={active === 'top' ? 'location' : undefined}>
-          <span className="mark" aria-hidden="true"><img className="pixel-mark" src={media('pixel-head.png')} width="512" height="512" alt="" /></span><span>Athaya<br />Al - Albani</span>
-        </a>
-        <nav aria-label="Main navigation">
-          {sections.slice(1, -1).map(([id, label]) => (
-            <a key={id} href={id === 'about' ? siteLink('about/') : `#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>
-          ))}
-        </nav>
-        <a className="nav-contact" href="#contact" aria-current={active === 'contact' ? 'location' : undefined}>Contact <span aria-hidden="true">↗</span></a>
-      </div>
-    </header>
-  );
 }
 
 function Home({ frameRef }) {
@@ -312,7 +294,7 @@ function App() {
       <Opening finished={opened} onFinish={finishOpening} frameRef={frameRef} />
       <a className="skip" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
-      <Header active={active} />
+      <SiteHeader active={active} />
       <main id="main" ref={mainRef} tabIndex={-1}>
         <Home frameRef={frameRef} />
         <Work />

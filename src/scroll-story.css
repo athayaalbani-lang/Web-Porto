@@ -1,10 +1,10 @@
 .site-layout { background: var(--night); }
 .site-layout > .footer { color: var(--night-muted); }
 .scroll-progress { background: #ebad93; }
-.header { background: #151519e8; }
-.brand .mark { border-radius: 8px; }
-.nav-contact span { margin-left: .25em; color: #edbcab; }
-.nav-contact:hover span { color: var(--signal); }
+
+
+
+
 
 .opening {
   position: fixed;
@@ -35,7 +35,7 @@
 }
 .hero-inner {
   width: min(calc(100% - clamp(28px, 7vw, 128px)), 1440px);
-  height: max(570px, calc(100svh - 76px));
+  height: max(570px, calc(100svh - var(--site-header-height)));
   min-height: 0;
   padding-block: 32px 22px;
   grid-template-rows: minmax(0, 1fr) auto;
@@ -138,7 +138,7 @@
   }
 }
 @media (max-width: 760px) {
-  .hero-inner { height: max(490px, calc(100svh - 62px)); padding-block: 24px 18px; gap: 14px; }
+  .hero-inner { height: max(490px, calc(100svh - var(--site-header-height))); padding-block: 24px 18px; gap: 14px; }
   .hero .hero-portrait { width: min(67%, 355px); }
   .hero-copy::before, .hero-copy::after { width: 97%; height: 83%; }
   .hero-copy::after { width: 111%; height: 91%; }
