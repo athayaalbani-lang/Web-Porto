@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { aboutIntro, experienceIntro, experienceNotes, experienceStories, projects } from './content.jsx';
+import { experienceIntro, experienceNotes, experienceStories, projects } from './content.jsx';
+import { ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
 import { media, siteLink } from './media.js';
 import { HallOfFame } from './HallOfFame.jsx';
 import './style.css';
 import './scroll-story.css';
 import './lanyard-gallery.css';
+import './about-pages.css';
 
 const name = "Athaya Ra'uf Al - Albani";
 const sections = [['top', 'Home'], ['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['hall-of-fame', 'Hall of Fame'], ['contact', 'Contact']];
@@ -235,17 +237,17 @@ function StoryTabs({ id, label, items, initial, vertical = false, children }) {
 
 function About() {
   return (
-    <section id="about" className="about section" aria-labelledby="about-title">
-      <div className="shell about-layout" data-reveal>
-        <div>
-          {aboutIntro}
-          <figure className="about-portrait"><img src={media('athaya-portrait.jpeg')} width="1066" height="1600" alt={`${name} in his Universitas Brawijaya blazer`} loading="lazy" /></figure>
+    <section id="about" className="profile-site home-about" aria-labelledby="about-title">
+      <div className="profile-shell profile-hero">
+        <div className="profile-intro">
+          <p className="profile-label">About / Malang, Indonesia</p>
+          <h2 id="about-title">Athaya Ra'uf <em>Al - Albani</em></h2>
+          <p className="profile-role">Informatics Engineering student</p>
+          <p className="profile-description">I study at Universitas Brawijaya and build web apps, interactive software, and cybersecurity learning tools.</p>
+          <a className="profile-jump" href={siteLink('about/')}><span aria-hidden="true">↗</span> Explore my About page</a>
+          <ProfileTerminal />
         </div>
-        <div className="about-stories about-portal">
-          <p className="eyebrow">Profile</p>
-          <p>From building interactive projects to teaching PHP and leading teams.</p>
-          <a className="story-link" href={siteLink('about/')}>Explore my About page <span aria-hidden="true">↗</span></a>
-        </div>
+        <ProfilePortrait />
       </div>
     </section>
   );

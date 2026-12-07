@@ -1,16 +1,6 @@
 import React from "react";
 import { media } from "./media.js";
 
-export const aboutIntro = (
-  <div className="about-intro" >
-          <p className="eyebrow">About</p>
-          <h2 className="page-heading" id="about-title">How I <em>work.</em></h2>
-          <p>I’m studying Informatics Engineering at Universitas Brawijaya. I’m drawn to projects that make technical ideas easier to use, from a PHP lesson to an interactive exercise on spotting phishing.</p>
-          <p className="about-interest">I’m interested in cybersecurity and software development internships.</p>
-          <ul className="skills" aria-label="Skills"><li>PHP</li><li>C++</li><li>Java</li><li>HTML &amp; CSS</li><li>Git &amp; GitHub</li><li>Web development</li><li>Team leadership</li></ul>
-        </div>
-);
-
 export const experienceIntro = (
   <header className="experience-intro" >
           <div><p className="eyebrow">Experience</p><h2 className="page-heading" id="experience-title">Beyond the <em>code.</em></h2></div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { media, siteLink } from './media.js';
+import { ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
 import './style.css';
 import './about-pages.css';
 
@@ -100,11 +101,9 @@ function AboutPage() {
           <p className="profile-role">Informatics Engineering student</p>
           <p className="profile-description">I study at Universitas Brawijaya and build web apps, interactive software, and cybersecurity learning tools. I’m interested in internships in software development and cybersecurity.</p>
           <a className="profile-jump" href="#how-i-work"><span aria-hidden="true">↓</span> How I work</a>
+          <ProfileTerminal />
         </div>
-        <figure className="profile-portrait">
-          <img src={media('athaya-id-portrait.jpeg')} width="900" height="1600" alt={`${name} in his Universitas Brawijaya blazer`} fetchPriority="high" />
-          <figcaption>Universitas Brawijaya</figcaption>
-        </figure>
+        <ProfilePortrait priority />
       </section>
       <section id="how-i-work" className="profile-details profile-shell" aria-labelledby="work-style-title">
         <div className="profile-section-heading"><h2 id="work-style-title">How I <em>work.</em></h2></div>
@@ -114,10 +113,6 @@ function AboutPage() {
           <p>PHP · C++ · Java · HTML &amp; CSS · Git &amp; GitHub · Web development · Team leadership</p>
         </div>
       </section>
-      <div className="profile-boot" aria-hidden="true">
-        <span>&gt; open athaya / about</span>
-        <span>• profile ready</span>
-      </div>
     </>
   );
 }
