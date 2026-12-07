@@ -2,14 +2,14 @@ import React from "react";
 import { media } from "./media.js";
 
 export const experienceIntro = (
-  <header className="experience-intro" >
+  <header className="experience-intro" data-scroll-fragment>
           <div><p className="eyebrow">Experience</p><h2 className="page-heading" id="experience-title">Beyond the <em>code.</em></h2></div>
           <p>Teaching PHP, leading community outreach, and working with student teams at Brawijaya.</p>
         </header>
 );
 
 export const experienceNotes = (
-  <div className="experience-notes" >
+  <div className="experience-notes" data-scroll-fragment>
           <details name="background-notes" open={true}>
             <summary>Education<span className="note-toggle" aria-hidden="true"></span></summary>
             <ul className="credentials"><li><h4>Universitas Brawijaya</h4><p>Informatics Engineering · Faculty of Computer Science</p><p>Aug 2024–Expected Aug 2028 · GPA 3.44</p></li></ul>

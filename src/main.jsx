@@ -5,7 +5,7 @@ import { ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
 import { media, siteLink } from './media.js';
 import { sections, SiteHeader } from './SiteHeader.jsx';
 import { HallOfFame } from './HallOfFame.jsx';
-import { ScrollCurve } from './ScrollCurve.jsx';
+import { ScrollFragments } from './ScrollFragments.jsx';
 import './style.css';
 import './scroll-story.css';
 import './lanyard-gallery.css';
@@ -133,7 +133,7 @@ function Home({ frameRef }) {
 
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
-      <div className="shell hero-inner">
+      <div className="shell hero-inner" data-scroll-fragment>
         <div className="hero-copy" ref={heroCopy}>
           <p className="eyebrow hero-label">Software development &amp; cybersecurity</p>
           <h1 id="hero-title" aria-label={name}><span className="name-line">Athaya Ra'<span className="lanyard-letter" ref={letter}>u</span>f <em>Al - Albani</em></span></h1>
@@ -155,7 +155,7 @@ function Work() {
   return (
     <section id="work" className="section work" aria-labelledby="work-title">
       <div className="shell">
-        <div className="section-intro" data-reveal>
+        <div className="section-intro" data-scroll-fragment>
           <h2 id="work-title" className="page-heading">Selected <em>work.</em></h2>
           <div className="filters" aria-label="Filter projects">
             {['All', 'Web', 'Mobile', 'Game'].map((item) => (
@@ -166,8 +166,8 @@ function Work() {
         <p className="sr-only" aria-live="polite">{visible.length} {visible.length === 1 ? 'project' : 'projects'} shown</p>
         <div className="project-gallery">
           {visible.map((project) => (
-            <article key={project.id} className="gallery-card">
-              <figure className="gallery-image" data-scroll-curve>
+            <article key={project.id} className="gallery-card" data-scroll-fragment="card">
+              <figure className="gallery-image">
                 <img src={media(project.image)} alt={project.alt} width="1250" height="703" loading="lazy" />
                 <figcaption>Concept illustration</figcaption>
               </figure>
@@ -189,7 +189,7 @@ function Work() {
 function About() {
   return (
     <section id="about" className="profile-site home-about" aria-labelledby="about-title">
-      <div className="profile-shell profile-hero">
+      <div className="profile-shell profile-hero" data-scroll-fragment>
         <div className="profile-intro">
           <p className="profile-label">About / Malang, Indonesia</p>
           <h2 id="about-title">Athaya Ra'uf <em>Al - Albani</em></h2>
@@ -211,14 +211,14 @@ function Experience() {
         {experienceIntro}
         <div className="experience-gallery">
           {experienceStories.map((item) => (
-            <article key={item.id} id={`experience/${item.id}`} className="experience-story">
+            <article key={item.id} id={`experience/${item.id}`} className="experience-story" data-scroll-fragment="card">
               <div className="experience-media">
                 {item.photos.length > 0 ? item.photos.map((photo) => (
-                  <figure key={photo.image} className="experience-photo" data-scroll-curve>
+                  <figure key={photo.image} className="experience-photo">
                     <img src={media(photo.image)} alt={photo.alt} loading="lazy" decoding="async" />
                     {photo.caption && <figcaption>{photo.caption}</figcaption>}
                   </figure>
-                )) : <div className={`experience-photo experience-photo--empty experience-photo--${item.id}`} data-scroll-curve aria-hidden="true" />}
+                )) : <div className={`experience-photo experience-photo--empty experience-photo--${item.id}`} aria-hidden="true" />}
               </div>
               <div className="experience-caption">
                 <p className="experience-meta">{item.context}</p>
@@ -237,7 +237,7 @@ function Experience() {
 function Contact() {
   return (
     <section id="contact" className="contact section" aria-labelledby="contact-title">
-      <div className="shell contact-inner" data-reveal>
+      <div className="shell contact-inner" data-scroll-fragment>
         <div><h2 className="page-heading" id="contact-title">Let’s <em>talk.</em></h2><p>For internship opportunities, project collaborations, or a conversation about web development and cybersecurity.</p></div>
         <div className="contact-links"><a className="button primary" href="mailto:athayaalbani16@gmail.com">Email me</a><a className="button outline" href="https://www.linkedin.com/in/athayaalbani/">LinkedIn</a><a className="button outline" href="https://github.com/athayaalbani-lang">GitHub</a></div>
       </div>
@@ -262,19 +262,11 @@ function App() {
     }
     followHash();
     addEventListener('hashchange', followHash);
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('entered');
-        observer.unobserve(entry.target);
-      }
-    }, { rootMargin: '0px 0px -12% 0px' });
-    mainRef.current.querySelectorAll('[data-reveal]').forEach((item) => observer.observe(item));
-    return () => { removeEventListener('hashchange', followHash); observer.disconnect(); };
+    return () => removeEventListener('hashchange', followHash);
   }, []);
   return (
     <div className={`site-layout${opened ? ' site-open' : ''}`}>
-      <ScrollCurve />
+      <ScrollFragments />
       <Opening finished={opened} onFinish={finishOpening} frameRef={frameRef} />
       <a className="skip" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
@@ -287,7 +279,7 @@ function App() {
         <HallOfFame />
         <Contact />
       </main>
-      <footer className="shell footer"><span>© 2026 {name}</span><button type="button" onClick={() => window.scrollTo({ top: 0 })}>Back to top</button></footer>
+      <footer className="shell footer" data-scroll-fragment><span>© 2026 {name}</span><button type="button" onClick={() => window.scrollTo({ top: 0 })}>Back to top</button></footer>
     </div>
   );
 }

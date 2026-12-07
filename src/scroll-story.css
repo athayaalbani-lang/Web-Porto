@@ -130,7 +130,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .site-open .hero h1 { animation: story-rise .8s .13s var(--ease) both; }
   .site-open .hero .portrait-frame { animation: portrait-enter .9s var(--ease) both; }
-  .entered { animation: story-rise .64s var(--ease) both; }
   .story-panel:not([hidden]) { animation: story-rise .38s var(--ease) both; }
   @supports (animation-timeline: view()) {
     .hero-copy { view-timeline: --portrait-chapter block; }

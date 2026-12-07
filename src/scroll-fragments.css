@@ -1,0 +1,68 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-fragment-state="waiting"]:not(:focus-within) { opacity: .45; }
+
+  [data-fragment-state="assembling"] {
+    position: relative;
+    --assemble-time: 560ms;
+    animation: fragment-assemble var(--assemble-time) both;
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000),
+      linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-position: 0% 23%, 25% 63%, 50% 36%, 75% 67%, 100% 29%;
+    mask-repeat: no-repeat;
+  }
+
+  [data-scroll-fragment="card"][data-fragment-state="assembling"] { --assemble-time: 660ms; }
+
+  [data-fragment-state="assembling"]::after {
+    content: "0x2A  {}  0110  /  const  0xFF" / "";
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-content: end;
+    padding: clamp(8px, 2vw, 22px);
+    pointer-events: none;
+    color: #ffd8c5;
+    font: 600 clamp(.56rem, 1.1vw, .78rem)/1.2 monospace;
+    white-space: nowrap;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 11px, #ecaa9026 11px 12px),
+      repeating-linear-gradient(90deg, transparent 0 27px, #ecaa9026 27px 28px),
+      linear-gradient(90deg, #211a20, #6d453d 76%, #211a20);
+    animation: fragment-pixels var(--assemble-time) both;
+  }
+
+  [data-fragment-state="assembling"]:focus-within {
+    animation: none;
+    opacity: 1;
+    mask-image: none;
+  }
+
+  [data-fragment-state="assembling"]:focus-within::after { display: none; }
+
+  @keyframes fragment-assemble {
+    0% {
+      opacity: .6;
+      mask-size: 20.2% 10%, 20.2% 0%, 20.2% 17%, 20.2% 0%, 20.2% 24%;
+    }
+    25% {
+      opacity: .8;
+      mask-size: 20.2% 21%, 20.2% 7%, 20.2% 46%, 20.2% 23%, 20.2% 64%;
+    }
+    58% {
+      opacity: 1;
+      mask-size: 20.2% 91%, 20.2% 54%, 20.2% 87%, 20.2% 69%, 20.2% 100%;
+    }
+    87%, 100% {
+      opacity: 1;
+      mask-size: 20.2% 100%, 20.2% 100%, 20.2% 100%, 20.2% 100%, 20.2% 100%;
+    }
+  }
+
+  @keyframes fragment-pixels {
+    0% { opacity: .82; }
+    25% { opacity: .72; }
+    66%, 100% { opacity: 0; }
+  }
+}

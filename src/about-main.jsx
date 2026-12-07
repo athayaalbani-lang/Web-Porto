@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { media, siteLink } from './media.js';
 import { SiteHeader } from './SiteHeader.jsx';
 import { AboutBoot, ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
-import { ScrollCurve } from './ScrollCurve.jsx';
+import { ScrollFragments } from './ScrollFragments.jsx';
 import './style.css';
 import './about-pages.css';
 
@@ -81,7 +81,7 @@ function StoryDirectory({ current }) {
 function AboutPage() {
   return (
     <>
-      <section className="profile-hero profile-shell" aria-labelledby="profile-title">
+      <section className="profile-hero profile-shell" data-scroll-fragment aria-labelledby="profile-title">
         <div className="profile-intro">
           <p className="profile-label">About / Malang, Indonesia</p>
           <h1 id="profile-title">Athaya Ra'uf <em>Al - Albani</em></h1>
@@ -92,7 +92,7 @@ function AboutPage() {
         </div>
         <ProfilePortrait priority />
       </section>
-      <section id="how-i-work" className="profile-details profile-shell" aria-labelledby="work-style-title">
+      <section id="how-i-work" className="profile-details profile-shell" data-scroll-fragment aria-labelledby="work-style-title">
         <div className="profile-section-heading"><h2 id="work-style-title">How I <em>work.</em></h2></div>
         <StoryDirectory />
         <div className="profile-skills">
@@ -107,19 +107,19 @@ function AboutPage() {
 function StoryPage({ current, story }) {
   return (
     <>
-      <section className="profile-story-hero profile-shell" aria-labelledby="story-title">
+      <section className="profile-story-hero profile-shell" data-scroll-fragment aria-labelledby="story-title">
         <div className="profile-intro">
           <a className="profile-label profile-back" href={siteLink('about/')}>← About</a>
           <p className="profile-label profile-topic">{story.label} / {story.subject}</p>
           <h1 id="story-title">{story.title}</h1>
           <p className="profile-description">{story.intro}</p>
         </div>
-        <figure className={`profile-story-image profile-story-image--${current}`} data-scroll-curve>
+        <figure className={`profile-story-image profile-story-image--${current}`}>
           <img src={media(story.image)} alt={story.alt} fetchPriority="high" />
           <figcaption>{story.caption}</figcaption>
         </figure>
       </section>
-      <section className="profile-details profile-shell" aria-labelledby="story-details-title">
+      <section className="profile-details profile-shell" data-scroll-fragment aria-labelledby="story-details-title">
         <div className="profile-section-heading"><h2 id="story-details-title">{current === 'build' ? 'Selected projects.' : current === 'teach' ? 'At Rainusa.' : 'Teams I led.'}</h2></div>
         <dl className="profile-entries">
           {story.entries.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
@@ -128,7 +128,7 @@ function StoryPage({ current, story }) {
           {story.links.map(([label, href]) => <a key={href} href={href.startsWith('#') ? siteLink(href) : href}>{label} <span aria-hidden="true">↗</span></a>)}
         </div>
       </section>
-      <div className="profile-shell profile-related"><StoryDirectory current={current} /></div>
+      <div className="profile-shell profile-related" data-scroll-fragment><StoryDirectory current={current} /></div>
     </>
   );
 }
@@ -149,7 +149,7 @@ function ProfileApp() {
   if (loading) return <AboutBoot onFinish={finishLoading} />;
   return (
   <div className="profile-site">
-    <ScrollCurve />
+    <ScrollFragments />
     <a className="skip" href="#profile-main">Skip to content</a>
     <SiteHeader active="about" insideProfile />
     <ProfileNavigation current={current} />

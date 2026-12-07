@@ -1,5 +1,0 @@
-.scroll-curve-definitions { position: absolute; pointer-events: none; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-curve-live [data-scroll-curve] { filter: url("#portfolio-scroll-curve"); }
-}

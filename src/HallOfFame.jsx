@@ -13,15 +13,15 @@ export function HallOfFame() {
   return (
     <section id="hall-of-fame" className="honors section" aria-labelledby="honors-title">
       <div className="shell">
-        <div className="honors-intro" data-reveal>
+        <div className="honors-intro" data-scroll-fragment>
           <h2 className="page-heading" id="honors-title">Hall of <em>Fame.</em></h2>
           <p>Selected awards, competitions, and certifications.</p>
         </div>
         <ul className="honors-grid">
           {achievements.map((item) => (
-            <li className="honor" key={item.image} data-reveal>
+            <li className="honor" key={item.image} data-scroll-fragment="card">
               <button type="button" className="honor-frame" aria-haspopup="dialog" aria-label={`View certificate: ${item.title}, ${item.distinction}`} onClick={() => setSelected(item)}>
-                <img src={media(item.image)} alt="" loading="lazy" decoding="async" data-scroll-curve />
+                <img src={media(item.image)} alt="" loading="lazy" decoding="async" />
                 <span className="honor-expand" aria-hidden="true">↗</span>
               </button>
               <div className="honor-caption">
