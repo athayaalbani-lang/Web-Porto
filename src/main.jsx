@@ -7,6 +7,7 @@ import { sections, SiteHeader } from './SiteHeader.jsx';
 import { HallOfFame } from './HallOfFame.jsx';
 import { ScrollFragments } from './ScrollFragments.jsx';
 import { PhotoSlides } from './PhotoSlides.jsx';
+import { GameplayPreview } from './GameplayPreview.jsx';
 import { AboutLanyard } from './AboutLanyard.jsx';
 import { LandingHero } from './LandingHero.jsx';
 import './style.css';
@@ -91,16 +92,22 @@ function Work() {
         <div className="project-gallery">
           {visible.map((project) => (
             <article key={project.id} className="gallery-card" data-scroll-fragment="card">
-              <figure className="gallery-image">
+              <figure className="gallery-image" data-screenshot={project.video ? '' : undefined}>
                 <img src={media(project.image)} alt={project.alt} width="1250" height="703" loading="lazy" />
-                <figcaption>Concept illustration</figcaption>
+                <figcaption>{project.caption ?? 'Concept illustration'}</figcaption>
               </figure>
-              <details name="portfolio-projects" className="project">
+              <details name="portfolio-projects" className="project" onToggle={project.video ? (event) => {
+                const details = event.currentTarget;
+                if (!details.open) details.querySelector('video')?.pause();
+              } : undefined}>
                 <summary>
                   <span className="row-identity"><span className="project-type">{project.type}</span><span className="project-name">{project.title}</span></span>
                   <span className="toggle-glyph" aria-hidden="true" />
                 </summary>
-                <div className="project-body">{project.body}</div>
+                <div className="project-body">
+                  {project.body}
+                  {project.video && <GameplayPreview title={project.title} image={project.image} video={project.video} />}
+                </div>
               </details>
             </article>
           ))}

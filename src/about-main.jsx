@@ -6,6 +6,8 @@ import { AboutBoot, ProfileTerminal } from './AboutEffects.jsx';
 import { ScrollFragments } from './ScrollFragments.jsx';
 import { PhotoSlides, teachingPhotos } from './PhotoSlides.jsx';
 import { AboutLanyard } from './AboutLanyard.jsx';
+import { warvaMedia } from './warva-media.js';
+import { GameplayPreview } from './GameplayPreview.jsx';
 import './style.css';
 import './about-pages.css';
 
@@ -16,9 +18,9 @@ const stories = {
     subject: 'Interactive software',
     title: 'Software people can try.',
     intro: 'I build projects around what people can do with them, from running a virtual warung to learning how to spot phishing.',
-    image: 'warva.webp',
-    alt: 'Concept illustration of a Javanese warung from WARVA',
-    caption: 'WARVA · Concept illustration',
+    image: warvaMedia.image,
+    alt: warvaMedia.alt,
+    caption: 'WARVA · In-game screenshot',
     entries: [
       ['WARVA', 'I implemented staff hiring, customer vehicles, parking revenue, and dynamic weather and lighting for a 3D warung simulation.'],
       ['ALETHIA', 'Our team built a bilingual web platform for practicing phishing recognition. I also contributed to the Android app.'],
@@ -115,7 +117,7 @@ function StoryPage({ current, story }) {
           <p className="profile-description">{story.intro}</p>
         </div>
         {story.photos ? <PhotoSlides photos={story.photos} label="Rainusa teaching photos" priority /> : (
-          <figure className="profile-story-image">
+          <figure className="profile-story-image" data-screenshot={current === 'build' ? '' : undefined}>
             <img src={media(story.image)} alt={story.alt} fetchPriority="high" />
             <figcaption>{story.caption}</figcaption>
           </figure>
@@ -126,6 +128,7 @@ function StoryPage({ current, story }) {
         <dl className="profile-entries">
           {story.entries.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
         </dl>
+        {current === 'build' && <GameplayPreview title="WARVA" image={warvaMedia.image} video={warvaMedia.video} />}
         <div className="profile-story-links">
           {story.links.map(([label, href]) => <a key={href} href={href.startsWith('#') ? siteLink(href) : href}>{label} <span aria-hidden="true">↗</span></a>)}
         </div>

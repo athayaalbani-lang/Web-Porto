@@ -1,0 +1,4 @@
+.project-gameplay { display: grid; gap: 8px; margin-top: 20px; }
+.project-gameplay figcaption { color: var(--night-text); font-weight: 700; }
+.project-gameplay video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--night); border: 1px solid var(--night-rule); }
+.profile-details .project-gameplay { max-width: 720px; margin-block: 32px; }

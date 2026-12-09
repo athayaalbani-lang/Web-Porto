@@ -1,6 +1,7 @@
 import React from "react";
 import { media } from "./media.js";
 import { teachingPhotos } from "./PhotoSlides.jsx";
+import { warvaMedia } from "./warva-media.js";
 
 export const experienceIntro = (
   <header className="experience-intro" data-scroll-fragment>
@@ -49,8 +50,7 @@ export const projects = [
     preview: "C++ · OpenGL · 3D simulation",
     type: "Game · C++ and OpenGL",
     title: "WARVA",
-    image: "warva.webp",
-    alt: "Three-dimensional concept art of a Javanese warung",
+    ...warvaMedia,
     body: (<>
       <p>A single-player 3D simulation of running a Javanese warung. Players stock ingredients, serve orders, hire staff, and manage parking across changing weather and events.</p><p><strong>My role</strong> I implemented staff hiring, customer vehicles, parking revenue, and dynamic weather and day–night lighting.</p><div className="project-links"><a href="https://github.com/Khelvinad/warva">GitHub repository</a></div>
     </>),
