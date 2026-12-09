@@ -101,8 +101,16 @@ export function ScrollFragments({ alternateSound = false }) {
     motion.addEventListener('change', syncPreference);
     document.addEventListener('animationend', finish);
     document.addEventListener('focusin', revealFocused);
-    window.addEventListener('click', unlockGlitchAudio, { passive: true });
-    window.addEventListener('keydown', unlockGlitchAudio);
+    const unlockOnGesture = async () => {
+      const unlocked = await unlockGlitchAudio();
+      if (!unlocked) return;
+      window.removeEventListener('pointerdown', unlockOnGesture);
+      window.removeEventListener('wheel', unlockOnGesture);
+      window.removeEventListener('keydown', unlockOnGesture);
+    };
+    window.addEventListener('pointerdown', unlockOnGesture, { passive: true });
+    window.addEventListener('wheel', unlockOnGesture, { passive: true });
+    window.addEventListener('keydown', unlockOnGesture);
 
     return () => {
       entries.disconnect();
@@ -110,8 +118,9 @@ export function ScrollFragments({ alternateSound = false }) {
       motion.removeEventListener('change', syncPreference);
       document.removeEventListener('animationend', finish);
       document.removeEventListener('focusin', revealFocused);
-      window.removeEventListener('click', unlockGlitchAudio);
-      window.removeEventListener('keydown', unlockGlitchAudio);
+      window.removeEventListener('pointerdown', unlockOnGesture);
+      window.removeEventListener('wheel', unlockOnGesture);
+      window.removeEventListener('keydown', unlockOnGesture);
       document.querySelectorAll('[data-fragment-state]').forEach((surface) => surface.removeAttribute('data-fragment-state'));
       frames.forEach((_, index) => root.style.removeProperty(`--fragment-frame-${index + 1}`));
     };
