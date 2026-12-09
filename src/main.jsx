@@ -11,13 +11,14 @@ import { GameplayPreview } from './GameplayPreview.jsx';
 import { AboutLanyard } from './AboutLanyard.jsx';
 import { LandingHero } from './LandingHero.jsx';
 import { PageOpening } from './PageOpening.jsx';
+import { ExperienceScene } from './ExperienceScene.jsx';
 import './style.css';
 import './scroll-story.css';
 import './lanyard-gallery.css';
 import './about-pages.css';
 
 const name = "Athaya Ra'uf Al - Albani";
-const pages = { work: Work, experience: Experience, 'hall-of-fame': HallOfFame };
+const pages = { work: Work, experience: ExperienceScene, 'hall-of-fame': HallOfFame };
 const page = document.body.dataset.portfolioPage;
 const Page = pages[page];
 
@@ -187,6 +188,7 @@ function App() {
 
   useEffect(() => {
     function followHash() {
+      if (page === 'experience' && location.hash.startsWith('#experience/')) return;
       const hash = location.hash;
       if (!hash) return;
       const target = document.getElementById(hash.slice(1));
@@ -204,7 +206,7 @@ function App() {
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
       <SiteHeader active={Page ? page : active} standalone={Boolean(Page)} />
       <main id="main" ref={mainRef} tabIndex={-1} inert={Boolean(Page) && !opened}>
-        {Page ? <Page heading="h1" /> : (
+        {Page ? <Page heading="h1" ready={opened} /> : (
           <>
             <LandingHero name={name} />
             <Work />
