@@ -20,27 +20,21 @@ export const teachingPhotos = [
   },
 ];
 
-export const dokoPhotos = [
+export const hacknusaPhotos = [
   {
-    image: 'experience/doko-team.jpeg',
-    alt: 'Mahasiswa Membangun Desa team with village staff in Doko',
-    caption: 'The team presenting completed work with village staff',
-    position: 'center 72%',
+    image: 'experience/hacknusa-team.jpeg',
+    alt: 'Athaya with his teammates at the HackNusa national hackathon',
+    caption: 'Team PTIhhhh at HackNusa 2026',
   },
   {
-    image: 'experience/doko-outreach.jpeg',
-    alt: 'Students listening to a lesson during the Doko community outreach program',
-    caption: 'Community outreach with students in Doko',
+    image: 'experience/hacknusa-demo.jpeg',
+    alt: 'Team PTIhhhh presenting its ALETHIA project at HackNusa',
+    caption: 'Presenting ALETHIA at HackNusa',
   },
   {
-    image: 'experience/doko-presentation.jpeg',
-    alt: 'A student presents to residents at a Doko village gathering',
-    caption: 'Presenting the Mahasiswa Membangun Desa program',
-  },
-  {
-    image: 'experience/doko-award.jpeg',
-    alt: 'The student team lead receives an appreciation plaque from a Doko village representative',
-    caption: 'Receiving appreciation from the village',
+    image: 'experience/hacknusa-team-portrait.jpeg',
+    alt: 'Athaya and teammates pose together at the HackNusa event',
+    caption: 'Team PTIhhhh after the competition',
   },
 ];
 

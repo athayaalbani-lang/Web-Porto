@@ -44,15 +44,14 @@ const stories = {
     label: 'Lead',
     subject: 'Team and community work',
     title: 'Working with people.',
-    intro: 'I’ve led a hackathon team and coordinated a university outreach team. Both roles involved keeping people aligned while the work was underway.',
-    image: 'alethia.webp',
-    alt: 'Concept illustration of the ALETHIA phishing-awareness project',
-    caption: 'ALETHIA · Concept illustration',
+    intro: 'I led Team PTIhhhh at HackNusa 2026, bringing the team together to build and present ALETHIA.',
+    image: 'experience/hacknusa-team.jpeg',
+    alt: 'Athaya and his teammates at the HackNusa national hackathon',
+    caption: 'Team PTIhhhh · HackNusa 2026',
     entries: [
       ['HackNusa', 'I led Team PTIhhhh in building ALETHIA. The team placed in the Top 30 at HackNusa 2026.'],
-      ['Doko outreach', 'I led a student team for Mahasiswa Membangun Desa and coordinated with faculty advisors and village stakeholders.'],
     ],
-    links: [['See the Doko experience', 'experience/#experience/doko'], ['See the HackNusa certificate', 'hall-of-fame/']],
+    links: [['See the HackNusa experience', 'experience/#experience/hacknusa'], ['See the HackNusa certificate', 'hall-of-fame/']],
   },
 };
 
