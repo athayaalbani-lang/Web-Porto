@@ -101,15 +101,15 @@ export function LandingHero({ name }) {
           </div>
         </div>
         <p className="landing-caption">Informatics Engineering student at Universitas Brawijaya.</p>
-        <a className="landing-work" href="#work">View work <span aria-hidden="true">↘</span></a>
+        <a className="landing-work" href={siteLink('work/')}>View work <span aria-hidden="true">↘</span></a>
       </div>
       <dialog className="landing-menu" ref={menu} aria-label="Portfolio menu">
         <form method="dialog"><button type="submit">Close <span aria-hidden="true">×</span></button></form>
         <nav aria-label="Portfolio">
-          <a href="#work" onClick={() => menu.current.close()}>Work</a>
+          <a href={siteLink('work/')} onClick={() => menu.current.close()}>Work</a>
           <a href={siteLink('about/')}>About</a>
-          <a href="#experience" onClick={() => menu.current.close()}>Experience</a>
-          <a href="#hall-of-fame" onClick={() => menu.current.close()}>Hall of Fame</a>
+          <a href={siteLink('experience/')} onClick={() => menu.current.close()}>Experience</a>
+          <a href={siteLink('hall-of-fame/')} onClick={() => menu.current.close()}>Hall of Fame</a>
           <a href="#contact" onClick={() => menu.current.close()}>Contact</a>
         </nav>
       </dialog>

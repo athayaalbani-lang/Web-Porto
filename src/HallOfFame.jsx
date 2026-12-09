@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { achievements } from './content.jsx';
 import { media } from './media.js';
 
-export function HallOfFame() {
+export function HallOfFame({ heading: Heading = 'h2' }) {
   const dialog = useRef(null);
   const [selected, setSelected] = useState(null);
 
@@ -14,7 +14,7 @@ export function HallOfFame() {
     <section id="hall-of-fame" className="honors section" aria-labelledby="honors-title">
       <div className="shell">
         <div className="honors-intro" data-scroll-fragment>
-          <h2 className="page-heading" id="honors-title">Hall of <em>Fame.</em></h2>
+          <Heading className="page-heading" id="honors-title">Hall of <em>Fame.</em></Heading>
           <p>Selected awards, competitions, and certifications.</p>
         </div>
         <ul className="honors-grid">

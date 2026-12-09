@@ -3,13 +3,6 @@ import { media } from "./media.js";
 import { teachingPhotos } from "./PhotoSlides.jsx";
 import { warvaMedia } from "./warva-media.js";
 
-export const experienceIntro = (
-  <header className="experience-intro" data-scroll-fragment>
-          <div><p className="eyebrow">Experience</p><h2 className="page-heading" id="experience-title">Beyond the <em>code.</em></h2></div>
-          <p>Teaching PHP, leading community outreach, and working with student teams at Brawijaya.</p>
-        </header>
-);
-
 export const experienceNotes = (
   <div className="experience-notes" data-scroll-fragment>
           <details name="background-notes" open={true}>

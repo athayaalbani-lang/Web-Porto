@@ -26,7 +26,7 @@ const stories = {
       ['ALETHIA', 'Our team built a bilingual web platform for practicing phishing recognition. I also contributed to the Android app.'],
       ['SiTandur', 'I built a PHP marketplace where farm managers can post short-term jobs and workers can find available slots.'],
     ],
-    links: [['Explore selected projects', '#work'], ['Visit WARVA on GitHub', 'https://github.com/Khelvinad/warva']],
+    links: [['Explore selected projects', 'work/'], ['Visit WARVA on GitHub', 'https://github.com/Khelvinad/warva']],
   },
   teach: {
     label: 'Teach',
@@ -38,7 +38,7 @@ const stories = {
       ['The role', 'PHP Web Programming Instructor at PT Rainusa, from August to September 2026.'],
       ['What teaching taught me', 'Explaining code to learners gave me practice breaking a technical idea into steps someone else can follow.'],
     ],
-    links: [['See the Rainusa experience', '#experience/rainusa'], ['Browse certificates', '#hall-of-fame']],
+    links: [['See the Rainusa experience', 'experience/#experience/rainusa'], ['Browse certificates', 'hall-of-fame/']],
   },
   lead: {
     label: 'Lead',
@@ -52,7 +52,7 @@ const stories = {
       ['HackNusa', 'I led Team PTIhhhh in building ALETHIA. The team placed in the Top 30 at HackNusa 2026.'],
       ['Doko outreach', 'I led a student team for Mahasiswa Membangun Desa and coordinated with faculty advisors and village stakeholders.'],
     ],
-    links: [['See the Doko experience', '#experience/doko'], ['See the HackNusa certificate', '#hall-of-fame']],
+    links: [['See the Doko experience', 'experience/#experience/doko'], ['See the HackNusa certificate', 'hall-of-fame/']],
   },
 };
 
@@ -130,7 +130,7 @@ function StoryPage({ current, story }) {
         </dl>
         {current === 'build' && <GameplayPreview title="WARVA" image={warvaMedia.image} video={warvaMedia.video} />}
         <div className="profile-story-links">
-          {story.links.map(([label, href]) => <a key={href} href={href.startsWith('#') ? siteLink(href) : href}>{label} <span aria-hidden="true">↗</span></a>)}
+          {story.links.map(([label, href]) => <a key={href} href={siteLink(href)}>{label} <span aria-hidden="true">↗</span></a>)}
         </div>
       </section>
       <div className="profile-shell profile-related" data-scroll-fragment><StoryDirectory current={current} /></div>
@@ -156,7 +156,7 @@ function ProfileApp() {
   <div className="profile-site">
     <ScrollFragments alternateSound={current !== 'build'} />
     <a className="skip" href="#profile-main">Skip to content</a>
-    <SiteHeader active="about" insideProfile />
+    <SiteHeader active="about" standalone />
     <ProfileNavigation current={current} />
     <main id="profile-main">
       {story ? <StoryPage current={current} story={story} /> : <AboutPage />}

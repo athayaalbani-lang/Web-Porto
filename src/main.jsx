@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { experienceIntro, experienceNotes, experienceStories, projects } from './content.jsx';
+import { experienceNotes, experienceStories, projects } from './content.jsx';
 import { ProfileTerminal } from './AboutEffects.jsx';
 import { media, siteLink } from './media.js';
 import { sections, SiteHeader } from './SiteHeader.jsx';
@@ -10,17 +10,21 @@ import { PhotoSlides } from './PhotoSlides.jsx';
 import { GameplayPreview } from './GameplayPreview.jsx';
 import { AboutLanyard } from './AboutLanyard.jsx';
 import { LandingHero } from './LandingHero.jsx';
+import { PageOpening } from './PageOpening.jsx';
 import './style.css';
 import './scroll-story.css';
 import './lanyard-gallery.css';
 import './about-pages.css';
 
 const name = "Athaya Ra'uf Al - Albani";
+const pages = { work: Work, experience: Experience, 'hall-of-fame': HallOfFame };
+const page = document.body.dataset.portfolioPage;
+const Page = pages[page];
 
 function useScrollStory(progressRef) {
   const [active, setActive] = useState('top');
   useEffect(() => {
-    const chapters = sections.map(([id]) => document.getElementById(id));
+    const chapters = sections.map(([id]) => document.getElementById(id)).filter(Boolean);
     let frame = 0;
     function paint() {
       frame = 0;
@@ -74,14 +78,14 @@ function Opening({ finished, onFinish }) {
   </div>;
 }
 
-function Work() {
+function Work({ heading: Heading = 'h2' }) {
   const [filter, setFilter] = useState('All');
   const visible = projects.filter((project) => filter === 'All' || filter.toLowerCase() === project.category);
   return (
     <section id="work" className="section work" aria-labelledby="work-title">
       <div className="shell">
         <div className="section-intro" data-scroll-fragment>
-          <h2 id="work-title" className="page-heading">Selected <em>work.</em></h2>
+          <Heading id="work-title" className="page-heading">Selected <em>work.</em></Heading>
           <div className="filters" aria-label="Filter projects">
             {['All', 'Web', 'Mobile', 'Game'].map((item) => (
               <button key={item} type="button" aria-pressed={item === filter} onClick={() => setFilter(item)}>{item}</button>
@@ -135,11 +139,14 @@ function About() {
   );
 }
 
-function Experience() {
+function Experience({ heading: Heading = 'h2' }) {
   return (
     <section id="experience" className="experience section" aria-labelledby="experience-title">
       <div className="shell">
-        {experienceIntro}
+        <header className="experience-intro" data-scroll-fragment>
+          <div><p className="eyebrow">Experience</p><Heading className="page-heading" id="experience-title">Beyond the <em>code.</em></Heading></div>
+          <p>Teaching PHP, leading community outreach, and working with student teams at Brawijaya.</p>
+        </header>
         <div className="experience-gallery">
           {experienceStories.map((item) => (
             <article key={item.id} id={`experience/${item.id}`} className="experience-story" data-scroll-fragment="card">
@@ -175,7 +182,7 @@ function App() {
   const mainRef = useRef(null);
   const progress = useRef(null);
   const active = useScrollStory(progress);
-  const [opened, setOpened] = useState(() => Boolean(location.hash) || matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [opened, setOpened] = useState(() => (!Page && Boolean(location.hash)) || matchMedia('(prefers-reduced-motion: reduce)').matches);
   const finishOpening = React.useCallback(() => setOpened(true), []);
 
   useEffect(() => {
@@ -191,18 +198,22 @@ function App() {
   }, []);
   return (
     <div className={`site-layout${opened ? ' site-open' : ''}`}>
-      <ScrollFragments />
-      <Opening finished={opened} onFinish={finishOpening} />
+      <ScrollFragments alternateSound={page === 'experience'} />
+      {Page ? (!opened && <PageOpening page={page} onFinish={finishOpening} />) : <Opening finished={opened} onFinish={finishOpening} />}
       <a className="skip" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
-      <SiteHeader active={active} />
-      <main id="main" ref={mainRef} tabIndex={-1}>
-        <LandingHero name={name} />
-        <Work />
-        <About />
-        <Experience />
-        <HallOfFame />
-        <Contact />
+      <SiteHeader active={Page ? page : active} standalone={Boolean(Page)} />
+      <main id="main" ref={mainRef} tabIndex={-1} inert={Boolean(Page) && !opened}>
+        {Page ? <Page heading="h1" /> : (
+          <>
+            <LandingHero name={name} />
+            <Work />
+            <About />
+            <Experience />
+            <HallOfFame />
+            <Contact />
+          </>
+        )}
       </main>
       <footer className="shell footer" data-scroll-fragment><span>© 2026 {name}</span><button type="button" onClick={() => window.scrollTo({ top: 0 })}>Back to top</button></footer>
     </div>
