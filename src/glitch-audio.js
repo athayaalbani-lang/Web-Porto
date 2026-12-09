@@ -103,9 +103,9 @@ export function playGlitchAudio(direction) {
   nextClip = 1 - clipIndex;
 }
 
-export async function toggleGlitchAudio() {
+export async function setGlitchAudioEnabled(nextEnabled) {
   if (!AudioEngine) return;
-  enabled = !enabled;
+  enabled = Boolean(nextEnabled);
   try { localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch {}
   for (const listener of listeners) listener();
 
@@ -119,4 +119,8 @@ export async function toggleGlitchAudio() {
     await loadSample(clips[nextClip]);
     playGlitchAudio();
   }
+}
+
+export async function toggleGlitchAudio() {
+  return setGlitchAudioEnabled(!enabled);
 }

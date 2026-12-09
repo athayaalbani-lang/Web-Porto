@@ -1,12 +1,18 @@
 import React, { useSyncExternalStore } from 'react';
-import { glitchAudioEnabled, subscribeGlitchAudio, supportsGlitchAudio, toggleGlitchAudio } from './glitch-audio.js';
+import { backgroundMusicEnabled, setBackgroundMusicEnabled, subscribeBackgroundMusic, supportsBackgroundMusic } from './background-music.js';
+import { setGlitchAudioEnabled } from './glitch-audio.js';
 import { media, siteLink } from './media.js';
 import './site-header.css';
 
 export const sections = [['top', 'Home'], ['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['hall-of-fame', 'Hall of Fame'], ['contact', 'Contact']];
 
 export function SiteHeader({ active, standalone = false }) {
-  const sound = useSyncExternalStore(subscribeGlitchAudio, glitchAudioEnabled);
+  const sound = useSyncExternalStore(subscribeBackgroundMusic, backgroundMusicEnabled);
+  const toggleSound = () => {
+    const next = !sound;
+    setBackgroundMusicEnabled(next);
+    setGlitchAudioEnabled(next);
+  };
   const anchor = (id) => standalone ? siteLink(`#${id}`) : `#${id}`;
   const current = (id) => active === id ? (standalone ? 'page' : 'location') : undefined;
 
@@ -23,8 +29,8 @@ export function SiteHeader({ active, standalone = false }) {
           ))}
         </nav>
         <div className="site-header-actions">
-          {supportsGlitchAudio && (
-            <button type="button" className="site-header-sound" onClick={toggleGlitchAudio} aria-pressed={sound} aria-label="Glitch sound" title={sound ? 'Mute glitch sound' : 'Enable glitch sound'}>
+          {supportsBackgroundMusic && (
+            <button type="button" className="site-header-sound" onClick={toggleSound} aria-pressed={sound} aria-label="Background music" title={sound ? 'Mute background music' : 'Enable background music'}>
               <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 9v6h4l5 4V5L8 9Z" />
                 {sound ? <path className="sound-waves" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" /> : <path d="m16 10 4 4m0-4-4 4" />}
