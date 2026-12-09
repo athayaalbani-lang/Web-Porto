@@ -1,11 +1,13 @@
 .photo-slides { width: 100%; min-width: 0; margin: 0; }
+.profile-story-hero .photo-slides { max-width: 27rem; justify-self: center; }
+.experience-story .photo-slides { max-width: 39rem; margin: 0 auto 14px; }
 .photo-slides-stage {
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid #a781704d;
-  background: #141318;
+  border: 1px solid #8888884d;
+  background: #141414;
   touch-action: pan-y pinch-zoom;
 }
 .photo-slides-stage[data-draggable] { cursor: grab; user-select: none; }
@@ -21,22 +23,7 @@
   color: var(--night-muted);
   font-size: .85rem;
 }
-.photo-slides-controls { display: flex; flex: none; align-items: center; gap: 7px; }
-.photo-slides-controls button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  background: transparent;
-  border: 1px solid #a7817070;
-  border-radius: 50%;
-  color: #edbcab;
-  font-size: 1.2rem;
-  transition: background-color .2s, color .2s;
-}
-.photo-slides-controls button:hover { background: #edbcab; color: #19171c; }
-.photo-slides-count { min-width: 3em; text-align: center; font-variant-numeric: tabular-nums; }
+.photo-slides-count { flex: none; min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) {
   .photo-slides-stage img { animation: photo-slide-in .24s ease-out; }
   @keyframes photo-slide-in { from { opacity: .35; } to { opacity: 1; } }

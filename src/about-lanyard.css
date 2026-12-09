@@ -1,23 +1,31 @@
 .about-lanyard {
-  --lanyard-overlap: clamp(24px, 5vw, 56px);
   position: relative;
-  padding-top: clamp(32px, 6vw, 76px);
-  text-align: center;
-  background: radial-gradient(ellipse at 50% 55%, #49312b85, transparent 65%);
-  border-block: 1px solid #a7817040;
+  min-width: 0;
+  width: 100%;
 }
-.about-lanyard h2 { position: relative; z-index: 1; margin: 0; font-size: clamp(3rem, 7vw, 6rem); }
-.about-lanyard h2 em { color: #edbcab; }
+.about-lanyard::after {
+  content: '';
+  position: absolute;
+  inset: calc(13px + var(--pin-pull, 0px)) auto auto 50%;
+  translate: -50% 0;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: #272727;
+  box-shadow: 0 0 14px #c5c5c565;
+  pointer-events: none;
+}
 .lanyard-frame {
+  color-scheme: dark;
   display: block;
-  width: min(100%, 900px);
-  height: calc(clamp(320px, 54svh, 510px) + var(--lanyard-overlap));
-  margin: calc(8px - var(--lanyard-overlap)) auto 0;
+  width: min(100%, 600px);
+  height: clamp(340px, 60svh, 490px);
+  margin-inline: auto;
   border: 0;
   background: transparent;
 }
 .lanyard-frame:focus-visible { outline: none; }
-.lanyard-letter { display: inline-block; translate: 0 var(--letter-pull, 0px); }
-@media (prefers-reduced-motion: reduce) {
-  .about-lanyard { --letter-pull: 0px !important; }
+@media (max-width: 760px) {
+  .lanyard-frame { width: min(88%, 510px); height: clamp(315px, 52svh, 420px); }
 }

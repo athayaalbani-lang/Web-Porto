@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { media, siteLink } from './media.js';
 import { SiteHeader } from './SiteHeader.jsx';
-import { AboutBoot, ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
+import { AboutBoot, ProfileTerminal } from './AboutEffects.jsx';
 import { ScrollFragments } from './ScrollFragments.jsx';
 import { PhotoSlides, teachingPhotos } from './PhotoSlides.jsx';
 import { AboutLanyard } from './AboutLanyard.jsx';
@@ -90,9 +90,8 @@ function AboutPage() {
           <a className="profile-jump" href="#how-i-work"><span aria-hidden="true">↓</span> How I work</a>
           <ProfileTerminal />
         </div>
-        <ProfilePortrait priority />
+        <AboutLanyard />
       </section>
-      <AboutLanyard />
       <section id="how-i-work" className="profile-details profile-shell" data-scroll-fragment aria-labelledby="work-style-title">
         <div className="profile-section-heading"><h2 id="work-style-title">How I <em>work.</em></h2></div>
         <StoryDirectory />
@@ -115,7 +114,7 @@ function StoryPage({ current, story }) {
           <h1 id="story-title">{story.title}</h1>
           <p className="profile-description">{story.intro}</p>
         </div>
-        {story.photos ? <PhotoSlides photos={story.photos} label="Rainusa teaching photos" priority dragOnly /> : (
+        {story.photos ? <PhotoSlides photos={story.photos} label="Rainusa teaching photos" priority /> : (
           <figure className="profile-story-image">
             <img src={media(story.image)} alt={story.alt} fetchPriority="high" />
             <figcaption>{story.caption}</figcaption>

@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { experienceIntro, experienceNotes, experienceStories, projects } from './content.jsx';
-import { ProfilePortrait, ProfileTerminal } from './AboutEffects.jsx';
+import { ProfileTerminal } from './AboutEffects.jsx';
 import { media, siteLink } from './media.js';
 import { sections, SiteHeader } from './SiteHeader.jsx';
 import { HallOfFame } from './HallOfFame.jsx';
 import { ScrollFragments } from './ScrollFragments.jsx';
 import { PhotoSlides } from './PhotoSlides.jsx';
+import { AboutLanyard } from './AboutLanyard.jsx';
 import { LandingHero } from './LandingHero.jsx';
 import './style.css';
 import './scroll-story.css';
@@ -121,7 +122,7 @@ function About() {
           <a className="profile-jump" href={siteLink('about/')}><span aria-hidden="true">↗</span> Explore my About page</a>
           <ProfileTerminal />
         </div>
-        <ProfilePortrait />
+        <AboutLanyard />
       </div>
     </section>
   );

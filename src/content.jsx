@@ -38,7 +38,7 @@ export const projects = [
     type: "Web · Security awareness",
     title: "ALETHIA Web",
     image: "alethia.webp",
-    alt: "Glass envelope with a subtle blue glow",
+    alt: "Illustration of a glowing glass envelope",
     body: (<>
       <p>A bilingual web platform where learners practice identifying phishing through interactive scenarios in Indonesian and English.</p><p><strong>My role</strong> I led Team PTIhhhh in building the platform. We placed in the Top 30 at HackNusa 2026.</p><div className="project-links"><a href="https://alethia-cyber-learning.netlify.app/">Live demo</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534157987851059200/">HackNusa post</a></div>
     </>),

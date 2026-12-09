@@ -21,13 +21,13 @@
     justify-content: end;
     padding: clamp(8px, 2vw, 22px);
     pointer-events: none;
-    color: #ffd8c5;
+    color: var(--accent);
     font: 600 clamp(.56rem, 1.1vw, .78rem)/1.2 monospace;
     white-space: nowrap;
     background:
-      repeating-linear-gradient(0deg, transparent 0 7px, #ecaa9026 7px 8px),
-      repeating-linear-gradient(90deg, transparent 0 7px, #ecaa9026 7px 8px),
-      linear-gradient(90deg, #211a20, #6d453d 76%, #211a20);
+      repeating-linear-gradient(0deg, transparent 0 7px, color-mix(in srgb, var(--accent) 14%, transparent) 7px 8px),
+      repeating-linear-gradient(90deg, transparent 0 7px, color-mix(in srgb, var(--accent) 14%, transparent) 7px 8px),
+      linear-gradient(90deg, var(--surface), #4d4d4d 76%, var(--surface));
     animation: fragment-pixels var(--assemble-time) both;
   }
 

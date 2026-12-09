@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { media } from './media.js';
 import './about-effects.css';
 
 const commands = [
@@ -45,38 +44,10 @@ export function ProfileTerminal() {
   );
 }
 
-const streams = [
-  ['import React;', 'const app = {}', 'await load()', 'return data;', 'git status', '0x00FF'],
-  ['npm run build', 'if (!data) {', '  return null;', '}', 'step += 1;', '10110100'],
-  ['async function', 'const profile =', '{ ready: true }', 'await render()', 'export default', 'git log -1'],
-  ['git diff', 'const node =', 'createRoot(node)', 'Math.min(x, y)', 'return <App />', '0b01010011'],
-];
-
-export function ProfilePortrait({ priority = false }) {
-  const portrait = useRef(null);
-  const visible = useVisible(portrait);
-  return (
-    <figure className="profile-portrait" ref={portrait}>
-      <img src={media('athaya-id-portrait.jpeg')} width="900" height="1600" alt="Athaya Ra'uf Al - Albani in his Universitas Brawijaya blazer" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
-      <div className={`profile-matrix${visible ? ' is-running' : ''}`} aria-hidden="true">
-        {streams.map((lines, column) => (
-          <span className="profile-stream" key={column} style={{
-            '--speed': `${5800 + column * 550}ms`,
-            '--offset': `-${1300 + column * 1150}ms`,
-          }}>
-            {lines.map((line) => <span key={line}>{line}</span>)}
-          </span>
-        ))}
-      </div>
-      <figcaption>Universitas Brawijaya</figcaption>
-    </figure>
-  );
-}
-
 const bootLog = [
   ['01', '$ cd ~/portfolio/about', ''],
   ['02', '$ load profile metadata', 'OK'],
-  ['03', '$ load portrait.jpeg', 'OK'],
+  ['03', '$ load id-card.html', 'OK'],
   ['04', '$ index build teach lead', 'OK'],
   ['05', '$ render about', 'READY'],
 ];

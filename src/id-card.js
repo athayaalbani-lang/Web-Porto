@@ -8,15 +8,16 @@ const IL = asset("campus-mark.png");
 const WA = 195;
 const WB = 276;
 const NAME = "ATHAYA RA'UF AL-ALBANI";
+const theme = getComputedStyle(document.documentElement);
 const palette = {
-  ink: "#151519",
-  shade: "#241c20",
-  panel: "#473238",
-  paper: "#f3f1ed",
-  copper: "#edbcab",
-  edge: "#7b4b38",
+  ink: theme.getPropertyValue("--night").trim(),
+  shade: theme.getPropertyValue("--surface").trim(),
+  panel: theme.getPropertyValue("--surface-raised").trim(),
+  paper: theme.getPropertyValue("--night-text").trim(),
+  accent: theme.getPropertyValue("--accent").trim(),
+  edge: "#888888",
 };
-const portraitTone = "grayscale(1) sepia(.13) contrast(1.06)";
+const portraitTone = "grayscale(1) contrast(1.06)";
 const load = (s) =>
   new Promise((resolve, reject) => {
     const i = new Image();
@@ -40,7 +41,7 @@ function face(o, P, L) {
   const x = c.getContext("2d");
   x.scale(2, 2);
   const CR = palette.paper,
-    GO = palette.copper,
+    GO = palette.accent,
     ls = (v) => {
       if ("letterSpacing" in x) x.letterSpacing = v;
     };
@@ -62,7 +63,10 @@ function face(o, P, L) {
   x.fillStyle = CR;
   rr(x, 141, 12, 78, 20, 10);
   x.fill();
+  x.save();
+  x.filter = "grayscale(1)";
   x.drawImage(L, 16, 46, 34, 34);
+  x.restore();
   x.fillStyle = CR;
   x.textBaseline = "alphabetic";
   x.font = "700 16px 'Barlow Condensed',sans-serif";
@@ -105,12 +109,12 @@ function face(o, P, L) {
     x.rect(X, Y, W, H);
     x.clip();
     g = x.createLinearGradient(0, Y, 0, Y + H);
-    g.addColorStop(0, "rgba(71,50,56,.55)");
-    g.addColorStop(1, "rgba(21,21,25,.8)");
+    g.addColorStop(0, "#32323288");
+    g.addColorStop(1, "#101010cc");
     x.fillStyle = g;
     x.fillRect(X, Y, W, H);
     x.restore();
-    x.strokeStyle = "rgba(237,188,171,.8)";
+    x.strokeStyle = "#a3a3a3cc";
     x.lineWidth = 2;
     x.strokeRect(X + 1, Y + 1, W - 2, H - 2);
   });
@@ -146,7 +150,7 @@ function face(o, P, L) {
     x.shadowBlur = 12;
     x.shadowOffsetY = 6;
     rr(x, -w / 2, -h / 2, w, h, 5);
-    x.fillStyle = "rgba(21,21,25,.92)";
+    x.fillStyle = "#101010eb";
     x.fill();
     x.shadowColor = "transparent";
     x.strokeStyle = CR;
@@ -260,6 +264,7 @@ function face(o, P, L) {
     R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch {}
   if (R) {
+    R.setClearColor(0x000000, 0);
     R.setPixelRatio(Math.min(devicePixelRatio, 2));
     R.outputEncoding = THREE.sRGBEncoding;
   }
@@ -310,7 +315,7 @@ function face(o, P, L) {
   const dl = new THREE.DirectionalLight(0xffffff, 1.2);
   dl.position.set(3, 4, 6);
   S.add(dl);
-  const dl2 = new THREE.DirectionalLight(palette.copper, 0.8);
+  const dl2 = new THREE.DirectionalLight(0xffffff, 0.8);
   dl2.position.set(-4, -2, -5);
   S.add(dl2);
   const sh = new THREE.Shape(),
@@ -339,7 +344,7 @@ function face(o, P, L) {
     color: palette.edge,
     metalness: 0.5,
     roughness: 0.3,
-    emissive: palette.copper,
+    emissive: palette.accent,
     emissiveIntensity: 0,
   });
   inner.add(new THREE.Mesh(bg, edgeMaterial));
@@ -351,7 +356,7 @@ function face(o, P, L) {
   pb.rotation.y = Math.PI;
   inner.add(pf, pb);
   const mm = new THREE.MeshStandardMaterial({
-    color: palette.copper,
+    color: palette.edge,
     metalness: 0.6,
     roughness: 0.28,
   });

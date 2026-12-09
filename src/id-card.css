@@ -1,5 +1,8 @@
+@import './theme.css';
+
 :root {
-  --cream: #f3f1ed;
+  color-scheme: dark;
+  --cream: var(--plate-paper);
   box-sizing: border-box;
 }
 html,
@@ -48,10 +51,10 @@ canvas.card-surface:active {
   height: 100%;
   backface-visibility: hidden;
   border-radius: 5%;
-  box-shadow: 0 0 0 2px #7b4b38;
+  box-shadow: 0 0 0 2px var(--accent);
 }
 .card-surface[data-keyboard-focus] .fallback-card canvas {
-  box-shadow: 0 0 0 2px #edbcab, 0 0 12px #edbcab70;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 12px #c5c5c570;
 }
 .fallback-front {
   transform: translateZ(1px);
@@ -65,6 +68,6 @@ canvas.card-surface:active {
   left: -7px;
   width: 14px;
   transform-origin: 50% 0;
-  background: repeating-linear-gradient(#1d181b 0 2px, #443135 2px 3px);
-  border-inline: 1px solid #815c51;
+  background: repeating-linear-gradient(#191919 0 2px, #353535 2px 3px);
+  border-inline: 1px solid #636363;
 }

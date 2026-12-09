@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import portraitUrl from './landing-portrait.png';
-import { media, siteLink } from './media.js';
+import { siteLink } from './media.js';
 import './landing-hero.css';
 
 const bands = [
@@ -52,6 +52,7 @@ export function LandingHero({ name }) {
     const cellW = canvas.width / columns;
     const cellH = canvas.height / rows;
     const radius = 10;
+    const accent = getComputedStyle(card).getPropertyValue('--accent').trim();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -63,9 +64,9 @@ export function LandingHero({ name }) {
         if (distance >= radius || pixels.current[index + 3] < 150) continue;
         const light = pixels.current[index];
         ctx.globalAlpha = Math.min(1, (radius - distance) / 3);
-        ctx.fillStyle = '#151519';
+        ctx.fillStyle = '#151515';
         ctx.fillRect(column * cellW, row * cellH, cellW + .5, cellH + .5);
-        ctx.fillStyle = light > 190 ? '#d7ff3a' : '#e2e2e2';
+        ctx.fillStyle = light > 190 ? accent : '#e2e2e2';
         if (light > 45) ctx.fillText((column + row + (light > 128 ? 1 : 0)) % 2, (column + .5) * cellW, (row + .5) * cellH);
       }
     }
@@ -93,7 +94,6 @@ export function LandingHero({ name }) {
           <canvas ref={portrait} width="832" height="600" aria-hidden="true" />
         </div>
         <div className="landing-toolbar">
-          <img src={media('pixel-head.png')} width="38" height="38" alt="" className="landing-pixel" />
           <div className="landing-actions">
             <a href="#contact" className="landing-talk">Let’s talk</a>
             <button type="button" className="landing-theme" aria-label="Dark portrait theme" aria-pressed={dark} onClick={() => setDark(!dark)}><span /></button>

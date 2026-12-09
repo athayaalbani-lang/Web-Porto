@@ -20,7 +20,7 @@ export const teachingPhotos = [
   },
 ];
 
-export function PhotoSlides({ photos, label, priority = false, dragOnly = false }) {
+export function PhotoSlides({ photos, label, priority = false }) {
   const [selected, setSelected] = useState(0);
   const drag = useRef(null);
   const photo = photos[selected];
@@ -65,7 +65,7 @@ export function PhotoSlides({ photos, label, priority = false, dragOnly = false 
 
   return (
     <figure className="photo-slides" role="group" aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown}>
-      <div className="photo-slides-stage" data-draggable={multiple || undefined} tabIndex={dragOnly && multiple ? 0 : undefined} aria-label={dragOnly && multiple ? 'Drag, swipe, or use the arrow keys to browse photos' : undefined} onPointerDown={startDrag} onPointerMove={trackDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
+      <div className="photo-slides-stage" data-draggable={multiple || undefined} tabIndex={multiple ? 0 : undefined} aria-label={multiple ? 'Drag, swipe, or use the arrow keys to browse photos' : undefined} onPointerDown={startDrag} onPointerMove={trackDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
         <img key={photo.image} src={media(photo.image)} alt={photo.alt} loading={priority && selected === 0 ? 'eager' : 'lazy'} fetchPriority={priority && selected === 0 ? 'high' : undefined} decoding="async" draggable={false} />
       </div>
       <figcaption className="photo-slides-footer">
@@ -73,13 +73,7 @@ export function PhotoSlides({ photos, label, priority = false, dragOnly = false 
           {multiple && <span className="sr-only">Photo {selected + 1} of {photos.length}. </span>}
           {photo.caption}
         </span>
-        {multiple && (
-          <div className="photo-slides-controls">
-            {!dragOnly && <button type="button" aria-label="Previous photo" onClick={() => move(-1)}>←</button>}
-            <span className="photo-slides-count" aria-hidden="true">{selected + 1} / {photos.length}</span>
-            {!dragOnly && <button type="button" aria-label="Next photo" onClick={() => move(1)}>→</button>}
-          </div>
-        )}
+        {multiple && <span className="photo-slides-count" aria-hidden="true">{selected + 1} / {photos.length}</span>}
       </figcaption>
     </figure>
   );

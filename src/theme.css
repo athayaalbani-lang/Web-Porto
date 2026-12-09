@@ -1,0 +1,15 @@
+:root {
+  --accent: #d7ff3a;
+  --night: #0a0a0a;
+  --night-text: #f4f4f4;
+  --night-muted: #b9b9b9;
+  --night-rule: #3c3c3c;
+  --surface: #141414;
+  --surface-raised: #202020;
+  --plate-paper: #f2f2f2;
+}
+
+.photo-slides-stage img,
+.site-brand img {
+  filter: grayscale(1);
+}
