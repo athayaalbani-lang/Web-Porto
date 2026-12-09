@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { playGateAudio } from './glitch-audio.js';
 import './page-opening.css';
 
 const openings = {
@@ -12,11 +13,19 @@ export function PageOpening({ page, onFinish }) {
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const finishForReducedMotion = (event) => { if (event.matches) onFinish(); };
+    const gateSound = page === 'hall-of-fame' && !motion.matches
+      ? setTimeout(playGateAudio, Math.round(duration * .46))
+      : undefined;
+    const finishForReducedMotion = (event) => {
+      if (!event.matches) return;
+      clearTimeout(gateSound);
+      onFinish();
+    };
     const timer = setTimeout(onFinish, duration);
     motion.addEventListener('change', finishForReducedMotion);
     return () => {
       clearTimeout(timer);
+      clearTimeout(gateSound);
       motion.removeEventListener('change', finishForReducedMotion);
     };
   }, [duration, onFinish]);

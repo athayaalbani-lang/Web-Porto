@@ -1,5 +1,6 @@
 import clipUrl from './glitch-transition.mp3';
 import alternateClipUrl from './glitch-transition-alt.mp3';
+import { media } from './media.js';
 
 const AudioEngine = window.AudioContext ?? window.webkitAudioContext;
 const preferenceKey = 'portfolio-glitch-audio-session';
@@ -8,11 +9,14 @@ let enabled = Boolean(AudioEngine);
 let context;
 let output;
 const clips = [{ url: clipUrl }, { url: alternateClipUrl, maxDuration: 1.25 }];
+const gateClip = { url: media('audio/hall-gate.mp3') };
 let nextClip = 0;
 let currentSource;
 let currentEnvelope;
 let currentDirection;
 let startedAt = 0;
+let gateSource;
+let pendingGateUntil = 0;
 
 try {
   enabled = Boolean(AudioEngine) && sessionStorage.getItem(preferenceKey) !== 'off';
@@ -45,6 +49,10 @@ export async function unlockGlitchAudio() {
     if (!enabled) return false;
     output.gain.setTargetAtTime(.24, context.currentTime, .008);
     clips.forEach(loadSample);
+    if (pendingGateUntil > Date.now()) {
+      pendingGateUntil = 0;
+      playGateAudio();
+    }
     return context.state === 'running';
   } catch {
     return false;
@@ -103,6 +111,30 @@ export function playGlitchAudio(direction) {
   nextClip = 1 - clipIndex;
 }
 
+export async function playGateAudio() {
+  if (!enabled || !AudioEngine) return;
+  if (context?.state !== 'running') {
+    pendingGateUntil = Date.now() + 2200;
+    return;
+  }
+  await loadSample(gateClip);
+  if (!enabled || context?.state !== 'running' || !gateClip.buffer) return;
+
+  const source = context.createBufferSource();
+  const envelope = context.createGain();
+  source.buffer = gateClip.buffer;
+  envelope.gain.value = .9;
+  source.connect(envelope);
+  envelope.connect(output);
+  source.addEventListener('ended', () => {
+    source.disconnect();
+    envelope.disconnect();
+    if (gateSource === source) gateSource = undefined;
+  }, { once: true });
+  gateSource = source;
+  source.start();
+}
+
 export async function setGlitchAudioEnabled(nextEnabled) {
   if (!AudioEngine) return;
   enabled = Boolean(nextEnabled);
@@ -110,9 +142,12 @@ export async function setGlitchAudioEnabled(nextEnabled) {
   for (const listener of listeners) listener();
 
   if (!enabled) {
+    pendingGateUntil = 0;
     if (output) output.gain.setTargetAtTime(0, context.currentTime, .008);
     currentSource?.stop();
+    gateSource?.stop();
     currentSource = currentEnvelope = undefined;
+    gateSource = undefined;
     return;
   }
   if (await unlockGlitchAudio()) {
