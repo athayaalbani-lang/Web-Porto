@@ -6,6 +6,7 @@ import './experience-scene.css';
 
 const cards = {
   rainusa: { label: 'PT Rainusa', role: 'PHP Instructor', art: '</>' },
+  doko: { label: 'MMD · Doko', role: 'Outreach Team Lead', art: 'DOKO' },
   hacknusa: { label: 'HACKNUSA · 2026', role: 'Hacknusa National Team Lead', art: 'HN' },
   campus: { label: 'Brawijaya', role: 'Student Organizations', art: 'UB' },
 };
@@ -106,7 +107,7 @@ function ExperienceCard({ story, onOpen }) {
       <button type="button" className="experience-float-card" aria-haspopup="dialog" onClick={() => onOpen(story.id)}>
         <span className="experience-card-art" aria-hidden="true">
           {story.photos.length
-            ? <img src={media(story.photos[0].image)} alt="" loading="lazy" draggable="false" />
+            ? <img src={media(story.photos[0].image)} alt="" style={story.photos[0].position ? { objectPosition: story.photos[0].position } : undefined} loading="lazy" draggable="false" />
             : <strong>{art}</strong>}
         </span>
         <span className="experience-card-caption">

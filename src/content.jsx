@@ -1,6 +1,6 @@
 import React from "react";
 import { media } from "./media.js";
-import { hacknusaPhotos, teachingPhotos } from "./PhotoSlides.jsx";
+import { dokoPhotos, hacknusaPhotos, teachingPhotos } from "./PhotoSlides.jsx";
 import { warvaMedia } from "./warva-media.js";
 
 export const experienceNotes = (
@@ -81,6 +81,10 @@ export const experienceStories = [
   { id: "rainusa", context: "PT Rainusa · Remote, Batam · Contract", date: "Aug–Sep 2026", photos: teachingPhotos, content: (<>
               <h3>Teaching <em>PHP.</em></h3>
               <p>I worked as a PHP Web Programming Instructor. I taught web programming remotely and mentored learners as they worked through the material.</p>
+    </>) },
+  { id: "doko", context: "Mahasiswa Membangun Desa · Doko, East Java", date: "Jul–Aug 2026", photos: dokoPhotos, content: (<>
+              <h3>Working with <em>a village.</em></h3>
+              <p>As team lead and village coordinator, I led a student outreach team and coordinated our work with faculty advisors and village stakeholders.</p>
     </>) },
   { id: "hacknusa", context: "HackNusa 2026 · National Team Lead", date: "2026", photos: hacknusaPhotos, content: (<>
               <h3>Leading a <em>national team.</em></h3>
