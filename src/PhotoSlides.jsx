@@ -20,6 +20,30 @@ export const teachingPhotos = [
   },
 ];
 
+export const dokoPhotos = [
+  {
+    image: 'experience/doko-team.jpeg',
+    alt: 'Mahasiswa Membangun Desa team with village staff in Doko',
+    caption: 'The team presenting completed work with village staff',
+    position: 'center 72%',
+  },
+  {
+    image: 'experience/doko-outreach.jpeg',
+    alt: 'Students listening to a lesson during the Doko community outreach program',
+    caption: 'Community outreach with students in Doko',
+  },
+  {
+    image: 'experience/doko-presentation.jpeg',
+    alt: 'A student presents to residents at a Doko village gathering',
+    caption: 'Presenting the Mahasiswa Membangun Desa program',
+  },
+  {
+    image: 'experience/doko-award.jpeg',
+    alt: 'The student team lead receives an appreciation plaque from a Doko village representative',
+    caption: 'Receiving appreciation from the village',
+  },
+];
+
 export function PhotoSlides({ photos, label, priority = false }) {
   const [selected, setSelected] = useState(0);
   const drag = useRef(null);
@@ -66,7 +90,7 @@ export function PhotoSlides({ photos, label, priority = false }) {
   return (
     <figure className="photo-slides" role="group" aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown}>
       <div className="photo-slides-stage" data-draggable={multiple || undefined} tabIndex={multiple ? 0 : undefined} aria-label={multiple ? 'Drag, swipe, or use the arrow keys to browse photos' : undefined} onPointerDown={startDrag} onPointerMove={trackDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
-        <img key={photo.image} src={media(photo.image)} alt={photo.alt} loading={priority && selected === 0 ? 'eager' : 'lazy'} fetchPriority={priority && selected === 0 ? 'high' : undefined} decoding="async" draggable={false} />
+        <img key={photo.image} src={media(photo.image)} alt={photo.alt} style={photo.position ? { objectPosition: photo.position } : undefined} loading={priority && selected === 0 ? 'eager' : 'lazy'} fetchPriority={priority && selected === 0 ? 'high' : undefined} decoding="async" draggable={false} />
       </div>
       <figcaption className="photo-slides-footer">
         <span className="photo-slides-caption" aria-live="polite">
