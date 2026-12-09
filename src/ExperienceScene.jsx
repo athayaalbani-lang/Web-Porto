@@ -8,7 +8,6 @@ const cards = {
   rainusa: { label: 'PT Rainusa', role: 'PHP Instructor', art: '</>' },
   doko: { label: 'MMD · Doko', role: 'Outreach Team Lead', art: 'DOKO' },
   hacknusa: { label: 'HACKNUSA · 2026', role: 'Hacknusa National Team Lead', art: 'HN' },
-  campus: { label: 'Brawijaya', role: 'Student Organizations', art: 'UB' },
 };
 const glyphs = ' .:-=+*#%@';
 const cellSize = 8;

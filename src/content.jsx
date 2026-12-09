@@ -90,14 +90,4 @@ export const experienceStories = [
               <h3>Leading a <em>national team.</em></h3>
               <p>I led Team PTIhhhh at HackNusa 2026 as we built ALETHIA, a gamified anti-phishing learning platform. Our project placed in the Top 30 teams.</p>
     </>) },
-  { id: "campus", context: "Universitas Brawijaya · Malang", date: "2024–2025", photos: [], content: (<>
-              <h3>Working in <em>student teams.</em></h3>
-              <p>I took on roles in communications, event coordination, and campus sports.</p>
-              <ul className="campus-roles">
-                <li><strong>Public Relations Staff</strong><span>PORSIMABA · BIOS FILKOM UB · Sep–Nov 2025</span></li>
-                <li><strong>Field Coordination &amp; Security Staff</strong><span>INTRIVIA · HMDTIF FILKOM UB · May–Nov 2025</span></li>
-                <li><strong>Soccer Division Staff</strong><span>UASB Brawijaya · Jul 2024–Sep 2025</span></li>
-                <li><strong>Event Organization Staff</strong><span>RBC · UASB Brawijaya · Aug 2024–Mar 2025</span></li>
-              </ul>
-    </>) },
 ];

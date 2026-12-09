@@ -105,7 +105,6 @@
 .experience-float-position--rainusa { top: 40%; left: 12%; --depth: -48px; --tilt: -10deg; --float-time: 5.5s; }
 .experience-float-position--doko { bottom: 15%; left: 13%; --depth: -37px; --tilt: -6deg; --float-time: 5.9s; }
 .experience-float-position--hacknusa { top: 19%; right: 12%; --depth: 58px; --tilt: 11deg; --float-time: 6.4s; }
-.experience-float-position--campus { bottom: 15%; right: 13%; --depth: -37px; --tilt: -6deg; --float-time: 5.9s; }
 .experience-float-position:is(:hover, :focus-within) { z-index: 4; }
 .experience-float-card {
   display: block;
@@ -142,11 +141,6 @@
 .experience-float-position--doko .experience-card-art {
   color: #171917;
   background: repeating-radial-gradient(ellipse at 82% 112%, #14171025 0 1px, transparent 2px 9px), var(--accent);
-}
-.experience-float-position--campus .experience-card-art {
-  color: #f4f4f4;
-  background: radial-gradient(circle, #f4f4f44e 1px, transparent 1.35px) center / 5px 5px, #313131;
-  text-shadow: 2px 3px #151515;
 }
 .experience-card-caption {
   display: flex;
@@ -203,7 +197,7 @@ body:has(.experience-modal[open]) { overflow: hidden; }
 @media (min-width: 761px) and (max-width: 1050px) {
   .experience-portrait-position { top: 17%; }
   .experience-float-position--rainusa { left: 8%; }
-  .experience-float-position--hacknusa, .experience-float-position--campus { right: 8%; }
+  .experience-float-position--hacknusa { right: 8%; }
 }
 
 @media (max-width: 760px) {
