@@ -1,6 +1,6 @@
 import React, { useSyncExternalStore } from 'react';
 import { backgroundMusicEnabled, setBackgroundMusicEnabled, subscribeBackgroundMusic, supportsBackgroundMusic } from './background-music.js';
-import { setGlitchAudioEnabled } from './glitch-audio.js';
+import { glitchAudioEnabled, setGlitchAudioEnabled, subscribeGlitchAudio, supportsGlitchAudio } from './glitch-audio.js';
 import { media, siteLink } from './media.js';
 import './site-header.css';
 
@@ -8,11 +8,7 @@ export const sections = [['top', 'Home'], ['work', 'Work'], ['about', 'About'], 
 
 export function SiteHeader({ active, standalone = false }) {
   const sound = useSyncExternalStore(subscribeBackgroundMusic, backgroundMusicEnabled);
-  const toggleSound = () => {
-    const next = !sound;
-    setBackgroundMusicEnabled(next);
-    setGlitchAudioEnabled(next);
-  };
+  const effects = useSyncExternalStore(subscribeGlitchAudio, glitchAudioEnabled);
   const anchor = (id) => standalone ? siteLink(`#${id}`) : `#${id}`;
   const current = (id) => active === id ? (standalone ? 'page' : 'location') : undefined;
 
@@ -29,13 +25,19 @@ export function SiteHeader({ active, standalone = false }) {
           ))}
         </nav>
         <div className="site-header-actions">
-          {supportsBackgroundMusic && (
-            <button type="button" className="site-header-sound" onClick={toggleSound} aria-pressed={sound} aria-label="Background music" title={sound ? 'Mute background music' : 'Enable background music'}>
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 9v6h4l5 4V5L8 9Z" />
-                {sound ? <path className="sound-waves" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" /> : <path d="m16 10 4 4m0-4-4 4" />}
-              </svg>
-            </button>
+          {(supportsBackgroundMusic || supportsGlitchAudio) && (
+            <details className="site-audio-menu">
+              <summary className="site-header-sound" aria-label="Audio settings" title="Audio settings">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 9v6h4l5 4V5L8 9Z" />
+                  {sound || effects ? <path className="sound-waves" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" /> : <path d="m16 10 4 4m0-4-4 4" />}
+                </svg>
+              </summary>
+              <div className="site-audio-options" role="group" aria-label="Audio settings">
+                {supportsBackgroundMusic && <button type="button" onClick={() => setBackgroundMusicEnabled(!sound)} aria-pressed={sound}><span>Background music</span><strong>{sound ? 'On' : 'Off'}</strong></button>}
+                {supportsGlitchAudio && <button type="button" onClick={() => setGlitchAudioEnabled(!effects)} aria-pressed={effects}><span>Sound effects</span><strong>{effects ? 'On' : 'Off'}</strong></button>}
+              </div>
+            </details>
           )}
           <a className="site-header-contact" href={anchor('contact')} aria-current={current('contact')}>Contact <span aria-hidden="true">↗</span></a>
         </div>

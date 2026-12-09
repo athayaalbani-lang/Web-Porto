@@ -2,9 +2,9 @@ import clipUrl from './glitch-transition.mp3';
 import alternateClipUrl from './glitch-transition-alt.mp3';
 
 const AudioEngine = window.AudioContext ?? window.webkitAudioContext;
-const preferenceKey = 'portfolio-glitch-audio';
+const preferenceKey = 'portfolio-glitch-audio-session';
 const listeners = new Set();
-let enabled = false;
+let enabled = Boolean(AudioEngine);
 let context;
 let output;
 const clips = [{ url: clipUrl }, { url: alternateClipUrl, maxDuration: 1.25 }];
@@ -15,7 +15,7 @@ let currentDirection;
 let startedAt = 0;
 
 try {
-  enabled = Boolean(AudioEngine) && localStorage.getItem(preferenceKey) === 'on';
+  enabled = Boolean(AudioEngine) && sessionStorage.getItem(preferenceKey) !== 'off';
 } catch {
   // Audio remains available for the current page when preferences cannot be saved.
 }
@@ -106,7 +106,7 @@ export function playGlitchAudio(direction) {
 export async function setGlitchAudioEnabled(nextEnabled) {
   if (!AudioEngine) return;
   enabled = Boolean(nextEnabled);
-  try { localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch {}
+  try { sessionStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch {}
   for (const listener of listeners) listener();
 
   if (!enabled) {
