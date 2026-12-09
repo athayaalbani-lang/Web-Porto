@@ -12,7 +12,7 @@ const cards = {
 const glyphs = ' .:-=+*#%@';
 const cellSize = 8;
 
-function FloatingPortrait() {
+function FloatingPortrait({ standalone }) {
   const canvas = useRef(null);
   const pixels = useRef(null);
   const [latched, setLatched] = useState(false);
@@ -85,7 +85,14 @@ function FloatingPortrait() {
           setLatched(!latched);
         }}
       >
-        <img src={media('experience/floating-athaya.webp')} alt="" onLoad={samplePortrait} fetchPriority="high" draggable="false" />
+        <img
+          src={media('experience/floating-athaya.webp')}
+          alt=""
+          onLoad={samplePortrait}
+          loading={standalone ? 'eager' : 'lazy'}
+          fetchPriority={standalone ? 'high' : 'auto'}
+          draggable="false"
+        />
         <canvas ref={canvas} aria-hidden="true" />
       </button>
     </div>
@@ -99,7 +106,7 @@ function ExperienceCard({ story, onOpen }) {
       <button type="button" className="experience-float-card" aria-haspopup="dialog" onClick={() => onOpen(story.id)}>
         <span className="experience-card-art" aria-hidden="true">
           {story.photos.length
-            ? <img src={media(story.photos[0].image)} alt="" draggable="false" />
+            ? <img src={media(story.photos[0].image)} alt="" loading="lazy" draggable="false" />
             : <strong>{art}</strong>}
         </span>
         <span className="experience-card-caption">
@@ -114,7 +121,8 @@ function ExperienceCard({ story, onOpen }) {
 const experienceHash = (id) => `#experience/${id}`;
 const readStory = () => experienceStories.find(({ id }) => location.hash === experienceHash(id))?.id ?? null;
 
-export function ExperienceScene({ ready }) {
+export function ExperienceScene({ heading: Heading = 'h2', ready }) {
+  const standalone = Heading === 'h1';
   const [selected, setSelected] = useState(readStory);
   const dialog = useRef(null);
   const opener = useRef(null);
@@ -139,7 +147,10 @@ export function ExperienceScene({ ready }) {
   }
 
   function closeStory() {
-    if (readStory()) history.replaceState(history.state, '', `${location.pathname}${location.search}`);
+    if (readStory()) {
+      const closedUrl = standalone ? `${location.pathname}${location.search}` : '#experience';
+      history.replaceState(history.state, '', closedUrl);
+    }
     setSelected(null);
     opener.current?.focus({ preventScroll: true });
     opener.current = null;
@@ -159,13 +170,13 @@ export function ExperienceScene({ ready }) {
         event.currentTarget.style.removeProperty('--orbit-x');
         event.currentTarget.style.removeProperty('--orbit-y');
       }}>
-        <header className="experience-scene-heading">
-          <h1 id="experience-title">Experience<span>.</span></h1>
+        <header className="experience-scene-heading" data-scroll-fragment={standalone ? undefined : ''}>
+          <Heading id="experience-title">Experience<span>.</span></Heading>
           <p>Teaching, outreach &amp; campus life</p>
         </header>
         <div className="experience-orbits" aria-hidden="true" />
         <div className="experience-shadow" aria-hidden="true" />
-        <FloatingPortrait />
+        <FloatingPortrait standalone={standalone} />
         <div className="experience-float-cards">
           {experienceStories.map((item) => <ExperienceCard key={item.id} story={item} onOpen={openStory} />)}
         </div>

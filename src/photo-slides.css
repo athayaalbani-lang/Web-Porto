@@ -1,6 +1,5 @@
 .photo-slides { width: 100%; min-width: 0; margin: 0; }
 .profile-story-hero .photo-slides { max-width: 27rem; justify-self: center; }
-.experience-story .photo-slides { max-width: 39rem; margin: 0 auto 14px; }
 .photo-slides-stage {
   display: grid;
   place-items: center;

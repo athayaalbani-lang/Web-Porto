@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { experienceNotes, experienceStories, projects } from './content.jsx';
+import { projects } from './content.jsx';
 import { ProfileTerminal } from './AboutEffects.jsx';
 import { media, siteLink } from './media.js';
 import { sections, SiteHeader } from './SiteHeader.jsx';
 import { HallOfFame } from './HallOfFame.jsx';
 import { ScrollFragments } from './ScrollFragments.jsx';
-import { PhotoSlides } from './PhotoSlides.jsx';
 import { GameplayPreview } from './GameplayPreview.jsx';
 import { AboutLanyard } from './AboutLanyard.jsx';
 import { LandingHero } from './LandingHero.jsx';
@@ -140,34 +139,6 @@ function About() {
   );
 }
 
-function Experience({ heading: Heading = 'h2' }) {
-  return (
-    <section id="experience" className="experience section" aria-labelledby="experience-title">
-      <div className="shell">
-        <header className="experience-intro" data-scroll-fragment>
-          <div><p className="eyebrow">Experience</p><Heading className="page-heading" id="experience-title">Beyond the <em>code.</em></Heading></div>
-          <p>Teaching PHP, leading community outreach, and working with student teams at Brawijaya.</p>
-        </header>
-        <div className="experience-gallery">
-          {experienceStories.map((item) => (
-            <article key={item.id} id={`experience/${item.id}`} className="experience-story" data-scroll-fragment="card">
-              {item.photos.length > 0
-                ? <PhotoSlides photos={item.photos} label="Rainusa teaching photos" />
-                : <div className={`experience-photo experience-photo--${item.id}`} aria-hidden="true" />}
-              <div className="experience-caption">
-                <p className="experience-meta">{item.context}</p>
-                <p className="experience-date">{item.date}</p>
-              </div>
-              <div className="experience-copy">{item.content}</div>
-            </article>
-          ))}
-        </div>
-        {experienceNotes}
-      </div>
-    </section>
-  );
-}
-
 function Contact() {
   return (
     <section id="contact" className="contact section" aria-labelledby="contact-title">
@@ -188,11 +159,13 @@ function App() {
 
   useEffect(() => {
     function followHash() {
-      if (page === 'experience' && location.hash.startsWith('#experience/')) return;
       const hash = location.hash;
       if (!hash) return;
-      const target = document.getElementById(hash.slice(1));
-      (target ?? (hash.startsWith('#experience/') ? document.getElementById('experience') : null))?.scrollIntoView();
+      if (hash.startsWith('#experience/')) {
+        if (!Page) document.getElementById('experience')?.scrollIntoView({ behavior: 'instant' });
+        return;
+      }
+      document.getElementById(hash.slice(1))?.scrollIntoView();
     }
     followHash();
     addEventListener('hashchange', followHash);
@@ -211,7 +184,7 @@ function App() {
             <LandingHero name={name} />
             <Work />
             <About />
-            <Experience />
+            <ExperienceScene ready={opened} />
             <HallOfFame />
             <Contact />
           </>

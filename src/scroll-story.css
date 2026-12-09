@@ -106,7 +106,7 @@
 .gallery-card .project[open] .project-body { animation: story-rise .32s var(--ease) both; }
 
 .about { background: var(--paper); }
-.experience .page-heading, .contact .page-heading { max-width: none; }
+.contact .page-heading { max-width: none; }
 .contact {
   min-height: min(620px, 80svh);
   display: grid;

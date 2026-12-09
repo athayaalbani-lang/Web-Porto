@@ -14,12 +14,12 @@
   z-index: 3;
   inset: clamp(24px, 4vw, 58px) auto auto clamp(24px, 5vw, 76px);
 }
-.experience-scene-heading h1 {
+.experience-scene-heading #experience-title {
   font-size: clamp(3.1rem, 7vw, 8rem);
   letter-spacing: -.09em;
   line-height: .87;
 }
-.experience-scene-heading h1 span { color: #566b09; }
+.experience-scene-heading #experience-title span { color: #566b09; }
 .experience-scene-heading p, .experience-stage-hint {
   font: 700 .68rem/1.4 ui-monospace, monospace;
   letter-spacing: .075em;
