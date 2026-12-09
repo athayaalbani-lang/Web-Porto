@@ -1,18 +1,19 @@
 import { media } from './media.js';
 
-const preferenceKey = 'portfolio-background-music';
+const preferenceKey = 'portfolio-background-music-session';
 const listeners = new Set();
 const player = typeof Audio === 'undefined' ? null : new Audio(media('backsound.mpeg'));
 let enabled = true;
 
 try {
-  enabled = localStorage.getItem(preferenceKey) !== 'off';
+  enabled = sessionStorage.getItem(preferenceKey) !== 'off';
 } catch {
   // Background music stays enabled if the browser cannot save preferences.
 }
 
 if (player) {
   player.loop = true;
+  player.autoplay = true;
   player.preload = 'auto';
   player.volume = 0.2;
 }
@@ -33,7 +34,7 @@ function play() {
 export function setBackgroundMusicEnabled(nextEnabled) {
   if (!player) return;
   enabled = Boolean(nextEnabled);
-  try { localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch {}
+  try { sessionStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch {}
   for (const listener of listeners) listener();
 
   if (enabled) play();
