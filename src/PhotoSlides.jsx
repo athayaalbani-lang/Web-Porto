@@ -20,9 +20,9 @@ export const teachingPhotos = [
   },
 ];
 
-export function PhotoSlides({ photos, label, priority = false }) {
+export function PhotoSlides({ photos, label, priority = false, dragOnly = false }) {
   const [selected, setSelected] = useState(0);
-  const touchStart = useRef(null);
+  const drag = useRef(null);
   const photo = photos[selected];
   const multiple = photos.length > 1;
 
@@ -36,23 +36,36 @@ export function PhotoSlides({ photos, label, priority = false }) {
     move(event.key === 'ArrowLeft' ? -1 : 1);
   }
 
-  function onTouchStart(event) {
-    touchStart.current = event.touches.length === 1 ? event.touches[0] : null;
+  function startDrag(event) {
+    if (!multiple || !event.isPrimary || event.button !== 0) return;
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
   }
 
-  function onTouchEnd(event) {
-    const start = touchStart.current;
-    touchStart.current = null;
-    if (!multiple || !start || event.touches.length) return;
-    const touch = event.changedTouches[0];
-    const x = touch.clientX - start.clientX;
-    const y = touch.clientY - start.clientY;
+  function trackDrag(event) {
+    const start = drag.current;
+    if (event.pointerId !== start?.id) return;
+    const x = event.clientX - start.x;
+    const y = event.clientY - start.y;
+    if (Math.abs(x) > Math.abs(y)) {
+      event.currentTarget.style.setProperty('--photo-drag', `${Math.max(-72, Math.min(72, x * .35))}px`);
+    }
+  }
+
+  function endDrag(event) {
+    const start = drag.current;
+    if (event.pointerId !== start?.id) return;
+    drag.current = null;
+    event.currentTarget.style.removeProperty('--photo-drag');
+    if (event.type !== 'pointerup') return;
+    const x = event.clientX - start.x;
+    const y = event.clientY - start.y;
     if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.35) move(x < 0 ? 1 : -1);
   }
 
   return (
     <figure className="photo-slides" role="group" aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown}>
-      <div className="photo-slides-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touchStart.current = null; }}>
+      <div className="photo-slides-stage" data-draggable={multiple || undefined} tabIndex={dragOnly && multiple ? 0 : undefined} aria-label={dragOnly && multiple ? 'Drag, swipe, or use the arrow keys to browse photos' : undefined} onPointerDown={startDrag} onPointerMove={trackDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
         <img key={photo.image} src={media(photo.image)} alt={photo.alt} loading={priority && selected === 0 ? 'eager' : 'lazy'} fetchPriority={priority && selected === 0 ? 'high' : undefined} decoding="async" draggable={false} />
       </div>
       <figcaption className="photo-slides-footer">
@@ -62,9 +75,9 @@ export function PhotoSlides({ photos, label, priority = false }) {
         </span>
         {multiple && (
           <div className="photo-slides-controls">
-            <button type="button" aria-label="Previous photo" onClick={() => move(-1)}>←</button>
+            {!dragOnly && <button type="button" aria-label="Previous photo" onClick={() => move(-1)}>←</button>}
             <span className="photo-slides-count" aria-hidden="true">{selected + 1} / {photos.length}</span>
-            <button type="button" aria-label="Next photo" onClick={() => move(1)}>→</button>
+            {!dragOnly && <button type="button" aria-label="Next photo" onClick={() => move(1)}>→</button>}
           </div>
         )}
       </figcaption>

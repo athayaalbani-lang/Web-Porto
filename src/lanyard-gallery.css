@@ -13,25 +13,6 @@
 .hero .hero-label { margin-bottom: 9px; }
 .hero h1 { position: relative; z-index: 2; font-size: clamp(1rem, 8.4cqi, 7.7rem); line-height: 1.06; overflow: visible; }
 .hero .name-line { padding-bottom: .07em; }
-.lanyard-frame {
-  --lanyard-overlap: clamp(32px, 5.5vw, 74px);
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: min(100%, 900px);
-  height: calc(clamp(320px, 54svh, 510px) + var(--lanyard-overlap));
-  margin: calc(8px - var(--lanyard-overlap)) auto 0;
-  border: 0;
-  background: transparent;
-}
-.lanyard-frame:focus-visible { outline: none; }
-.lanyard-letter {
-  display: inline-block;
-  translate: 0 var(--letter-pull, 0px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-copy { --letter-pull: 0px !important; }
-}
 
 
 
@@ -109,7 +90,6 @@ html:has(.certificate-dialog[open]) { overflow: hidden; }
   .hero-inner { min-height: calc(100svh - var(--site-header-height)); }
   .hero-copy::before, .hero-copy::after { top: 58%; height: 76%; }
   .hero h1 { font-size: 8.8cqi; }
-  .lanyard-frame { width: min(86vw, 470px); height: calc(clamp(335px, 49svh, 425px) + var(--lanyard-overlap)); }
   .honors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .honor, .honor:nth-child(-n+2) { grid-column: span 1; }
 }

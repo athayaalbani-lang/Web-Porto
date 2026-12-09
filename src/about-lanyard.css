@@ -1,0 +1,23 @@
+.about-lanyard {
+  --lanyard-overlap: clamp(24px, 5vw, 56px);
+  position: relative;
+  padding-top: clamp(32px, 6vw, 76px);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 55%, #49312b85, transparent 65%);
+  border-block: 1px solid #a7817040;
+}
+.about-lanyard h2 { position: relative; z-index: 1; margin: 0; font-size: clamp(3rem, 7vw, 6rem); }
+.about-lanyard h2 em { color: #edbcab; }
+.lanyard-frame {
+  display: block;
+  width: min(100%, 900px);
+  height: calc(clamp(320px, 54svh, 510px) + var(--lanyard-overlap));
+  margin: calc(8px - var(--lanyard-overlap)) auto 0;
+  border: 0;
+  background: transparent;
+}
+.lanyard-frame:focus-visible { outline: none; }
+.lanyard-letter { display: inline-block; translate: 0 var(--letter-pull, 0px); }
+@media (prefers-reduced-motion: reduce) {
+  .about-lanyard { --letter-pull: 0px !important; }
+}

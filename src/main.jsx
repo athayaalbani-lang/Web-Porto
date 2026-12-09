@@ -7,6 +7,7 @@ import { sections, SiteHeader } from './SiteHeader.jsx';
 import { HallOfFame } from './HallOfFame.jsx';
 import { ScrollFragments } from './ScrollFragments.jsx';
 import { PhotoSlides } from './PhotoSlides.jsx';
+import { LandingHero } from './LandingHero.jsx';
 import './style.css';
 import './scroll-story.css';
 import './lanyard-gallery.css';
@@ -43,20 +44,15 @@ function useScrollStory(progressRef) {
   return active;
 }
 
-function Opening({ finished, onFinish, frameRef }) {
+function Opening({ finished, onFinish }) {
   const [percentage, setPercentage] = useState(0);
   useEffect(() => {
     if (finished) return;
     const started = performance.now();
-    let ready = false;
     let frame;
-    function noteCardReady(event) {
-      if (event.origin === location.origin && event.source === frameRef.current?.contentWindow && event.data === 'athaya-id-card-ready') ready = true;
-    }
-    addEventListener('message', noteCardReady);
     function tick(now) {
       const elapsed = now - started;
-      if ((ready && elapsed >= 640) || elapsed >= 1450) {
+      if (elapsed >= 640) {
         setPercentage(100);
         onFinish();
         return;
@@ -67,87 +63,13 @@ function Opening({ finished, onFinish, frameRef }) {
     frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
-      removeEventListener('message', noteCardReady);
     };
-  }, [finished, onFinish, frameRef]);
+  }, [finished, onFinish]);
   return <div className={`opening${finished ? ' opening-done' : ''}`} aria-hidden="true">
     <span className="opening-curtain" aria-hidden="true" />
     <span className="opening-curtain" aria-hidden="true" />
     <div className="opening-inner"><span>ATHAYA / PORTFOLIO</span><strong>{percentage}<small>%</small></strong><i style={{ '--loaded': percentage / 100 }} /></div>
   </div>;
-}
-
-function Home({ frameRef }) {
-  const heroCopy = useRef(null);
-  const letter = useRef(null);
-
-  useEffect(() => {
-    const frame = frameRef.current;
-    const copy = heroCopy.current;
-    const anchor = letter.current;
-    const heading = anchor.closest('h1');
-    let disposed = false;
-
-    function alignAttachment() {
-      const frameBounds = frame.getBoundingClientRect();
-      const letterBounds = anchor.getBoundingClientRect();
-      const style = getComputedStyle(anchor);
-      const currentPull = parseFloat(style.translate.split(' ')[1]) || 0;
-      const fontSize = parseFloat(style.fontSize);
-      const x = letterBounds.left + letterBounds.width * .56;
-      const y = letterBounds.bottom - fontSize * .20 - currentPull;
-      frame.contentWindow?.postMessage({
-        type: 'athaya-card-anchor',
-        x: x - frameBounds.left,
-        y: y - frameBounds.top,
-        travel: Math.min(12, .14 * fontSize),
-      }, location.origin);
-    }
-
-    function receiveCardMotion(event) {
-      if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
-      if (event.data === 'athaya-id-card-ready') {
-        alignAttachment();
-        return;
-      }
-      if (event.data?.type === 'athaya-card-pull' && Number.isFinite(event.data.amount)) {
-        copy.style.setProperty('--letter-pull', `${Math.min(12, Math.max(0, event.data.amount))}px`);
-      }
-    }
-
-    const resize = new ResizeObserver(alignAttachment);
-    resize.observe(copy);
-    resize.observe(frame);
-    heading.addEventListener('animationend', alignAttachment);
-    frame.addEventListener('load', alignAttachment);
-    addEventListener('message', receiveCardMotion);
-    document.fonts.ready.then(() => { if (!disposed) alignAttachment(); });
-    alignAttachment();
-    return () => {
-      disposed = true;
-      resize.disconnect();
-      heading.removeEventListener('animationend', alignAttachment);
-      frame.removeEventListener('load', alignAttachment);
-      removeEventListener('message', receiveCardMotion);
-    };
-  }, [frameRef]);
-
-  return (
-    <section id="top" className="hero" aria-labelledby="hero-title">
-      <div className="shell hero-inner" data-scroll-fragment>
-        <div className="hero-copy" ref={heroCopy}>
-          <p className="eyebrow hero-label">Software development &amp; cybersecurity</p>
-          <h1 id="hero-title" aria-label={name}><span className="name-line">Athaya Ra'<span className="lanyard-letter" ref={letter}>u</span>f <em>Al - Albani</em></span></h1>
-          <iframe className="lanyard-frame" ref={frameRef} src={`${import.meta.env.BASE_URL}id-card.html`} title="ID card 3D Athaya, bisa ditarik dan diputar" />
-        </div>
-        <div className="hero-rail">
-          <p className="hero-description">Informatics Engineering student at Universitas Brawijaya.</p>
-          <a className="hero-scroll" href="#work"><span aria-hidden="true">↓</span> View projects</a>
-          <p className="hero-location">Malang, Indonesia</p>
-        </div>
-      </div>
-    </section>
-  );
 }
 
 function Work() {
@@ -243,7 +165,6 @@ function Contact() {
 
 function App() {
   const mainRef = useRef(null);
-  const frameRef = useRef(null);
   const progress = useRef(null);
   const active = useScrollStory(progress);
   const [opened, setOpened] = useState(() => Boolean(location.hash) || matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -263,12 +184,12 @@ function App() {
   return (
     <div className={`site-layout${opened ? ' site-open' : ''}`}>
       <ScrollFragments />
-      <Opening finished={opened} onFinish={finishOpening} frameRef={frameRef} />
+      <Opening finished={opened} onFinish={finishOpening} />
       <a className="skip" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
       <SiteHeader active={active} />
       <main id="main" ref={mainRef} tabIndex={-1}>
-        <Home frameRef={frameRef} />
+        <LandingHero name={name} />
         <Work />
         <About />
         <Experience />
