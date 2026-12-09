@@ -19,13 +19,13 @@
 .lanyard-frame {
   color-scheme: dark;
   display: block;
-  width: min(100%, 600px);
-  height: clamp(340px, 60svh, 490px);
+  width: min(100%, 660px);
+  height: clamp(375px, 66svh, 540px);
   margin-inline: auto;
   border: 0;
   background: transparent;
 }
 .lanyard-frame:focus-visible { outline: none; }
 @media (max-width: 760px) {
-  .lanyard-frame { width: min(88%, 510px); height: clamp(315px, 52svh, 420px); }
+  .lanyard-frame { width: min(98%, 565px); height: clamp(350px, 57svh, 465px); }
 }

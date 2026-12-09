@@ -31,8 +31,9 @@ export const projects = [
     preview: "Cybersecurity learning · Web",
     type: "Web · Security awareness",
     title: "ALETHIA Web",
-    image: "alethia.webp",
-    alt: "Illustration of a glowing glass envelope",
+    image: "work/alethia-web.png",
+    alt: "ALETHIA Web welcome screen for the security practice platform",
+    caption: "Web app welcome screen",
     body: (<>
       <p>A bilingual web platform where learners practice identifying phishing through interactive scenarios in Indonesian and English.</p><p><strong>My role</strong> I led Team PTIhhhh in building the platform. We placed in the Top 30 at HackNusa 2026.</p><div className="project-links"><a href="https://alethia-cyber-learning.netlify.app/">Live demo</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534157987851059200/">HackNusa post</a></div>
     </>),
@@ -54,8 +55,9 @@ export const projects = [
     preview: "Kotlin · Jetpack Compose · Android",
     type: "Android · Cybersecurity learning",
     title: "ALETHIA Mobile",
-    image: "mobile.webp",
-    alt: "Android phone with a security shield illustration",
+    image: "work/alethia-mobile.png",
+    alt: "ALETHIA Mobile promotional screen with the Android app welcome screen on a phone",
+    caption: "Mobile app preview",
     body: (<>
       <p>The native Android version of ALETHIA, built with Kotlin and Jetpack Compose, with a Next.js API and Supabase backend.</p><p><strong>My role</strong> I contributed to the Android app as part of the ALETHIA team.</p><div className="project-links"><a href="https://github.com/OzoraRR/Alethia-Mobile">GitHub repository</a></div>
     </>),
@@ -66,8 +68,9 @@ export const projects = [
     preview: "PHP · Supabase · PostgreSQL",
     type: "Web · PHP and Supabase",
     title: "SiTandur",
-    image: "sitandur.webp",
-    alt: "Terraced rice fields in a miniature landscape",
+    image: "work/sitandur.png",
+    alt: "SiTandur farm manager dashboard showing job postings and worker quotas",
+    caption: "Farm manager dashboard",
     body: (<>
       <p>A marketplace for short-term agricultural work. Farm managers post openings and review applicants. Workers can filter jobs and claim available slots.</p><p><strong>My role</strong> I built the PHP application with Supabase and PostgreSQL and configured its Docker-based deployment on Vercel.</p><div className="project-links"><a href="https://sitandur-abyurafif.vercel.app/">Live demo</a><a href="https://github.com/abyurafif/SiTandur">GitHub repository</a></div>
     </>),

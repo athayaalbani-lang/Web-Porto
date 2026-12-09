@@ -9,7 +9,6 @@
   --plate-paper: #f2f2f2;
 }
 
-.photo-slides-stage img,
 .site-brand img {
   filter: grayscale(1);
 }

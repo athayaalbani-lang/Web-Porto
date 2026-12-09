@@ -96,9 +96,9 @@ function Work({ heading: Heading = 'h2' }) {
         <div className="project-gallery">
           {visible.map((project) => (
             <article key={project.id} className="gallery-card" data-scroll-fragment="card">
-              <figure className="gallery-image" data-screenshot={project.video ? '' : undefined}>
+              <figure className="gallery-image" data-screenshot>
                 <img src={media(project.image)} alt={project.alt} width="1250" height="703" loading="lazy" />
-                <figcaption>{project.caption ?? 'Concept illustration'}</figcaption>
+                <figcaption>{project.caption}</figcaption>
               </figure>
               <details name="portfolio-projects" className="project" onToggle={project.video ? (event) => {
                 const details = event.currentTarget;

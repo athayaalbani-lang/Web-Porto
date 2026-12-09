@@ -279,6 +279,9 @@ function face(o, P, L) {
   document.body.appendChild(surface);
   const S = new THREE.Scene(),
     C = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  const embedded = window.parent !== window;
+  const minimumCameraDistance = embedded ? 10.8 : 13;
+  const minimumViewWidth = embedded ? 5.2 : 6.2;
   function rs() {
     const w = innerWidth,
       h = innerHeight;
@@ -287,7 +290,7 @@ function face(o, P, L) {
     C.position.set(
       0,
       0.3,
-      Math.max(13, 6.2 / (2 * Math.tan(Math.PI / 12) * (w / h))),
+      Math.max(minimumCameraDistance, minimumViewWidth / (2 * Math.tan(Math.PI / 12) * C.aspect)),
     );
     C.lookAt(0, 0.3, 0);
     C.updateProjectionMatrix();
