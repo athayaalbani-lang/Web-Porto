@@ -4,6 +4,7 @@ const preferenceKey = 'portfolio-background-music-session';
 const listeners = new Set();
 const player = typeof Audio === 'undefined' ? null : new Audio(media('backsound.mpeg'));
 let enabled = true;
+let playbackStatus = player ? 'starting' : 'unavailable';
 
 try {
   enabled = sessionStorage.getItem(preferenceKey) !== 'off';
@@ -20,6 +21,7 @@ if (player) {
 
 export const supportsBackgroundMusic = Boolean(player);
 export const backgroundMusicEnabled = () => enabled;
+export const backgroundMusicStatus = () => playbackStatus;
 
 export function subscribeBackgroundMusic(listener) {
   listeners.add(listener);
@@ -27,8 +29,23 @@ export function subscribeBackgroundMusic(listener) {
 }
 
 function play() {
-  if (!enabled || !player || document.hidden) return;
-  player.play().catch(() => {});
+  if (!player) return;
+  if (!enabled) {
+    playbackStatus = 'off';
+    for (const listener of listeners) listener();
+    return;
+  }
+  if (document.hidden) return;
+
+  playbackStatus = 'starting';
+  for (const listener of listeners) listener();
+  player.play().then(() => {
+    if (enabled && !player.paused) playbackStatus = 'playing';
+    for (const listener of listeners) listener();
+  }).catch(() => {
+    if (enabled) playbackStatus = 'blocked';
+    for (const listener of listeners) listener();
+  });
 }
 
 export function setBackgroundMusicEnabled(nextEnabled) {
@@ -38,7 +55,11 @@ export function setBackgroundMusicEnabled(nextEnabled) {
   for (const listener of listeners) listener();
 
   if (enabled) play();
-  else player.pause();
+  else {
+    player.pause();
+    playbackStatus = 'off';
+    for (const listener of listeners) listener();
+  }
 }
 
 if (player) {

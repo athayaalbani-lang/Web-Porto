@@ -119,6 +119,7 @@
 .site-audio-options button:hover, .site-audio-options button:focus-visible { background: #ffffff12; }
 .site-audio-options button strong { color: #aaaaaa; font-size: .78rem; }
 .site-audio-options button[aria-pressed="true"] strong { color: var(--accent); }
+.site-audio-options button[data-playback="blocked"] strong { color: var(--accent); }
 .site-header-contact {
   display: inline-flex;
   align-items: center;

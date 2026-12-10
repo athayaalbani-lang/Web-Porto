@@ -102,9 +102,9 @@
   transition: translate .4s var(--ease);
   pointer-events: auto;
 }
-.experience-float-position--rainusa { top: 40%; left: 12%; --depth: -48px; --tilt: -10deg; --float-time: 5.5s; }
-.experience-float-position--doko { bottom: 15%; left: 13%; --depth: -37px; --tilt: -6deg; --float-time: 5.9s; }
-.experience-float-position--hacknusa { top: 19%; right: 12%; --depth: 58px; --tilt: 11deg; --float-time: 6.4s; }
+.experience-float-position--rainusa { top: 31%; left: 6%; --depth: -48px; --tilt: -10deg; --float-time: 5.5s; }
+.experience-float-position--doko { bottom: 9%; left: 17%; --depth: -37px; --tilt: -6deg; --float-time: 5.9s; }
+.experience-float-position--hacknusa { top: 22%; right: 7%; --depth: 58px; --tilt: 11deg; --float-time: 6.4s; }
 .experience-float-position:is(:hover, :focus-within) { z-index: 4; }
 .experience-float-card {
   display: block;
@@ -233,6 +233,15 @@ body:has(.experience-modal[open]) { overflow: hidden; }
   .experience-card-caption small { font-size: .57rem; }
   .experience-card-caption strong { font-size: .71rem; }
   .experience-card-arrow { font-size: .88rem; }
+}
+
+@media (max-width: 540px) {
+  .experience-float-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .experience-float-position--hacknusa { grid-column: 1 / -1; width: min(100%, 220px); justify-self: center; }
+  .experience-card-caption { gap: 7px; padding: 10px; }
+  .experience-card-caption small { font-size: .62rem; }
+  .experience-card-caption strong { font-size: clamp(.75rem, 3.4vw, .92rem); }
+  .experience-card-arrow { font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

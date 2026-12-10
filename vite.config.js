@@ -5,6 +5,11 @@ export default defineConfig({
   css: { postcss: { plugins: [] } },
   build: {
     rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/three/')) return 'three';
+        },
+      },
       input: {
         portfolio: fileURLToPath(new URL('./index.html', import.meta.url)),
         work: fileURLToPath(new URL('./work/index.html', import.meta.url)),

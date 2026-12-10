@@ -1,5 +1,3 @@
-import clipUrl from './glitch-transition.mp3';
-import alternateClipUrl from './glitch-transition-alt.mp3';
 import { media } from './media.js';
 
 const AudioEngine = window.AudioContext ?? window.webkitAudioContext;
@@ -8,7 +6,10 @@ const listeners = new Set();
 let enabled = Boolean(AudioEngine);
 let context;
 let output;
-const clips = [{ url: clipUrl }, { url: alternateClipUrl, maxDuration: 1.25 }];
+const clips = [
+  { url: media('audio/glitch-transition.mp3') },
+  { url: media('audio/glitch-transition-alt.mp3'), maxDuration: 1.25 },
+];
 const gateClip = { url: media('audio/hall-gate.mp3') };
 let nextClip = 0;
 let currentSource;

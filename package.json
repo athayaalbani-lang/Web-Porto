@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "assets:upload": "node --env-file=.env.local scripts/upload-assets-to-supabase.js"
   },
   "dependencies": {
     "react": "^19.3.1",

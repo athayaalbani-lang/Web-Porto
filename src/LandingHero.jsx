@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
-import portraitUrl from './landing-portrait.png';
-import { siteLink } from './media.js';
+import { media, siteLink } from './media.js';
 import './landing-hero.css';
 
 const bands = [
@@ -90,7 +89,7 @@ export function LandingHero({ name }) {
         <h1 id="hero-title" className="sr-only">{name}</h1>
         <span className="landing-wordmark" aria-hidden="true">ATHAYA</span>
         <div className="landing-portrait">
-          <img ref={photo} src={portraitUrl} width="962" height="838" alt="Athaya in white sunglasses holding a phone" fetchPriority="high" onLoad={preparePixels} draggable={false} />
+          <img ref={photo} src={media('landing-portrait.png')} width="962" height="838" alt="Athaya in white sunglasses holding a phone" fetchPriority="high" onLoad={preparePixels} draggable={false} />
           <canvas ref={portrait} width="832" height="600" aria-hidden="true" />
         </div>
         <div className="landing-toolbar">

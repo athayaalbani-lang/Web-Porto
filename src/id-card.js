@@ -1,7 +1,8 @@
 import * as THREE from "three";
+import { media } from "./media.js";
 import "./id-card.css";
 
-const asset = (file) => new URL("./assets/id-card/" + file, location.href).href;
+const asset = (file) => media(`id-card/${file}`);
 const IA = asset("front-photo.png");
 const IB = asset("back-photo.png");
 const IL = asset("campus-mark.png");

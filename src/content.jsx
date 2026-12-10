@@ -7,7 +7,7 @@ export const experienceNotes = (
   <div className="experience-notes" data-scroll-fragment>
           <details name="background-notes" open={true}>
             <summary>Education<span className="note-toggle" aria-hidden="true"></span></summary>
-            <ul className="credentials"><li><h4>Universitas Brawijaya</h4><p>Informatics Engineering · Faculty of Computer Science</p><p>Aug 2024–Expected Aug 2028 · GPA 3.44</p></li></ul>
+            <ul className="credentials"><li><h4>Universitas Brawijaya</h4><p>Informatics Engineering · Faculty of Computer Science</p><p>Aug 2024–Expected Aug 2028 · GPA 3.46</p></li></ul>
           </details>
           <details name="background-notes">
             <summary>Training<span className="note-toggle" aria-hidden="true"></span></summary>
@@ -31,7 +31,7 @@ export const projects = [
     preview: "Cybersecurity learning · Web",
     type: "Web · Security awareness",
     title: "ALETHIA Web",
-    image: "work/alethia-web.png",
+    image: "work/alethia-web.webp",
     alt: "ALETHIA Web welcome screen for the security practice platform",
     caption: "Web app welcome screen",
     body: (<>
@@ -55,7 +55,7 @@ export const projects = [
     preview: "Kotlin · Jetpack Compose · Android",
     type: "Android · Cybersecurity learning",
     title: "ALETHIA Mobile",
-    image: "work/alethia-mobile.png",
+    image: "work/alethia-mobile.webp",
     alt: "ALETHIA Mobile promotional screen with the Android app welcome screen on a phone",
     caption: "Mobile app preview",
     body: (<>
@@ -68,7 +68,7 @@ export const projects = [
     preview: "PHP · Supabase · PostgreSQL",
     type: "Web · PHP and Supabase",
     title: "SiTandur",
-    image: "work/sitandur.png",
+    image: "work/sitandur.webp",
     alt: "SiTandur farm manager dashboard showing job postings and worker quotas",
     caption: "Farm manager dashboard",
     body: (<>

@@ -38,12 +38,12 @@
 }
 .profile-intro { position: relative; z-index: 1; }
 .profile-intro h1 {
-  font: 700 clamp(4rem, 8.1vw, 9rem)/.87 var(--sans);
+  font: 700 clamp(4rem, 8.1vw, 9rem)/.98 var(--sans);
   letter-spacing: -.081em;
   text-wrap: balance;
   margin: 17px 0 25px;
 }
-.profile-intro h1 em, .profile-section-heading em { color: var(--profile-accent); font: italic 400 1.06em/.9 var(--serif); letter-spacing: -.035em; }
+.profile-intro h1 em, .profile-section-heading em { color: var(--profile-accent); font: italic 400 1.06em/1.04 var(--serif); letter-spacing: -.035em; }
 .profile-intro h1 em { display: block; }
 .profile-role { color: var(--night-text); font-size: clamp(1.12rem, 2vw, 1.45rem); font-weight: 700; margin-bottom: 6px; }
 .profile-description { color: #cbcbcb; max-width: 44ch; font-size: clamp(.98rem, 1.6vw, 1.15rem); line-height: 1.63; }
