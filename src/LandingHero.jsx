@@ -17,6 +17,7 @@ export function LandingHero({ name }) {
   const portrait = useRef(null);
   const pixels = useRef(null);
   const photo = useRef(null);
+  const touchPointer = useRef(null);
 
   function preparePixels() {
     const sampler = document.createElement('canvas');
@@ -52,7 +53,7 @@ export function LandingHero({ name }) {
     const py = (event.clientY - box.top) / box.height * rows;
     const cellW = canvas.width / columns;
     const cellH = canvas.height / rows;
-    const radius = moveCard ? 10 : 17;
+    const radius = 10;
     const accent = getComputedStyle(card).getPropertyValue('--accent').trim();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.textAlign = 'center';
@@ -74,6 +75,12 @@ export function LandingHero({ name }) {
     ctx.globalAlpha = 1;
   }
 
+  function endTrace(event) {
+    if (touchPointer.current !== event.pointerId) return;
+    touchPointer.current = null;
+    clearPortrait();
+  }
+
   return (
     <section id="top" className="landing-hero" aria-labelledby="hero-title">
       <div className="landing-bands" aria-hidden="true">
@@ -83,11 +90,16 @@ export function LandingHero({ name }) {
           </div>
         ))}
       </div>
-      <div className="landing-plate" data-dark={dark} onPointerMove={(event) => {
-        if (event.pointerType === 'mouse' && !matchMedia('(prefers-reduced-motion: reduce)').matches) tracePortrait(event, true);
-      }} onPointerUp={(event) => {
-        if ((event.pointerType === 'touch' || event.pointerType === 'pen') && !event.target.closest('a, button')) tracePortrait(event);
-      }} onPointerLeave={(event) => {
+      <div className="landing-plate" data-dark={dark} onPointerDown={(event) => {
+        const hitArea = event.target.closest('.landing-portrait');
+        if (!hitArea || !event.isPrimary || !['touch', 'pen'].includes(event.pointerType)) return;
+        touchPointer.current = event.pointerId;
+        hitArea.setPointerCapture(event.pointerId);
+        tracePortrait(event);
+      }} onPointerMove={(event) => {
+        if (touchPointer.current === event.pointerId) tracePortrait(event);
+        else if (event.pointerType === 'mouse' && !matchMedia('(prefers-reduced-motion: reduce)').matches) tracePortrait(event, true);
+      }} onPointerUp={endTrace} onPointerCancel={endTrace} onLostPointerCapture={endTrace} onPointerLeave={(event) => {
         if (event.pointerType !== 'mouse') return;
         event.currentTarget.style.removeProperty('--hero-x');
         event.currentTarget.style.removeProperty('--hero-y');

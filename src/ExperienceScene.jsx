@@ -15,6 +15,7 @@ const cellSize = 8;
 function FloatingPortrait({ standalone }) {
   const canvas = useRef(null);
   const pixels = useRef(null);
+  const touchPointer = useRef(null);
   const [latched, setLatched] = useState(false);
 
   function samplePortrait(event) {
@@ -70,6 +71,12 @@ function FloatingPortrait({ standalone }) {
     layer?.getContext('2d')?.clearRect(0, 0, layer.width, layer.height);
   }
 
+  function endTrace(event) {
+    if (touchPointer.current !== event.pointerId) return;
+    touchPointer.current = null;
+    clear();
+  }
+
   return (
     <div className="experience-portrait-position">
       <button
@@ -77,9 +84,22 @@ function FloatingPortrait({ standalone }) {
         className="experience-portrait"
         aria-label="Toggle ASCII portrait of Athaya"
         aria-pressed={latched}
-        onPointerMove={(event) => { if (!latched && event.pointerType !== 'touch') paint(event); }}
-        onPointerLeave={() => { if (!latched) clear(); }}
+        onPointerDown={(event) => {
+          if (!event.isPrimary || !['touch', 'pen'].includes(event.pointerType)) return;
+          touchPointer.current = event.pointerId;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          setLatched(false);
+          paint(event);
+        }}
+        onPointerMove={(event) => {
+          if (touchPointer.current === event.pointerId || (!latched && event.pointerType === 'mouse')) paint(event);
+        }}
+        onPointerUp={endTrace}
+        onPointerCancel={endTrace}
+        onLostPointerCapture={endTrace}
+        onPointerLeave={(event) => { if (!latched && event.pointerType === 'mouse') clear(); }}
         onClick={(event) => {
+          if (['touch', 'pen'].includes(event.nativeEvent.pointerType) || event.nativeEvent.sourceCapabilities?.firesTouchEvents) return;
           if (!pixels.current) return;
           if (latched) clear();
           else paint(event, true);
