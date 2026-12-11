@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react';
-import { playGateAudio } from './glitch-audio.js';
 import './page-opening.css';
 
 const openings = {
   work: { label: 'Work', duration: 1080 },
   experience: { label: 'Experience', duration: 1210 },
-  'hall-of-fame': { label: 'Hall of Fame', duration: 1520 },
+  'hall-of-fame': { label: 'Choose Your Packs', duration: 1440 },
 };
 
 export function PageOpening({ page, onFinish }) {
@@ -13,19 +12,14 @@ export function PageOpening({ page, onFinish }) {
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const gateSound = page === 'hall-of-fame' && !motion.matches
-      ? setTimeout(playGateAudio, Math.round(duration * .46))
-      : undefined;
     const finishForReducedMotion = (event) => {
       if (!event.matches) return;
-      clearTimeout(gateSound);
       onFinish();
     };
     const timer = setTimeout(onFinish, duration);
     motion.addEventListener('change', finishForReducedMotion);
     return () => {
       clearTimeout(timer);
-      clearTimeout(gateSound);
       motion.removeEventListener('change', finishForReducedMotion);
     };
   }, [duration, onFinish]);
@@ -45,11 +39,11 @@ export function PageOpening({ page, onFinish }) {
         </div>
       )}
       {page === 'hall-of-fame' && (
-        <>
-          <div className="opening-gate opening-gate--left"><i /></div>
-          <div className="opening-gate opening-gate--right"><i /></div>
-          <div className="opening-gate-lock"><i /><b>{label}</b></div>
-        </>
+        <div className="opening-packs">
+          <div className="opening-pixel-cards"><i /><i /><i /></div>
+          <b>{label}</b>
+          <span className="opening-pixel-cursor" />
+        </div>
       )}
     </div>
   );
