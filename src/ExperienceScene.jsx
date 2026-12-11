@@ -34,8 +34,8 @@ function FloatingPortrait({ standalone }) {
     if (!grid || !canvas.current) return;
     const layer = canvas.current;
     const bounds = layer.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width * grid.columns;
-    const y = (event.clientY - bounds.top) / bounds.height * grid.rows;
+    const x = entirePortrait ? 0 : (event.clientX - bounds.left) / bounds.width * grid.columns;
+    const y = entirePortrait ? 0 : (event.clientY - bounds.top) / bounds.height * grid.rows;
     layer.width = grid.columns * cellSize;
     layer.height = grid.rows * cellSize;
     const context = layer.getContext('2d');
@@ -80,12 +80,14 @@ function FloatingPortrait({ standalone }) {
         onPointerMove={(event) => { if (!latched && event.pointerType !== 'touch') paint(event); }}
         onPointerLeave={() => { if (!latched) clear(); }}
         onClick={(event) => {
+          if (!pixels.current) return;
           if (latched) clear();
           else paint(event, true);
           setLatched(!latched);
         }}
       >
         <img
+          crossOrigin="anonymous"
           src={media('experience/floating-athaya.webp')}
           alt=""
           onLoad={samplePortrait}

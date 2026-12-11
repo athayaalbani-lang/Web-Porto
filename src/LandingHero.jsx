@@ -33,14 +33,16 @@ export function LandingHero({ name }) {
     canvas?.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
   }
 
-  function tracePortrait(event) {
-    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches || !pixels.current) return;
+  function tracePortrait(event, moveCard = false) {
+    if (!pixels.current) return;
     const card = event.currentTarget;
-    const { left, top, width, height } = card.getBoundingClientRect();
-    const x = (event.clientX - left) / width - .5;
-    const y = (event.clientY - top) / height - .5;
-    card.style.setProperty('--hero-x', `${x * 22}px`);
-    card.style.setProperty('--hero-y', `${y * 12}px`);
+    if (moveCard) {
+      const { left, top, width, height } = card.getBoundingClientRect();
+      const x = (event.clientX - left) / width - .5;
+      const y = (event.clientY - top) / height - .5;
+      card.style.setProperty('--hero-x', `${x * 22}px`);
+      card.style.setProperty('--hero-y', `${y * 12}px`);
+    }
 
     const canvas = portrait.current;
     const ctx = canvas.getContext('2d');
@@ -50,7 +52,7 @@ export function LandingHero({ name }) {
     const py = (event.clientY - box.top) / box.height * rows;
     const cellW = canvas.width / columns;
     const cellH = canvas.height / rows;
-    const radius = 10;
+    const radius = moveCard ? 10 : 17;
     const accent = getComputedStyle(card).getPropertyValue('--accent').trim();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.textAlign = 'center';
@@ -81,7 +83,12 @@ export function LandingHero({ name }) {
           </div>
         ))}
       </div>
-      <div className="landing-plate" data-dark={dark} onPointerMove={tracePortrait} onPointerLeave={(event) => {
+      <div className="landing-plate" data-dark={dark} onPointerMove={(event) => {
+        if (event.pointerType === 'mouse' && !matchMedia('(prefers-reduced-motion: reduce)').matches) tracePortrait(event, true);
+      }} onPointerUp={(event) => {
+        if ((event.pointerType === 'touch' || event.pointerType === 'pen') && !event.target.closest('a, button')) tracePortrait(event);
+      }} onPointerLeave={(event) => {
+        if (event.pointerType !== 'mouse') return;
         event.currentTarget.style.removeProperty('--hero-x');
         event.currentTarget.style.removeProperty('--hero-y');
         clearPortrait();
@@ -89,7 +96,7 @@ export function LandingHero({ name }) {
         <h1 id="hero-title" className="sr-only">{name}</h1>
         <span className="landing-wordmark" aria-hidden="true">ATHAYA</span>
         <div className="landing-portrait">
-          <img ref={photo} src={media('landing-portrait.png')} width="962" height="838" alt="Athaya in white sunglasses holding a phone" fetchPriority="high" onLoad={preparePixels} draggable={false} />
+          <img ref={photo} crossOrigin="anonymous" src={media('landing-portrait.png')} width="962" height="838" alt="Athaya in white sunglasses holding a phone" fetchPriority="high" onLoad={preparePixels} draggable={false} />
           <canvas ref={portrait} width="832" height="600" aria-hidden="true" />
         </div>
         <div className="landing-toolbar">

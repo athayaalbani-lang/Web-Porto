@@ -1,22 +1,25 @@
 import { media } from './media.js';
 
 const preferenceKey = 'portfolio-background-music-session';
+const persistentKey = 'portfolio-background-music';
 const listeners = new Set();
 const player = typeof Audio === 'undefined' ? null : new Audio(media('backsound.mpeg'));
-let enabled = true;
+let enabled = readPreference();
 let playbackStatus = player ? 'starting' : 'unavailable';
 
-try {
-  enabled = sessionStorage.getItem(preferenceKey) !== 'off';
-} catch {
-  // Background music stays enabled if the browser cannot save preferences.
+function readPreference() {
+  try {
+    const saved = localStorage.getItem(persistentKey);
+    if (saved !== null) return saved !== 'off';
+  } catch {}
+  try { return sessionStorage.getItem(preferenceKey) !== 'off'; } catch { return true; }
 }
 
 if (player) {
   player.loop = true;
-  player.autoplay = true;
   player.preload = 'auto';
   player.volume = 0.2;
+  if (!enabled) playbackStatus = 'off';
 }
 
 export const supportsBackgroundMusic = Boolean(player);
@@ -35,7 +38,7 @@ function play() {
     for (const listener of listeners) listener();
     return;
   }
-  if (document.hidden) return;
+  if (document.hidden || !player.paused) return;
 
   playbackStatus = 'starting';
   for (const listener of listeners) listener();
@@ -50,8 +53,14 @@ function play() {
 
 export function setBackgroundMusicEnabled(nextEnabled) {
   if (!player) return;
-  enabled = Boolean(nextEnabled);
-  try { sessionStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch {}
+  const value = nextEnabled ? 'on' : 'off';
+  try { localStorage.setItem(persistentKey, value); } catch {}
+  try { sessionStorage.setItem(preferenceKey, value); } catch {}
+  applyPreference(Boolean(nextEnabled));
+}
+
+function applyPreference(nextEnabled) {
+  enabled = nextEnabled;
   for (const listener of listeners) listener();
 
   if (enabled) play();
@@ -65,7 +74,16 @@ export function setBackgroundMusicEnabled(nextEnabled) {
 if (player) {
   // Try autoplay on entry; browsers that block it are retried after the visitor's first gesture.
   play();
-  window.addEventListener('pointerdown', play, { capture: true });
-  window.addEventListener('keydown', play, { capture: true });
+  function retryAfterGesture(event) {
+    if (!event.target.closest?.('.site-audio-options')) play();
+  }
+  window.addEventListener('click', retryAfterGesture, { capture: true });
+  window.addEventListener('keydown', retryAfterGesture, { capture: true });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) applyPreference(readPreference());
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === persistentKey) applyPreference(readPreference());
+  });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
 }
