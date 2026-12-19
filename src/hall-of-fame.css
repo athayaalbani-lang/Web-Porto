@@ -25,7 +25,10 @@
   overflow: clip;
   border: 1px solid #ffffff32;
   border-radius: 18px;
-  background: radial-gradient(ellipse at 50% 33%, #323630, #151715 62%, #101110);
+  background:
+    radial-gradient(ellipse at 8% 55%, #25433c70, transparent 43%),
+    radial-gradient(ellipse at 93% 41%, #41304f68, transparent 44%),
+    radial-gradient(ellipse at 50% 48%, #283a34, #131818 60%, #0e1314);
   isolation: isolate;
 }
 .hall-stage::before {
@@ -45,6 +48,22 @@
   list-style: none;
   perspective: 840px;
 }
+.hall-pack-layer {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hall-pack-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hall-stage[data-models-ready="true"]:not([data-phase="revealed"]) .hall-pack-layer { visibility: visible; }
+.hall-stage[data-models-ready="true"] .hall-wrapper,
+.hall-stage[data-models-ready="true"] .hall-pack-button::before { visibility: hidden; }
+.hall-stage[data-models-ready="true"] .hall-packs { z-index: 2; }
+.hall-stage[data-models-ready="true"] .hall-packs::before { visibility: hidden; }
 .hall-packs::before {
   content: '';
   position: absolute;
@@ -141,7 +160,7 @@
   pointer-events: none;
   background:
     repeating-linear-gradient(112deg, transparent 0 3px, #fff4 4px, transparent 5px 8px),
-    linear-gradient(112deg, transparent 24%, #c553ff40 37%, #55dcffcf 43%, #a2ff85b0 47%, #fff7a3f0 50%, #ff7196e6 54%, #b164ffc0 59%, transparent 72%);
+    linear-gradient(112deg, transparent 24%, var(--foil-tail) 37%, var(--foil-light) 45%, var(--foil-core) 50%, var(--foil-light) 55%, var(--foil-tail) 62%, transparent 74%);
   background-size: auto, 225% 100%;
   background-position: center, var(--holo-shift) center;
   mix-blend-mode: screen;
@@ -149,6 +168,11 @@
   transition: background-position .55s var(--ease), opacity .35s;
 }
 .hall-pack-slot[data-front="true"] .hall-wrapper-body::before { animation: hall-foil 6s ease-in-out infinite alternate; }
+.hall-pack-slot[data-effect="0"] { --foil-light: #a3ffdb; --foil-core: #e5fff2; --foil-tail: #38bd9370; }
+.hall-pack-slot[data-effect="1"] { --foil-light: #83dbff; --foil-core: #efe1ff; --foil-tail: #b154fcab; }
+.hall-pack-slot[data-effect="2"] { --foil-light: #6eb9ff; --foil-core: #e0edff; --foil-tail: #ffaa54a0; }
+.hall-pack-slot[data-effect="3"] { --foil-light: #b6e837; --foil-core: #edff9b; --foil-tail: #8ad02160; }
+.hall-pack-slot[data-effect="4"] { --foil-light: #a9ffd9; --foil-core: #fff0be; --foil-tail: #f4a95990; }
 .hall-packs[data-dragging="true"] .hall-wrapper-body::before { animation: none; transition: none; opacity: .85; }
 .hall-pack-slot:hover .hall-wrapper-body::before { opacity: .86; }
 [data-theme="hacknusa"] { --pack-design: conic-gradient(from 208deg at 60% 39%, #111d21 0 25%, #336e64 27%, #6ab2a0 32%, #183c37 38%, #101a20 57%, #24494a 75%, #111d21); }
@@ -219,7 +243,7 @@
   clip-path: polygon(0 0, 100% 0, 100% 86%, 88% 78%, 75% 92%, 61% 78%, 49% 92%, 39% 78%, 29% 92%, 18% 78%, 10% 92%, 0 86%);
   background-image: repeating-linear-gradient(90deg,#0009 0 2px,#fff4 2px 3px,transparent 3px 5px),
     linear-gradient(100deg,#111,var(--foil),#363636,var(--foil),#111);
-  transform: translateX(calc(var(--tear) * 23%)) translateY(calc(var(--tear) * -29%)) rotate(calc(var(--tear) * -12deg));
+  transform: translateX(calc(var(--tear) * var(--tear-side) * 23%)) translateY(calc(var(--tear) * -29%)) rotate(calc(var(--tear) * var(--tear-side) * -12deg));
   transform-origin: left center;
 }
 .hall-pack-name { font: 700 clamp(.6rem, 1.2vw, .9rem)/1.2 var(--mono, monospace); text-transform: uppercase; letter-spacing: .1em; }
@@ -331,7 +355,7 @@
   color: var(--accent);
   cursor: pointer;
 }
-@keyframes hall-rip { to { transform: translate(122%, -150%) rotate(-33deg); opacity: 0; } }
+@keyframes hall-rip { to { transform: translate(calc(var(--tear-side) * 122%), -150%) rotate(calc(var(--tear-side) * -33deg)); opacity: 0; } }
 @keyframes hall-drop { 0%, 22% { transform: none; opacity: 1; } to { transform: translateY(70%) rotate(7deg); opacity: 0; } }
 @keyframes hall-reveal { from { transform: translateY(27px) scale(.9); opacity: 0; } }
 @keyframes hall-shine {

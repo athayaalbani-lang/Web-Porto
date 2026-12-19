@@ -43,9 +43,42 @@ export function HallOfFame({ heading: Heading = 'h2' }) {
   const tearButton = useRef(null);
   const revealTitle = useRef(null);
   const packButtons = useRef([]);
+  const stageRef = useRef(null);
+  const wheelRef = useRef(null);
+  const canvasRef = useRef(null);
   const item = achievements[selected];
 
   useEffect(() => () => cancelAnimationFrame(orbitFrame.current), []);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const wheel = wheelRef.current;
+    const canvas = canvasRef.current;
+    const controller = new AbortController();
+    let dispose;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      import('./hall-pack-scene.js')
+        .then(({ createPackScene }) => {
+          if (controller.signal.aborted) return;
+          return createPackScene(stage, wheel, canvas, achievements.map(({ image }) => (
+            media(`packs/${image.split('/').pop().replace(/\.jpeg$/, '.glb')}`)
+          )), controller.signal);
+        })
+        .then((cleanup) => {
+          if (controller.signal.aborted) cleanup?.();
+          else dispose = cleanup;
+        })
+        .catch(() => { /* The HTML pack art remains available if the 3D scene cannot be loaded. */ });
+    }, { rootMargin: '320px' });
+    observer.observe(stage);
+    return () => {
+      controller.abort();
+      observer.disconnect();
+      dispose?.();
+    };
+  }, []);
 
   useEffect(() => {
     if (phase !== 'tearing') return;
@@ -138,10 +171,10 @@ export function HallOfFame({ heading: Heading = 'h2' }) {
     setPhase('browse');
   }
 
-  function tear() {
+  function tear(direction = 1) {
     if (phase !== 'sealed') return;
     drag.current = null;
-    setProgress(1);
+    setProgress(direction);
     setPhase('tearing');
   }
 
@@ -154,8 +187,8 @@ export function HallOfFame({ heading: Heading = 'h2' }) {
   function pullSeal(event) {
     const start = drag.current;
     if (start?.id !== event.pointerId) return;
-    const pulled = Math.abs(event.clientX - start.x) / start.distance;
-    if (pulled >= 1) tear();
+    const pulled = (event.clientX - start.x) / start.distance;
+    if (Math.abs(pulled) >= 1) tear(Math.sign(pulled));
     else setProgress(pulled);
   }
 
@@ -173,14 +206,17 @@ export function HallOfFame({ heading: Heading = 'h2' }) {
           <p>Selected awards, competitions, and certifications.</p>
         </div>
 
-        <div className="hall-stage" data-phase={phase} onKeyDown={(event) => {
+        <div ref={stageRef} className="hall-stage" data-phase={phase} onKeyDown={(event) => {
           if (event.key === 'Escape' && phase !== 'browse') reset();
           if (phase === 'browse' && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
             event.preventDefault();
             stepOrbit(event.key === 'ArrowRight' ? 1 : -1);
           }
         }}>
-          <ul className="hall-packs" aria-label="Certificate packs" data-dragging={offset !== 0}
+          <div className="hall-pack-layer" aria-hidden="true">
+            <canvas ref={canvasRef} className="hall-pack-canvas" />
+          </div>
+          <ul ref={wheelRef} className="hall-packs" aria-label="Certificate packs" data-dragging={offset !== 0}
             onPointerDown={grabWheel} onPointerMove={turnWheel} onPointerUp={releaseWheel}
             onPointerCancel={releaseWheel} onLostPointerCapture={releaseWheel}>
             {achievements.map((achievement, index) => {
@@ -189,9 +225,10 @@ export function HallOfFame({ heading: Heading = 'h2' }) {
               const design = packDesigns[index];
               return (
               <li className="hall-pack-slot" key={achievement.image} data-selected={phase !== 'browse' && selected === index}
-                data-theme={design.theme} data-front={index === wrap(center + Math.round(offset))}
+                data-theme={design.theme} data-effect={index} data-front={index === wrap(center + Math.round(offset))}
                 style={{
-                  '--foil': design.foil, '--tear': selected === index ? progress : 0,
+                  '--foil': design.foil, '--tear': selected === index ? Math.abs(progress) : 0,
+                  '--tear-side': Math.sign(progress) || 1,
                   '--x': Math.sin(angle), '--depth': depth,
                   '--yaw': `${Math.sin(angle) * -48}deg`, '--roll': `${Math.sin(angle) * 8}deg`,
                   '--layer': Math.round((1 - depth) * 100),

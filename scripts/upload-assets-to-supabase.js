@@ -40,6 +40,7 @@ async function listFiles(directory) {
 }
 
 const contentTypes = {
+  '.glb': 'model/gltf-binary',
   '.jpeg': 'image/jpeg',
   '.jpg': 'image/jpeg',
   '.mp3': 'audio/mpeg',
