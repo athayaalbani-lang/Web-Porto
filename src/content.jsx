@@ -3,6 +3,7 @@ import { media } from "./media.js";
 import { dokoPhotos, hacknusaPhotos, teachingPhotos } from "./PhotoSlides.jsx";
 import { warvaMedia } from "./warva-media.js";
 import identityDetectionCover from "./assets/identity-detection-lab-cover.webp";
+import sitandurCover from "./assets/sitandur-cover.webp";
 
 export const experienceNotes = (
   <div className="experience-notes" data-scroll-fragment>
@@ -82,9 +83,9 @@ export const projects = [
     preview: "PHP · Supabase · PostgreSQL",
     type: "Web · PHP and Supabase",
     title: "SiTandur",
-    image: "work/sitandur.webp",
-    alt: "SiTandur farm manager dashboard showing job postings and worker quotas",
-    caption: "Farm manager dashboard",
+    imageSrc: sitandurCover,
+    cover: true,
+    alt: "SiTandur cover with two farm workers walking through terraced rice fields",
     body: (<>
       <p>A marketplace for short-term agricultural work. Farm managers post openings and review applicants. Workers can filter jobs and claim available slots.</p><p><strong>My role</strong> I built the PHP application with Supabase and PostgreSQL and configured its Docker-based deployment on Vercel.</p><div className="project-links"><a href="https://sitandur-abyurafif.vercel.app/">Live demo</a><a href="https://github.com/abyurafif/SiTandur">GitHub repository</a></div>
     </>),
