@@ -95,7 +95,7 @@ function Work({ heading: Heading = 'h2' }) {
         <p className="sr-only" aria-live="polite">{visible.length} {visible.length === 1 ? 'project' : 'projects'} shown</p>
         <div className="project-gallery">
           {visible.map((project) => (
-            <article key={project.id} className="gallery-card" data-scroll-fragment="card">
+            <article key={project.id} id={`project-${project.id}`} className="gallery-card" data-scroll-fragment="card">
               <figure className="gallery-image" data-screenshot>
                 <img src={project.imageSrc ?? media(project.image)} alt={project.alt} width="1250" height="703" loading="lazy" />
                 <figcaption>{project.caption}</figcaption>

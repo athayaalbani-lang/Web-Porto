@@ -22,11 +22,12 @@ const stories = {
     alt: warvaMedia.alt,
     caption: 'WARVA · In-game screenshot',
     entries: [
+      ['Identity Detection Lab', 'I built a Python lab that correlates sign-ins, ranks suspicious activity with supporting evidence, and evaluates alert thresholds on synthetic logs.'],
       ['WARVA', 'I implemented staff hiring, customer vehicles, parking revenue, and dynamic weather and lighting for a 3D warung simulation.'],
       ['ALETHIA', 'Our team built a bilingual web platform for practicing phishing recognition. I also contributed to the Android app.'],
       ['SiTandur', 'I built a PHP marketplace where farm managers can post short-term jobs and workers can find available slots.'],
     ],
-    links: [['Explore selected projects', 'work/'], ['Visit WARVA on GitHub', 'https://github.com/Khelvinad/warva']],
+    links: [['View Identity Detection Lab', 'work/#project-identity-detection-lab'], ['Explore selected projects', 'work/'], ['Visit WARVA on GitHub', 'https://github.com/Khelvinad/warva']],
   },
   teach: {
     label: 'Teach',
