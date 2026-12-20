@@ -2,6 +2,7 @@ import React from "react";
 import { media } from "./media.js";
 import { dokoPhotos, hacknusaPhotos, teachingPhotos } from "./PhotoSlides.jsx";
 import { warvaMedia } from "./warva-media.js";
+import identityDetectionCover from "./assets/identity-detection-lab-cover.webp";
 
 export const experienceNotes = (
   <div className="experience-notes" data-scroll-fragment>
@@ -25,6 +26,19 @@ export const achievements = [
 ];
 
 export const projects = [
+  {
+    id: "identity-detection-lab",
+    category: "security",
+    type: "Security · Python CLI",
+    title: "Identity Detection Lab",
+    imageSrc: identityDetectionCover,
+    alt: "Sign-in activity from multiple accounts converging into an amber alert",
+    caption: "Sign-in correlation",
+    body: (<>
+      <p>A Python detection lab that correlates failed sign-ins with account history, ranks suspicious logins, and shows the evidence behind each alert. It compares detection thresholds on synthetic logs using precision and recall.</p>
+      <div className="project-links"><a href="https://github.com/athayaalbani-lang/identity-detection-lab">GitHub repository</a></div>
+    </>),
+  },
   {
     id: "alethia-web",
     category: "web",

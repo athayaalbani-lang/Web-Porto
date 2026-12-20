@@ -87,7 +87,7 @@ function Work({ heading: Heading = 'h2' }) {
         <div className="section-intro" data-scroll-fragment>
           <Heading id="work-title" className="page-heading">Selected <em>work.</em></Heading>
           <div className="filters" aria-label="Filter projects">
-            {['All', 'Web', 'Mobile', 'Game'].map((item) => (
+            {['All', 'Security', 'Web', 'Mobile', 'Game'].map((item) => (
               <button key={item} type="button" aria-pressed={item === filter} onClick={() => setFilter(item)}>{item}</button>
             ))}
           </div>
@@ -97,7 +97,7 @@ function Work({ heading: Heading = 'h2' }) {
           {visible.map((project) => (
             <article key={project.id} className="gallery-card" data-scroll-fragment="card">
               <figure className="gallery-image" data-screenshot>
-                <img src={media(project.image)} alt={project.alt} width="1250" height="703" loading="lazy" />
+                <img src={project.imageSrc ?? media(project.image)} alt={project.alt} width="1250" height="703" loading="lazy" />
                 <figcaption>{project.caption}</figcaption>
               </figure>
               <details name="portfolio-projects" className="project" onToggle={project.video ? (event) => {
