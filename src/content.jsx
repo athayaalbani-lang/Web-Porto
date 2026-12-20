@@ -3,6 +3,7 @@ import { media } from "./media.js";
 import { dokoPhotos, hacknusaPhotos, teachingPhotos } from "./PhotoSlides.jsx";
 import { warvaMedia } from "./warva-media.js";
 import identityDetectionCover from "./assets/identity-detection-lab-cover.webp";
+import alethiaMobileCover from "./assets/alethia-mobile-cover.webp";
 import sitandurCover from "./assets/sitandur-cover.webp";
 
 export const experienceNotes = (
@@ -70,9 +71,9 @@ export const projects = [
     preview: "Kotlin · Jetpack Compose · Android",
     type: "Android · Cybersecurity learning",
     title: "ALETHIA Mobile",
-    image: "work/alethia-mobile.webp",
-    alt: "ALETHIA Mobile promotional screen with the Android app welcome screen on a phone",
-    caption: "Mobile app preview",
+    imageSrc: alethiaMobileCover,
+    cover: true,
+    alt: "ALETHIA Mobile cover with a phone displaying a message and a phishing warning symbol",
     body: (<>
       <p>The native Android version of ALETHIA, built with Kotlin and Jetpack Compose, with a Next.js API and Supabase backend.</p><p><strong>My role</strong> I contributed to the Android app as part of the ALETHIA team.</p><div className="project-links"><a href="https://github.com/OzoraRR/Alethia-Mobile">GitHub repository</a></div>
     </>),
